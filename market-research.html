@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>True Bark | AI Market Research, Pricing Benchmark &amp; Growth Agent</title>
+  <meta name="description" content="Interactive Market Research & Growth Intelligence Agent for True Bark Ceylon Cinnamon. Benchmark unit economics against single-origin competitors, resolve pricing anomalies, and model DTC + B2B cafe growth.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #140C08;
+      --espresso-deep: #0E0805;
+      --espresso-card: #1E130D;
+      --espresso-elevated: #281A12;
+      --gold: #D4AF37;
+      --gold-light: #E8C67C;
+      --gold-muted: #9F7E36;
+      --kraft: #C89D66;
+      --bark: #8A3C1B;
+      --cream: #FAF6F0;
+      --stone: #C4B5A5;
+      --stone-muted: #8E7B70;
+      --border: rgba(212, 175, 55, 0.26);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --emerald: #34D399;
+      --emerald-bg: rgba(52, 211, 153, 0.12);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.12);
+      --rose: #F87171;
+      --rose-bg: rgba(248, 113, 113, 0.14);
+      --sky: #60A5FA;
+      --sky-bg: rgba(96, 165, 250, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--espresso);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 5rem;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .studio-header {
+      background: linear-gradient(180deg, #100906 0%, #1C110B 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .agent-pulse-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.2); }
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      color: var(--stone);
+      font-size: 0.86rem;
+      margin-top: 0.15rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid var(--gold);
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #D4AF37 0%, #B38A22 100%);
+      color: #140C08;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    .btn-emerald {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background: rgba(52, 211, 153, 0.26);
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .container {
+      max-width: 1460px;
+      margin: 2rem auto;
+      padding: 0 1.75rem;
+    }
+
+    /* Section Navigation Pills */
+    .section-Jump-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      padding: 0.75rem 1rem;
+      background: var(--espresso-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      align-items: center;
+    }
+
+    .jump-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 0.4rem;
+    }
+
+    .jump-link {
+      font-size: 0.82rem;
+      color: var(--stone);
+      text-decoration: none;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .jump-link:hover, .jump-link.active {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--border);
+    }
+
+    /* Executive KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: linear-gradient(145deg, #21150E 0%, #170E09 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .kpi-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--stone);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 0.3rem 0;
+      line-height: 1.1;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--stone);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.35); }
+    .pill-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid rgba(248, 113, 113, 0.35); }
+    .pill-sky { background: var(--sky-bg); color: var(--sky); border: 1px solid rgba(96, 165, 250, 0.35); }
+    .pill-gold { background: rgba(212, 175, 55, 0.16); color: var(--gold-light); border: 1px solid var(--gold); }
+
+    /* Main 2-Column Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr;
+      gap: 1.75rem;
+      margin-bottom: 2.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--espresso-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 2rem;
+    }
+
+    .card-header {
+      background: rgba(0, 0, 0, 0.38);
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-subtitle {
+      font-size: 0.83rem;
+      color: var(--stone);
+      margin-top: 0.15rem;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    /* Interactive AI Agent Console */
+    .agent-console {
+      display: flex;
+      flex-direction: column;
+      height: 680px;
+    }
+
+    .mission-chips-bar {
+      padding: 0.9rem 1.25rem;
+      background: rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mission-chips-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .mission-chips {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .mission-chip {
+      background: var(--espresso-elevated);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mission-chip:hover {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: rgba(12, 7, 4, 0.45);
+    }
+
+    .chat-msg {
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      max-width: 96%;
+    }
+
+    .chat-msg.agent {
+      background: linear-gradient(145deg, #251710 0%, #1B110B 100%);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(138, 60, 27, 0.3) 100%);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      align-self: flex-end;
+    }
+
+    .msg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .chat-msg h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin: 0.65rem 0 0.3rem;
+    }
+
+    .chat-msg h4:first-child {
+      margin-top: 0;
+    }
+
+    .chat-msg ul, .chat-msg ol {
+      padding-left: 1.25rem;
+      margin: 0.4rem 0;
+    }
+
+    .chat-msg li {
+      margin-bottom: 0.3rem;
+    }
+
+    .chat-msg strong {
+      color: var(--gold-light);
+    }
+
+    .chat-msg .metric-callout {
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 3px solid var(--gold);
+      padding: 0.6rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      margin: 0.6rem 0;
+      font-size: 0.83rem;
+    }
+
+    .chat-input-bar {
+      padding: 0.9rem 1.15rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: #120A06;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.95rem;
+      color: var(--cream);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--gold-light);
+    }
+
+    /* Filter & Control Bars */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      padding: 0.85rem 1.1rem;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--stone);
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gold);
+      color: var(--espresso);
+      border-color: var(--gold);
+    }
+
+    /* Visual Price-per-Gram Bar Chart */
+    .chart-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 110px;
+      gap: 0.85rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 680px) {
+      .chart-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+
+    .chart-label {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-brand {
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .chart-sku {
+      font-size: 0.73rem;
+      color: var(--stone);
+    }
+
+    .chart-track {
+      background: rgba(255, 255, 255, 0.06);
+      height: 24px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .chart-fill {
+      height: 100%;
+      border-radius: 5px;
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      padding-left: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #140C08;
+      white-space: nowrap;
+    }
+
+    .chart-fill.truebark {
+      background: linear-gradient(90deg, #E8C67C 0%, #D4AF37 100%);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+    }
+
+    .chart-fill.competitor-luxury {
+      background: linear-gradient(90deg, #F87171 0%, #EF4444 100%);
+      color: #fff;
+    }
+
+    .chart-fill.competitor-mid {
+      background: linear-gradient(90deg, #60A5FA 0%, #3B82F6 100%);
+      color: #fff;
+    }
+
+    .chart-fill.competitor-bulk {
+      background: linear-gradient(90deg, #9CA3AF 0%, #6B7280 100%);
+      color: #fff;
+    }
+
+    .chart-value {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--gold-light);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    tr.truebark-row {
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    tr.truebark-row:hover {
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    /* Anomaly Cards */
+    .anomaly-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .anomaly-card {
+      background: rgba(248, 113, 113, 0.06);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .anomaly-card.fixed {
+      background: rgba(52, 211, 153, 0.07);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .anomaly-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .price-compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    /* Simulator Grid */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-group {
+      margin-bottom: 1rem;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 0.3rem;
+      color: var(--stone);
+    }
+
+    .slider-header strong {
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .sim-Input, .sim-select {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #120A06;
+      color: var(--cream);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .sim-results-panel {
+      background: linear-gradient(160deg, #180F0A 0%, #24160E 100%);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .sim-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+    }
+
+    .sim-metric-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .sim-metric-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Growth Strategy Tabs */
+    .tabs-header {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--stone);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .growth-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .strategy-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .strategy-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Modal Dialog */
+    dialog {
+      background: var(--espresso-card);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 1.75rem;
+      max-width: 540px;
+      width: 92%;
+      margin: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    @media print {
+      .studio-header, .section-Jump-bar, .chat-input-bar, .mission-chips-bar, .no-print {
+        display: none !important;
+      }
+      body { background: #fff; color: #000; }
+      .card, .kpi-card { border: 1px solid #ccc; box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="studio-header">
+    <div class="brand-block">
+      <div>
+        <div class="agent-pulse-badge">
+          <span class="pulse-dot"></span>
+          <span id="agent-engine-status">True Bark Market Intelligence Agent • Active</span>
+        </div>
+        <h1 class="brand-title">TRUE BARK — Market Research &amp; Consumer Growth Agent</h1>
+        <p class="brand-sub">Single-Origin Ceylon Pricing Benchmark • Catalog Anomaly Auditor • DTC &amp; B2B Cafe Growth Simulator</p>
+      </div>
+    </div>
+    <div class="header-actions no-print">
+      <a class="btn btn-outline" href="index.html">← Back to Storefront</a>
+      <a class="btn btn-outline" href="label-studio.html">Label &amp; Dieline Studio</a>
+      <button class="btn btn-outline" type="button" onclick="openApiModal()" id="api-key-btn">⚡ Gemini API Key (Optional)</button>
+      <button class="btn btn-primary" type="button" onclick="exportFullMarketReport()">⬇ Export Strategy Report (.MD)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Quick Section Jump Bar -->
+    <nav class="section-Jump-bar no-print" aria-label="Dashboard sections">
+      <span class="jump-label">Jump To:</span>
+      <a href="#agent-workspace" class="jump-link active">🤖 AI Research Agent &amp; Benchmark</a>
+      <a href="#catalog-audit-section" class="jump-link">⚠️ Catalog Pricing Audit (4 Fixes)</a>
+      <a href="#unit-economics-section" class="jump-link">🧮 Unit Economics &amp; Margin Simulator</a>
+      <a href="#growth-playbook-section" class="jump-link">🚀 DTC + B2B Cafe Growth Playbooks</a>
+    </nav>
+
+    <!-- Executive KPI Summary Strip -->
+    <section class="kpi-grid" aria-label="Executive Market Metrics">
+      <div class="kpi-card">
+        <div class="kpi-tag">
+          <span>Flagship Unit Price (100g Tins)</span>
+          <span class="pill pill-emerald">Sweet Spot</span>
+        </div>
+        <div class="kpi-value" id="kpi-unit-price">$0.17 – $0.19/g</div>
+        <div class="kpi-sub"><strong>51%–56% lower $/g</strong> than Diaspora Co. ($0.386/g) &amp; <strong>3%–13% below</strong> Burlap &amp; Barrel ($0.196/g)</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-tag">
+          <span>Category Moat: 5g Barista Sticks</span>
+          <span class="pill pill-gold">100% Uncontested</span>
+        </div>
+        <div class="kpi-value">$0.76 – $0.95/stick</div>
+        <div class="kpi-sub"><strong>0 of 7 direct Ceylon competitors</strong> offer nitrogen-flushed single-serve espresso sticks</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-tag">
+          <span>Catalog Pricing Anomalies</span>
+          <span class="pill pill-rose" id="kpi-anomaly-badge">4 Inversions Found</span>
+        </div>
+        <div class="kpi-value" id="kpi-anomaly-status">+10.8% Est. Conv.</div>
+        <div class="kpi-sub">2-Pack Tins &amp; Twin Duo currently cost <strong>$1–$3 more</strong> than buying single tins separately</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-tag">
+          <span>Target Gross Margin (DTC / B2B)</span>
+          <span class="pill pill-sky">High-Margin Tier</span>
+        </div>
+        <div class="kpi-value" id="kpi-margin-summary">78.4% / 58.2%</div>
+        <div class="kpi-sub">Supports <strong>$14–$18 DTC CAC</strong> &amp; <strong>45% wholesale margin</strong> for specialty coffee shops</div>
+      </div>
+    </section>
+
+    <!-- Main Workspace: AI Agent (Left) + Competitor Price Benchmark Chart (Right) -->
+    <div class="workspace-grid" id="agent-workspace">
+      
+      <!-- Left Column: Interactive AI Research & Growth Agent -->
+      <section class="card agent-console" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">🤖 True Bark Market Intelligence Agent</h2>
+            <p class="card-subtitle">Ask questions or run 1-click research missions grounded in live competitor &amp; SKU data</p>
+          </div>
+          <button class="btn btn-outline btn-sm" type="button" onclick="clearAgentChat()">Reset Chat</button>
+        </div>
+
+        <div class="mission-chips-bar">
+          <span class="mission-chips-label">1-Click Agent Research Missions:</span>
+          <div class="mission-chips">
+            <button type="button" class="mission-chip" onclick="runAgentMission('competitor_audit')">📊 Price vs. Diaspora &amp; Burlap</button>
+            <button type="button" class="mission-chip" onclick="runAgentMission('pricing_anomalies')">⚠️ Fix 4 Catalog Price Anomalies</button>
+            <button type="button" class="mission-chip" onclick="runAgentMission('b2b_cafe_strategy')">☕ B2B Cafe 5g Stick Pitch</button>
+            <button type="button" class="mission-chip" onclick="runAgentMission('coumarin_funnel')">💚 Coumarin Health-Switch Funnel</button>
+            <button type="button" class="mission-chip" onclick="runAgentMission('aov_subscription')">🔁 $45 Free-Ship &amp; Refill LTV</button>
+            <button type="button" class="mission-chip" onclick="runAgentMission('new_sku_roadmap')">✨ 50g Alba Quills &amp; 50g Tin Launch</button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="agent-chat-messages" role="log" aria-live="polite">
+          <!-- Populated by market-agent.js -->
+        </div>
+
+        <form class="chat-input-bar" id="agent-chat-form" onsubmit="handleUserChatSubmit(event)">
+          <input 
+            type="text" 
+            id="agent-user-input" 
+            class="chat-input" 
+            placeholder="Ask the agent (e.g. 'How should we price our 100g Pouch vs Kraft Tin?' or 'Write a pitch to specialty coffee roasters')..." 
+            aria-label="Ask the Market Research Agent">
+          <button type="submit" class="btn btn-primary">Analyze →</button>
+        </form>
+      </section>
+
+      <!-- Right Column: Visual Price-per-Gram Benchmark & Positioning -->
+      <section class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">📈 Direct Ceylon Cinnamon Price Benchmark ($ / Gram)</h2>
+            <p class="card-subtitle">Comparing True Bark SKUs against Single-Origin Heirloom, Organic Retail &amp; Bulk brands</p>
+          </div>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" type="button" onclick="openAddCompetitorModal()">+ Add Competitor</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="controls-bar">
+            <div class="filter-group" id="segment-filter-group">
+              <span style="font-size:0.75rem; color:var(--stone); margin-right:0.25rem;">Segment:</span>
+              <button type="button" class="filter-btn active" data-segment="all" onclick="setBenchmarkSegment('all')">All (14)</button>
+              <button type="button" class="filter-btn" data-segment="artisan" onclick="setBenchmarkSegment('artisan')">Heirloom Single-Origin</button>
+              <button type="button" class="filter-btn" data-segment="retail" onclick="setBenchmarkSegment('retail')">Organic Retail Jar</button>
+              <button type="button" class="filter-btn" data-segment="barista" onclick="setBenchmarkSegment('barista')">Barista Sticks</button>
+            </div>
+            <div class="filter-group">
+              <span style="font-size:0.75rem; color:var(--stone); margin-right:0.25rem;">True Bark Tier:</span>
+              <select id="benchmark-price-mode" class="sim-select" style="width:auto; padding:0.35rem 0.65rem; font-size:0.78rem;" onchange="renderBenchmarkAll()">
+                <option value="onetime">One-Time Retail Price</option>
+                <option value="subscribe">Subscribe &amp; Save (-15%)</option>
+                <option value="optimized">Recommended Catalog Prices</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Horizontal Bar Chart Container -->
+          <div id="price-bar-chart" style="margin-bottom: 1.5rem;"></div>
+
+          <!-- Key Positioning Takeaway Banner -->
+          <div style="background: rgba(212, 175, 55, 0.09); border: 1px dashed var(--gold); border-radius: 10px; padding: 0.95rem 1.15rem; font-size: 0.83rem; color: var(--cream);">
+            <strong style="color: var(--gold-light);">🎯 Strategic Positioning Insight:</strong>
+            Diaspora Co. charges <strong>$0.386/g</strong> ($13.50 for a 35g tin) and Burlap &amp; Barrel charges <strong>$0.196/g</strong> ($9.99 for a 51g glass jar of Zanzibar verum). True Bark's 100g Gold Tin (<strong>$0.190/g</strong> one-time / <strong>$0.162/g</strong> sub) and 100g Kraft Tin (<strong>$0.170/g</strong> one-time / <strong>$0.145/g</strong> sub) undercut both top artisanal competitors on unit price while giving customers <strong>2× to 2.8× more Sri Lankan Alba/C5 cinnamon</strong> in a keepsake 73×120mm composite cylinder tin.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full Head-to-Head Competitor Comparison Table -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🌍 Comprehensive Market Comparison Matrix</h2>
+          <p class="card-subtitle">Detailed unit economics, origin traceability, coumarin testing, and packaging comparison across direct Ceylon competitors</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table id="competitor-matrix-table">
+            <thead>
+              <tr>
+                <th>Brand &amp; Product</th>
+                <th>Market Tier</th>
+                <th>Format &amp; Net Wt</th>
+                <th>Retail Price</th>
+                <th>$ / Gram</th>
+                <th>$ / Serving (2.5g)</th>
+                <th>Origin &amp; Grade</th>
+                <th>Coumarin Spec</th>
+                <th>True Bark Advantage</th>
+              </tr>
+            </thead>
+            <tbody id="competitor-matrix-tbody">
+              <!-- Populated by market-agent.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Pricing Anomaly Auditor & 1-Click Fix Simulator -->
+    <section class="card" id="catalog-audit-section">
+      <div class="card-header">
+        <div>
+          <span class="pill pill-rose" style="margin-bottom:0.3rem;">AUTOMATED STOREFRONT AUDIT • APP.JS</span>
+          <h2 class="card-title">⚠️ True Bark Catalog Pricing Anomaly Detector &amp; Bundle Optimizer</h2>
+          <p class="card-subtitle">Our agent audited <code>PRODUCTS</code> in <code>app.js</code> and detected 4 pricing inversions where multi-packs or refill pouches cost MORE per unit than single tins.</p>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button class="btn btn-emerald" type="button" id="toggle-optimized-btn" onclick="toggleOptimizedCatalogView()">✨ Preview Optimized Catalog Prices</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="anomaly-grid" id="anomaly-cards-container">
+          <!-- Populated by market-agent.js -->
+        </div>
+
+        <div class="table-wrap" style="margin-top: 1.25rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>True Bark SKU / Variant</th>
+                <th>Net Weight</th>
+                <th>Current Price (<code>app.js</code>)</th>
+                <th>Current $/g</th>
+                <th>Recommended Price</th>
+                <th>Recommended $/g</th>
+                <th>Sub &amp; Save (-15%)</th>
+                <th>Strategic Rationale</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-audit-tbody">
+              <!-- Populated by market-agent.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Unit-Economics, Margin & B2B Wholesale Calculator -->
+    <section class="card" id="unit-economics-section">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🧮 Interactive SKU Unit-Economics, Margin &amp; B2B Cafe Wholesale Simulator</h2>
+          <p class="card-subtitle">Model DTC margins, Subscribe &amp; Save discounts, `TRUEBARK15` promo code impact, and B2B cafe wholesale pricing grounded in factory packaging specs</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="sim-grid">
+          <!-- Sliders & Inputs -->
+          <div>
+            <div class="slider-group">
+              <label for="sim-sku-select" class="slider-header"><span>Select True Bark Product SKU to Model:</span></label>
+              <select id="sim-sku-select" class="sim-select" onchange="loadSkuIntoSimulator()">
+                <!-- Populated by market-agent.js -->
+              </select>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>DTC One-Time Retail Price ($ USD)</span>
+                <strong id="lbl-sim-price">$19.00</strong>
+              </div>
+              <input type="range" id="sim-price" min="8" max="55" step="0.5" value="19" oninput="updateUnitEconomicsSimulator()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Raw Sri Lankan Alba/C5 Cinnamon Landed Cost ($ / kg)</span>
+                <strong id="lbl-sim-raw-kg">$24.00 / kg</strong>
+              </div>
+              <input type="range" id="sim-raw-kg" min="14" max="45" step="1" value="24" oninput="updateUnitEconomicsSimulator()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Primary Packaging + Label Cost ($ / unit)</span>
+                <strong id="lbl-sim-pack-cost">$1.15</strong>
+              </div>
+              <input type="range" id="sim-pack-cost" min="0.15" max="3.50" step="0.05" value="1.15" oninput="updateUnitEconomicsSimulator()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>3PL Pick/Pack &amp; Protective Mailer ($ / unit)</span>
+                <strong id="lbl-sim-fulfill-cost">$1.40</strong>
+              </div>
+              <input type="range" id="sim-fulfill-cost" min="0.50" max="4.00" step="0.10" value="1.40" oninput="updateUnitEconomicsSimulator()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>Subscribe &amp; Save / Promo Discount (%)</span>
+                <strong id="lbl-sim-sub-disc">15%</strong>
+              </div>
+              <input type="range" id="sim-sub-disc" min="0" max="30" step="1" value="15" oninput="updateUnitEconomicsSimulator()">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <span>B2B Cafe / Wholesale Discount off Retail (%)</span>
+                <strong id="lbl-sim-wholesale-disc">40%</strong>
+              </div>
+              <input type="range" id="sim-wholesale-disc" min="25" max="55" step="1" value="40" oninput="updateUnitEconomicsSimulator()">
+            </div>
+          </div>
+
+          <!-- Live Calculated Outputs -->
+          <div class="sim-results-panel">
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--gold-light); border-bottom:1px solid var(--border); padding-bottom:0.5rem;">
+              Live Unit-Economics Breakdown
+            </h3>
+            <div class="sim-metric-row">
+              <span>Total Landed COGS (Cinnamon + Pack + Pick/Pack)</span>
+              <span class="sim-metric-val" id="res-total-cogs">$4.95</span>
+            </div>
+            <div class="sim-metric-row">
+              <span>DTC One-Time Gross Profit &amp; Margin (after 2.9% + $0.30 Stripe)</span>
+              <span class="sim-metric-val" id="res-dtc-margin" style="color:var(--emerald);">$13.20 (69.5%)</span>
+            </div>
+            <div class="sim-metric-row">
+              <span>Subscribe &amp; Save Price &amp; Net Margin</span>
+              <span class="sim-metric-val" id="res-sub-margin">$16.15 (64.6%)</span>
+            </div>
+            <div class="sim-metric-row">
+              <span>B2B Wholesale Unit Price &amp; Gross Margin</span>
+              <span class="sim-metric-val" id="res-b2b-margin">$11.40 (56.6%)</span>
+            </div>
+            <div class="sim-metric-row">
+              <span>Customer Unit Price ($/gram &amp; $/serving)</span>
+              <span class="sim-metric-val" id="res-unit-gram">$0.190/g ($0.48/srv)</span>
+            </div>
+            <div class="sim-metric-row">
+              <span>Price Advantage vs. Diaspora Co. ($0.386/g)</span>
+              <span class="sim-metric-val" id="res-vs-diaspora" style="color:var(--emerald);">50.8% Cheaper / g</span>
+            </div>
+            <div class="sim-metric-row">
+              <span>Max Breakeven First-Order DTC CAC (before LTV)</span>
+              <span class="sim-metric-val" id="res-breakeven-cac">$13.20</span>
+            </div>
+            <div style="margin-top:0.4rem;">
+              <button type="button" class="btn btn-outline btn-sm" style="width:100%; justify-content:center;" onclick="sendSimulatorToAgent()">
+                🤖 Ask AI Agent to Critique This SKU Pricing &amp; Margin Setup
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Funnel DTC + B2B Cafe Consumer Growth Playbooks -->
+    <section class="card" id="growth-playbook-section">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">🚀 Full-Funnel Consumer Base Growth Engine (DTC + B2B Specialty Coffee)</h2>
+          <p class="card-subtitle">Actionable acquisition channels, interactive calculators, and conversion playbooks tailored to True Bark's product line</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="tabs-header" role="tablist">
+          <button type="button" class="tab-btn active" onclick="switchGrowthTab('coumarin', this)">💚 Pillar 1: Coumarin Health-Switch Funnel (DTC)</button>
+          <button type="button" class="tab-btn" onclick="switchGrowthTab('b2b_cafe', this)">☕ Pillar 2: B2B Cafe &amp; Barista Ritual Engine</button>
+          <button type="button" class="tab-btn" onclick="switchGrowthTab('retention_aov', this)">🔁 Pillar 3: Tin-to-Pouch Refill Loop &amp; $45 AOV</button>
+          <button type="button" class="tab-btn" onclick="switchGrowthTab('sku_expansion', this)">✨ Pillar 4: Next SKU Launches (50g Quills &amp; 50g Tin)</button>
+        </div>
+
+        <!-- TAB 1: Coumarin Health Switch -->
+        <div class="tab-panel active" id="tab-coumarin">
+          <div class="sim-grid" style="margin-bottom:1.5rem;">
+            <div class="strategy-box">
+              <h3>Interactive "Daily Cinnamon Safety" Calculator (Lead Magnet Concept)</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-bottom:1rem;">
+                90% of US grocery cinnamon is <em>Cinnamomum cassia</em> containing up to 1.0% coumarin. Embedding this interactive calculator on landing pages &amp; TikTok/Meta ads converts daily oatmeal, espresso, and wellness consumers immediately.
+              </p>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Consumer Body Weight (lbs)</span>
+                  <strong id="lbl-coum-weight">155 lbs (70 kg)</strong>
+                </div>
+                <input type="range" id="coum-weight" min="90" max="260" step="5" value="155" oninput="updateCoumarinCalculator()">
+              </div>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Daily Cinnamon Intake (teaspoons / day, ~2.6g each)</span>
+                  <strong id="lbl-coum-tsp">1.5 tsp / day (3.9g)</strong>
+                </div>
+                <input type="range" id="coum-tsp" min="0.5" max="4.0" step="0.5" value="1.5" oninput="updateCoumarinCalculator()">
+              </div>
+              <div class="price-compare-box" style="margin-top:0.85rem;">
+                <div style="border-right:1px solid var(--border-subtle); padding-right:0.5rem;">
+                  <div style="font-size:0.72rem; color:var(--rose); font-weight:700; text-transform:uppercase;">Supermarket Cassia (~0.8% Coumarin)</div>
+                  <div style="font-size:1.25rem; font-weight:700; color:var(--rose); margin:0.2rem 0;" id="res-cassia-coum">31.2 mg / day</div>
+                  <div style="font-size:0.75rem; color:var(--stone);" id="res-cassia-status">⚠️ 446% of EFSA Safe Daily Limit (7.0 mg)</div>
+                </div>
+                <div style="padding-left:0.25rem;">
+                  <div style="font-size:0.72rem; color:var(--emerald); font-weight:700; text-transform:uppercase;">True Bark Alba/C5 (&lt;0.003% Coumarin)</div>
+                  <div style="font-size:1.25rem; font-weight:700; color:var(--emerald); margin:0.2rem 0;" id="res-truebark-coum">0.12 mg / day</div>
+                  <div style="font-size:0.75rem; color:var(--stone);" id="res-truebark-status">✅ Only 1.7% of Safe Limit — 100% Daily Safe</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-box">
+              <h3>High-Converting Acquisition Hooks &amp; SEO Wedges</h3>
+              <ul style="font-size:0.85rem; color:var(--cream); padding-left:1.2rem; display:flex; flex-direction:column; gap:0.65rem; margin-top:0.6rem;">
+                <li><strong>High-Intent Search Wedge:</strong> Target keywords <em>"low coumarin Ceylon cinnamon lab tested"</em>, <em>"best Ceylon cinnamon for coffee"</em>, and <em>"Alba grade Sri Lankan cinnamon vs Cassia"</em> with a downloadable Certificate of Analysis (CoA) badge on every product card.</li>
+                <li><strong>Creator / Wellness Seeding:</strong> Seed the <strong>100g Gold Cylinder Tin ($19) + 10-Pack Barista Sticks ($9.50)</strong> to metabolic health, PCOS/insulin-sensitivity, and specialty espresso creators. Cost of goods seeded: <strong>~$6.80 per creator kit</strong>.</li>
+                <li><strong>Comparison Table Conversion Lift:</strong> Highlighting that True Bark is <strong>cold-stone milled below 38°C</strong> (preserving sweet cinnamaldehyde essential oils so you need 40% less powder per cup than stale grocery jars).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: B2B Specialty Cafe & Barista Ritual Engine -->
+        <div class="tab-panel" id="tab-b2b_cafe">
+          <div class="sim-grid">
+            <div class="strategy-box">
+              <h3>☕ B2B Cafe Wholesale ROI Calculator (Pitching Coffee Shops)</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-bottom:1rem;">
+                Use this live calculator when pitching independent coffee shops and roasters on stocking the <strong>Cafe Box of 50 (5g Barista Sticks)</strong> as a signature menu add-on or retail grab-and-go item.
+              </p>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Daily Cappuccinos / Lattes Upgrading to "Ceylon Gold Crema"</span>
+                  <strong id="lbl-cafe-cups">35 drinks / day</strong>
+                </div>
+                <input type="range" id="cafe-cups" min="10" max="150" step="5" value="35" oninput="updateCafeRoiCalculator()">
+              </div>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Cafe Menu Upcharge per Drink (or Retail Stick Price)</span>
+                  <strong id="lbl-cafe-upcharge">$1.00 / stick</strong>
+                </div>
+                <input type="range" id="cafe-upcharge" min="0.50" max="2.00" step="0.25" value="1.00" oninput="updateCafeRoiCalculator()">
+              </div>
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>True Bark B2B Wholesale Price per 50-Stick Cafe Box (MSRP $38)</span>
+                  <strong id="lbl-cafe-wholesale">$22.50 ($0.45/stick)</strong>
+                </div>
+                <input type="range" id="cafe-wholesale" min="17.50" max="28.00" step="0.50" value="22.50" oninput="updateCafeRoiCalculator()">
+              </div>
+              <div class="price-compare-box" style="margin-top:0.85rem;">
+                <div>
+                  <div style="font-size:0.72rem; color:var(--emerald); font-weight:700; text-transform:uppercase;">Cafe Monthly Net Profit</div>
+                  <div style="font-size:1.3rem; font-weight:700; color:var(--emerald); margin:0.2rem 0;" id="res-cafe-profit">+$577.50 / mo</div>
+                  <div style="font-size:0.75rem; color:var(--stone);" id="res-cafe-roi">122% Return on Stick Spend</div>
+                </div>
+                <div>
+                  <div style="font-size:0.72rem; color:var(--gold-light); font-weight:700; text-transform:uppercase;">True Bark B2B Monthly Revenue per Cafe</div>
+                  <div style="font-size:1.3rem; font-weight:700; color:var(--gold-light); margin:0.2rem 0;" id="res-tb-b2b-rev">$472.50 / mo</div>
+                  <div style="font-size:0.75rem; color:var(--stone);" id="res-tb-b2b-boxes">21 Cafe Boxes / month per location</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="strategy-box">
+              <h3>The "Trojan Horse" B2B-to-DTC Flywheel</h3>
+              <ul style="font-size:0.85rem; color:var(--cream); padding-left:1.2rem; display:flex; flex-direction:column; gap:0.65rem; margin-top:0.6rem;">
+                <li><strong>Zero Competitor Overlap:</strong> Neither Diaspora Co., Burlap &amp; Barrel, nor Simply Organic offers a <strong>5g single-serve nitrogen-flushed foil stick</strong>. Coffee shops struggle with messy shaker jars on condiment bars that lose aroma in 2 weeks.</li>
+                <li><strong>Every Stick is a Paid Billboard:</strong> At a factory packaging cost of just <strong>$0.01 per foil wrapper</strong> ($50 / 5,000 pcs from your supplier spec), every 5g stick handed to a cafe customer acts as a paid sample that pays <em>you</em> a 55%+ wholesale margin.</li>
+                <li><strong>Countertop Keepsake Tin Display:</strong> Bundle 2 complimentary <strong>100g Gold Cylinder Tins</strong> for the espresso bar top with every opening order of 6 Cafe Boxes ($135 wholesale starter pack).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Subscription Retention & $45 Free Shipping AOV -->
+        <div class="tab-panel" id="tab-retention_aov">
+          <div class="growth-3col">
+            <div class="strategy-box">
+              <span class="pill pill-gold" style="margin-bottom:0.4rem;">AOV ENGINEER</span>
+              <h3>Solving the $45 Free-Shipping Threshold Gap</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
+                Currently, every single True Bark SKU ($9.50 to $39.00) sits below the <strong>$45.00 Free Shipping threshold</strong>. Customers buying 1 Gold Tin ($19) face a $26 gap to unlock free shipping.
+              </p>
+              <div style="margin-top:0.85rem; font-size:0.83rem; background:rgba(212,175,55,0.08); padding:0.75rem; border-radius:8px; border-left:3px solid var(--gold);">
+                <strong>Recommended "Free-Shipping Unlock" Bundles:</strong>
+                <ul style="padding-left:1.1rem; margin-top:0.35rem;">
+                  <li><strong>The Barista Morning Kit ($46.00):</strong> 100g Gold Tin ($19) + Box of 25 Barista Sticks ($22) + 10-Stick Travel Pack ($5 add-on) → Crosses $45 automatically!</li>
+                  <li><strong>The Tin + Refill Reserve ($46.00):</strong> Twin Reserve Duo ($32 optimized) + 100g Refill Pouch ($14 add-on) = $46.00.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="strategy-box">
+              <span class="pill pill-emerald" style="margin-bottom:0.4rem;">LTV FLYWHEEL</span>
+              <h3>"Keep the Heirloom Tin, Subscribe to the Pouch"</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
+                Customers love the 73×120mm Gold &amp; Kraft Cylinder Tins as permanent kitchen display pieces, but won't want to throw away metal tins every 60 days.
+              </p>
+              <div style="margin-top:0.85rem; font-size:0.83rem; background:rgba(52,211,153,0.08); padding:0.75rem; border-radius:8px; border-left:3px solid var(--emerald);">
+                <strong>The Eco-Refill Subscription Loop:</strong>
+                <ul style="padding-left:1.1rem; margin-top:0.35rem;">
+                  <li><strong>Order 1:</strong> Customer buys 100g Gold Cylinder Tin ($19.00).</li>
+                  <li><strong>Day 45 Refill Prompt:</strong> Auto-convert to the <strong>100g Window Pouch ($15.00 retail / $12.75 Sub &amp; Save)</strong> every 60 days.</li>
+                  <li><strong>Margin Boost:</strong> Pouch packaging costs ~$0.65 less than the composite tin, boosting subscription gross margin above <strong>76%</strong>!</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="strategy-box">
+              <span class="pill pill-sky" style="margin-bottom:0.4rem;">SAMPLER CONVERSION</span>
+              <h3>$9.50 10-Stick Sampler Tripwire</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
+                High-end spice buyers hesitate to spend $30+ on an unfamiliar brand online. Your <strong>10-Pack Barista Stick Sampler ($9.50)</strong> is the ultimate low-friction customer acquisition tripwire.
+              </p>
+              <div style="margin-top:0.85rem; font-size:0.83rem; background:rgba(96,165,250,0.08); padding:0.75rem; border-radius:8px; border-left:3px solid var(--sky);">
+                <strong>Tripwire Funnel Mechanics:</strong>
+                <ul style="padding-left:1.1rem; margin-top:0.35rem;">
+                  <li>Offer the 10-Pack Sampler at <strong>$9.50 + Free First-Class Envelope Shipping</strong> with a $5.00 credit toward a 100g Cylinder Tin on their next order.</li>
+                  <li>Include a post-purchase 1-click upsell to add the <strong>100g Gold Tin for $15.00</strong> before shipment.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Next SKU Launches from Label Studio -->
+        <div class="tab-panel" id="tab-sku_expansion">
+          <div class="growth-3col">
+            <div class="strategy-box">
+              <span class="pill pill-gold" style="margin-bottom:0.4rem;">READY IN LABEL STUDIO</span>
+              <h3>Launch SKU #1: 50g Alba Cinnamon Quills Pouch</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
+                Your <code>label-studio.html</code> already has print-ready vector artwork for the <strong>50g Cinnamon Sticks Pouch (Alba Quills, 8×12cm &amp; 10×14cm labels)</strong>, but it isn't live in <code>app.js</code> yet!
+              </p>
+              <ul style="font-size:0.83rem; color:var(--cream); padding-left:1.1rem; margin-top:0.65rem;">
+                <li><strong>Competitor Benchmark:</strong> Diaspora Co. sells 75g Wild Quills for <strong>$30.00 ($0.400/g)</strong>; Burlap &amp; Barrel sells 51g Quills for <strong>$9.99 ($0.196/g)</strong>.</li>
+                <li><strong>Recommended True Bark Price:</strong> <strong>$14.00 ($0.280/g)</strong> one-time / <strong>$11.90</strong> Subscribe &amp; Save. Captures whole-spice chai, mulled wine, and pour-over coffee infusion buyers.</li>
+              </ul>
+            </div>
+
+            <div class="strategy-box">
+              <span class="pill pill-emerald" style="margin-bottom:0.4rem;">READY IN LABEL STUDIO</span>
+              <h3>Launch SKU #2: 50g Powder Keepsake Tin (19 Servings)</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
+                Your Label Studio also includes complete editable <code>.AI</code> and <code>.PDF</code> wraps for the <strong>50g Powder Tin (Gold &amp; Kraft Editions)</strong>.
+              </p>
+              <ul style="font-size:0.83rem; color:var(--cream); padding-left:1.1rem; margin-top:0.65rem;">
+                <li><strong>Competitor Benchmark:</strong> Matches the exact 35g–59g jar size of Diaspora Co. ($13.50 / 35g), Simply Organic ($7.29 / 59g), and Burlap &amp; Barrel ($9.99 / 51g).</li>
+                <li><strong>Recommended True Bark Price:</strong> <strong>$12.50 ($0.250/g)</strong> — lowers entry price for a metal keepsake tin from $19.00 to $12.50, making it an unbeatable holiday gift &amp; boutique grocery shelf SKU.</li>
+              </ul>
+            </div>
+
+            <div class="strategy-box">
+              <span class="pill pill-sky" style="margin-bottom:0.4rem;">HOLIDAY / GIFTING AOV</span>
+              <h3>Launch SKU #3: The "Ceylon Connoisseur Trio" ($48.00)</h3>
+              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
+                Combine all three formats into a single flagship gift &amp; discovery bundle that automatically qualifies for Free Shipping ($45+):
+              </p>
+              <ul style="font-size:0.83rem; color:var(--cream); padding-left:1.1rem; margin-top:0.65rem;">
+                <li><strong>Includes:</strong> 1× 100g Gold Cylinder Tin + 1× 50g Alba Quills Pouch + 1× Box of 25 (5g Barista Sticks).</li>
+                <li><strong>Bundle Value:</strong> $55.00 separate value → <strong>$48.00 Bundle Price</strong> ($40.80 with `TRUEBARK15` or Subscribe).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Gemini API Key Configuration -->
+  <dialog id="api-key-modal">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; color:var(--gold-light); margin-bottom:0.5rem;">
+      ⚡ Connect Gemini API Key (Optional Live LLM Mode)
+    </h3>
+    <p style="font-size:0.84rem; color:var(--stone); margin-bottom:1rem;">
+      The True Bark Market Intelligence Agent works out-of-the-box using its built-in quantitative market &amp; unit-economics engine. Optionally paste a Google AI Studio <code>GEMINI_API_KEY</code> below to enable live generative synthesis with <code>gemini-2.5-flash</code> (stored only in your browser's <code>localStorage</code>).
+    </p>
+    <div style="margin-bottom:1rem;">
+      <label for="gemini-api-key-input" style="display:block; font-size:0.78rem; color:var(--gold-light); margin-bottom:0.35rem; font-weight:600;">
+        Google Gemini API Key:
+      </label>
+      <input type="password" id="gemini-api-key-input" class="sim-Input" placeholder="AIzaSy...">
+      <p style="font-size:0.74rem; color:var(--stone-muted); margin-top:0.35rem;">
+        Need a key? Get one from <a href="https://aistudio.google.com/app/api-keys" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:underline;">Google AI Studio</a>.
+      </p>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="clearGeminiApiKey()">Clear Key</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('api-key-modal').close()">Cancel</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="saveGeminiApiKey()">Save &amp; Enable Live Gemini</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Add Custom Competitor -->
+  <dialog id="add-competitor-modal">
+    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.55rem; color:var(--gold-light); margin-bottom:0.5rem;">
+      + Benchmark a Custom Competitor Product
+    </h3>
+    <p style="font-size:0.84rem; color:var(--stone); margin-bottom:1rem;">
+      Add any spice brand or coffee companion SKU to immediately calculate its <code>$/gram</code> and compare it against True Bark in the chart and table.
+    </p>
+    <form onsubmit="handleAddCustomCompetitor(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+      <div>
+        <label style="font-size:0.78rem; color:var(--gold-light); display:block; margin-bottom:0.25rem;">Brand &amp; Product Name</label>
+        <input type="text" id="comp-name" class="sim-Input" placeholder="e.g. Cinnamon Hill Organic Ceylon Powder" required>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+        <div>
+          <label style="font-size:0.78rem; color:var(--gold-light); display:block; margin-bottom:0.25rem;">Retail Price ($ USD)</label>
+          <input type="number" id="comp-price" class="sim-Input" step="0.01" min="1" placeholder="14.99" required>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:var(--gold-light); display:block; margin-bottom:0.25rem;">Net Weight (Grams)</label>
+          <input type="number" id="comp-grams" class="sim-Input" step="1" min="5" placeholder="60" required>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+        <div>
+          <label style="font-size:0.78rem; color:var(--gold-light); display:block; margin-bottom:0.25rem;">Segment Tier</label>
+          <select id="comp-segment" class="sim-select">
+            <option value="artisan">Heirloom Single-Origin</option>
+            <option value="retail">Organic Retail Jar</option>
+            <option value="barista">Barista Single-Serve</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem; color:var(--gold-light); display:block; margin-bottom:0.25rem;">Origin / Grade</label>
+          <input type="text" id="comp-origin" class="sim-Input" placeholder="Sri Lanka (C4/C5)">
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem; margin-top:0.5rem;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('add-competitor-modal').close()">Cancel</button>
+        <button type="submit" class="btn btn-primary btn-sm">Add to Benchmark</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="market-agent.js"></script>
+</body>
+</html>

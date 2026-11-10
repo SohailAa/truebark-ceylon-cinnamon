@@ -31,7 +31,8 @@ const PRODUCTS = [
     ],
     variants: [
       { id: "gold-tin-125mm", name: "100g Gold Cylinder Tin (73×120mm)", price: 19.00, subPrice: 16.15 },
-      { id: "gold-tin-duo", name: "2-Pack Gold Tins (200g)", price: 39.00, subPrice: 33.15 }
+      { id: "gold-tin-50g", name: "50g Gold Cylinder Tin (19 Servings)", price: 12.50, subPrice: 10.63 },
+      { id: "gold-tin-duo", name: "2-Pack 100g Gold Tins (200g — Save $4)", price: 34.00, subPrice: 28.90 }
     ],
     defaultVariantIndex: 0
   },
@@ -40,7 +41,7 @@ const PRODUCTS = [
     name: "Ceylon Cinnamon Powder — Artisan Kraft Cylinder Tin",
     subtitle: "100g Composite Cylinder Can (73×120mm) | Matte Caramel Kraft Edition",
     category: "tins",
-    categoryName: "100g Cylinder Tins",
+    categoryName: "100g & 50g Cylinder Tins",
     badge: "Artisan Kraft Can",
     rating: 4.96,
     reviewsCount: 142,
@@ -59,7 +60,8 @@ const PRODUCTS = [
     ],
     variants: [
       { id: "brown-tin-125mm", name: "100g Kraft Cylinder Tin (73×120mm)", price: 17.00, subPrice: 14.45 },
-      { id: "brown-tin-refill", name: "2-Pack Kraft Tins (200g)", price: 37.00, subPrice: 31.45 }
+      { id: "brown-tin-50g", name: "50g Kraft Cylinder Tin (19 Servings)", price: 11.50, subPrice: 9.78 },
+      { id: "brown-tin-refill", name: "2-Pack 100g Kraft Tins (200g — Save $4)", price: 30.00, subPrice: 25.50 }
     ],
     defaultVariantIndex: 0
   },
@@ -68,8 +70,8 @@ const PRODUCTS = [
     name: "100g Cylinder Tins — Twin Reserve Duo",
     subtitle: "Gold-Rim Dark Espresso Can + Black-Rim Artisan Kraft Can (2x 100g / 73×120mm)",
     category: "tins",
-    categoryName: "100g Cylinder Tins",
-    badge: "Twin Cylinder Set",
+    categoryName: "100g & 50g Cylinder Tins",
+    badge: "Twin Reserve (Save $4)",
     rating: 5.00,
     reviewsCount: 98,
     description: "The complete 100g cylinder tin reserve. Includes both the Gold-Rimmed Dark Espresso Cylinder Can and the Black-Rimmed Artisan Kraft Cylinder Can (73mm × 120mm composite cans).",
@@ -85,20 +87,49 @@ const PRODUCTS = [
       "assets/labels/Label_2_CAD_Dieline_245x119mm_UHD.jpg"
     ],
     variants: [
-      { id: "tall-125mm-set", name: "Twin Reserve Duo (1 Gold + 1 Kraft)", price: 39.00, subPrice: 33.15 }
+      { id: "tall-125mm-set", name: "Twin Reserve Duo (1 Gold + 1 Kraft 100g)", price: 32.00, subPrice: 27.20 },
+      { id: "tin-50g-twin-set", name: "50g Twin Trial Duo (1 Gold + 1 Kraft 50g)", price: 21.00, subPrice: 17.85 }
+    ],
+    defaultVariantIndex: 0
+  },
+  {
+    id: "true-bark-powder-50g-tin",
+    name: "Ceylon Cinnamon Powder — 50g Keepsake Cylinder Tin",
+    subtitle: "50g Composite Cylinder Can (19 Servings) | 245×119mm Heritage Wrap in Gold & Kraft Editions",
+    category: "tins",
+    categoryName: "100g & 50g Cylinder Tins",
+    badge: "50g Keepsake Tin",
+    rating: 4.99,
+    reviewsCount: 76,
+    description: "Our 50g (1.76oz / 19 servings) keepsake composite cylinder tin wrapped in 245mm × 119mm Sri Lankan botanical lithography. Filled with cold-stone milled Alba & C5 Ceylon cinnamon powder—ideal for espresso bars, gifting, or first-time discovery.",
+    weight: "Net Wt 50g (1.76oz) | 19 Servings",
+    coumarin: "< 0.003% (Lab Certified)",
+    origin: "Matara & Galle Estates, Sri Lanka",
+    image: "assets/images/gold-espresso-tin-hd.jpg",
+    gallery: [
+      "assets/images/gold-espresso-tin-hd.jpg",
+      "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionA_Gold.jpg",
+      "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionB_Kraft.jpg",
+      "assets/images/sample-brown-tin-hd.jpg",
+      "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg"
+    ],
+    variants: [
+      { id: "tin-50g-edition-a-gold", name: "50g Gold Cylinder Tin (Edition A)", price: 12.50, subPrice: 10.63 },
+      { id: "tin-50g-edition-b-kraft", name: "50g Artisan Kraft Tin (Edition B)", price: 11.50, subPrice: 9.78 },
+      { id: "tin-50g-duo-bundle", name: "50g Twin Duo (1 Gold + 1 Kraft)", price: 21.00, subPrice: 17.85 }
     ],
     defaultVariantIndex: 0
   },
   {
     id: "true-bark-cinnamon-pouch-100g",
-    name: "Ceylon Cinnamon Powder — 100g Window Pouch & Jar",
+    name: "Ceylon Cinnamon Powder — 100g Eco-Refill Window Pouch",
     subtitle: "100g Stand-Up Pouch (15×24×3cm) | Unified Heritage Tin-Style Front (8×12cm) & Rear (10×14cm) Labels",
     category: "pouches",
     categoryName: "Ceylon Cinnamon Pouches",
-    badge: "100g Pouch & Jar",
+    badge: "100g Refill Pouch",
     rating: 4.99,
     reviewsCount: 164,
-    description: "100% pure Sri Lankan Alba & C5 Ceylon cinnamon stone-milled into a fine, aromatic powder. Packaged in our 15cm × 24cm × 3cm (100g / 3.5oz) matte stand-up window pouch featuring the exact Sri Lankan heritage lithography as our 100g Cylinder Tins (8×12cm front & 10×14cm rear stickers).",
+    description: "100% pure Sri Lankan Alba & C5 Ceylon cinnamon stone-milled into a fine, aromatic powder. Packaged in our 15cm × 24cm × 3cm (100g / 3.5oz) resealable stand-up window pouch—engineered as the eco-friendly refill for your 100g True Bark Cylinder Tin.",
     weight: "Net Wt 100g (3.5oz) | 15×24×3cm Pouch",
     coumarin: "< 0.004% (Lab Certified)",
     origin: "Matara & Galle Highlands, Sri Lanka",
@@ -114,10 +145,10 @@ const PRODUCTS = [
       "assets/labels/TinHeritage_Back_Pouch_Label_Ceylon_Cinnamon_100g_UHD.jpg?v=tin2026"
     ],
     variants: [
-      { id: "cinnamon-pouch-100g", name: "100g Window Pouch — Artisan Kraft (15×24×3cm)", price: 18.00, subPrice: 15.30 },
-      { id: "cinnamon-pouch-100g-gold", name: "100g Window Pouch — Dark Gold Edition (15×24×3cm)", price: 18.00, subPrice: 15.30 },
-      { id: "cinnamon-pouch-jar-bundle", name: "100g Pouch + Shaker Jar Duo", price: 30.00, subPrice: 25.50 },
-      { id: "cinnamon-pouch-200g", name: "2-Pack 100g Pouches (200g)", price: 32.00, subPrice: 27.20 }
+      { id: "cinnamon-pouch-100g", name: "100g Window Pouch — Artisan Kraft (15×24×3cm)", price: 15.00, subPrice: 12.75 },
+      { id: "cinnamon-pouch-100g-gold", name: "100g Window Pouch — Dark Gold Edition (15×24×3cm)", price: 15.00, subPrice: 12.75 },
+      { id: "cinnamon-pouch-jar-bundle", name: "100g Pouch + Shaker Jar Duo", price: 27.00, subPrice: 22.95 },
+      { id: "cinnamon-pouch-200g", name: "2-Pack 100g Pouches (200g — Save $3)", price: 27.00, subPrice: 22.95 }
     ],
     defaultVariantIndex: 0
   },
@@ -146,39 +177,68 @@ const PRODUCTS = [
       "assets/labels/TinHeritage_Back_Pouch_Label_Ceylon_Cinnamon_50g_UHD.jpg?v=tin2026"
     ],
     variants: [
-      { id: "cinnamon-pouch-50g", name: "50g Window Pouch — Artisan Kraft (12×20×2cm)", price: 12.00, subPrice: 10.20 },
-      { id: "cinnamon-pouch-50g-gold", name: "50g Window Pouch — Dark Gold Edition (12×20×2cm)", price: 12.00, subPrice: 10.20 },
-      { id: "cinnamon-pouch-50g-3pack", name: "3-Pack 50g Pouches (150g)", price: 32.00, subPrice: 27.20 }
+      { id: "cinnamon-pouch-50g", name: "50g Window Pouch — Artisan Kraft (12×20×2cm)", price: 11.00, subPrice: 9.35 },
+      { id: "cinnamon-pouch-50g-gold", name: "50g Window Pouch — Dark Gold Edition (12×20×2cm)", price: 11.00, subPrice: 9.35 },
+      { id: "cinnamon-pouch-50g-3pack", name: "3-Pack 50g Pouches (150g — Save $4)", price: 29.00, subPrice: 24.65 }
+    ],
+    defaultVariantIndex: 0
+  },
+  {
+    id: "true-bark-alba-quills-pouch-50g",
+    name: "Ceylon Cinnamon Alba Quills — 50g Whole Sticks Pouch",
+    subtitle: "50g Stand-Up Pouch (12×20×2cm) | Hand-Rolled Paper-Thin Alba Quills | 8×12cm & 10×14cm Labels",
+    category: "pouches",
+    categoryName: "Ceylon Cinnamon Pouches & Quills",
+    badge: "Whole Alba Quills (50g)",
+    rating: 5.00,
+    reviewsCount: 92,
+    description: "Slender, multi-layered 0.3mm inner-bark Alba grade Ceylon cinnamon quills hand-rolled by Southern Sri Lankan master peelers. Sealed in an airtight 50g stand-up pouch for simmering in masala chai, steeping with pour-over coffee grounds, or infusing artisanal syrups.",
+    weight: "Net Wt 50g (1.76oz) | Whole Alba Quills",
+    coumarin: "< 0.003% (Lab Certified)",
+    origin: "Matara Estate, Sri Lanka",
+    image: "assets/images/quills-dish-hd.jpg",
+    gallery: [
+      "assets/images/quills-dish-hd.jpg",
+      "assets/images/cinnamon-stick-detail.jpg",
+      "assets/labels/TrueBark_Cinnamon_Sticks_50g_Pouch_Front_8x12cm_EditionA_Gold.jpg",
+      "assets/labels/TrueBark_Cinnamon_Sticks_50g_Pouch_Behind_10x14cm_EditionA_Gold.jpg",
+      "assets/labels/TrueBark_Cinnamon_Sticks_50g_Pouch_Front_8x12cm_EditionB_Kraft.jpg",
+      "assets/labels/TrueBark_Cinnamon_Sticks_50g_Pouch_Behind_10x14cm_EditionB_Kraft.jpg"
+    ],
+    variants: [
+      { id: "alba-quills-50g-gold", name: "50g Alba Quills Pouch — Dark Gold Edition", price: 14.00, subPrice: 11.90 },
+      { id: "alba-quills-50g-kraft", name: "50g Alba Quills Pouch — Artisan Kraft", price: 14.00, subPrice: 11.90 },
+      { id: "alba-quills-100g-2pack", name: "2-Pack Alba Quills Pouches (100g — Save $3)", price: 25.00, subPrice: 21.25 }
     ],
     defaultVariantIndex: 0
   },
   {
     id: "true-bark-sugar-mix",
-    name: "Ceylon Cinnamon — 5g Barista Sticks",
-    subtitle: "5g Single-Serve Alu-Foil Sticks (52×115mm Web / 22×115mm Stick) | Hand-Harvested Alba & C5",
+    name: "Ceylon Cinnamon — 1g Barista Sticks",
+    subtitle: "1g Single-Serve Alu-Foil Sticks (52×115mm Web / 22×115mm Stick) | Hand-Harvested Alba & C5",
     category: "sticks",
     categoryName: "Single-Serve Sticks",
-    badge: "5g Barista Stick (52×115mm)",
+    badge: "1g Barista Stick (52×115mm)",
     rating: 4.98,
     reviewsCount: 184,
-    description: "Formulated for specialty coffee lovers. Micro-milled pure Ceylon cinnamon sealed in 52mm × 115mm nitrogen-flushed Alu-foil paper pack sticks (22mm × 115mm folded). Melts into espresso crema, lattes, or oatmeal without astringent sediment.",
-    weight: "5g per stick (52×115mm Alu-Foil Pack | Net Wt 50g / 125g / 250g)",
+    description: "Formulated for specialty coffee lovers. Micro-milled pure Ceylon cinnamon (1g / 0.035 oz / ½ tsp single-serve dose) sealed in 52mm × 115mm nitrogen-flushed Alu-foil paper pack sticks (22mm × 115mm folded). Melts into espresso crema, lattes, or oatmeal without astringent sediment.",
+    weight: "1g per stick (52×115mm Alu-Foil Pack | Net Wt 10g / 25g / 50g)",
     coumarin: "< 0.004% (Lab Certified)",
     origin: "Southern Coast, Sri Lanka",
     image: "assets/images/sugar-mix-square.jpg",
     gallery: [
       "assets/images/sugar-mix-square.jpg",
-      "assets/labels/TinHeritage_Supplier_Sachet_52x115mm_Complete_Spec_Sheet_UHD.jpg",
-      "assets/labels/Sachet_CAD_Dieline_52x115mm_UHD.jpg",
-      "assets/labels/Official_Sachet_Roll_Wrap_52x115mm_Full_Web_UHD.jpg",
-      "assets/labels/Official_Sachet_Label_52x115mm_Front_Foil_UHD.jpg",
+      "assets/labels/TinHeritage_Supplier_Sachet_52x115mm_Complete_Spec_Sheet_UHD.jpg?v=1g2026",
+      "assets/labels/Sachet_CAD_Dieline_52x115mm_UHD.jpg?v=1g2026",
+      "assets/labels/Official_Sachet_Roll_Wrap_52x115mm_Full_Web_UHD.jpg?v=1g2026",
+      "assets/labels/Official_Sachet_Label_52x115mm_Front_Foil_UHD.jpg?v=1g2026",
       "assets/images/sachet-supplier-ortho.jpg",
       "assets/images/sugar-mix-sachets.jpg"
     ],
     variants: [
-      { id: "box-25", name: "Box of 25 Sticks", price: 22.00, subPrice: 18.70 },
-      { id: "box-50", name: "Cafe Box of 50", price: 38.00, subPrice: 32.30 },
-      { id: "sample-10", name: "10-Pack Sampler", price: 9.50, subPrice: 8.08 }
+      { id: "box-25", name: "Box of 25 Sticks (25g)", price: 22.00, subPrice: 18.70 },
+      { id: "box-50", name: "Cafe Box of 50 (50g — Save $6)", price: 36.00, subPrice: 30.60 },
+      { id: "sample-10", name: "10-Pack Sampler (10g)", price: 9.50, subPrice: 8.08 }
     ],
     defaultVariantIndex: 0
   }
@@ -189,8 +249,10 @@ const cardSelectedVariants = {
   "true-bark-powder-gold-tin": 0,
   "true-bark-powder-brown-tin": 0,
   "true-bark-tins-duo": 0,
+  "true-bark-powder-50g-tin": 0,
   "true-bark-cinnamon-pouch-100g": 0,
   "true-bark-cinnamon-pouch-50g": 0,
+  "true-bark-alba-quills-pouch-50g": 0,
   "true-bark-sugar-mix": 0
 };
 
