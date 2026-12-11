@@ -316,6 +316,15 @@ function setupDialogPolyfillFallbacks() {
 // =============================================================================
 // Video Controls
 // =============================================================================
+const SVG_ICONS = {
+  pause: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`,
+  play: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`,
+  muted: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`,
+  sound: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`,
+  bag: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`,
+  check: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+};
+
 function initVideoControls() {
   const video = document.getElementById("hero-video");
   const playBtn = document.getElementById("video-play-btn");
@@ -325,15 +334,22 @@ function initVideoControls() {
   const muteIcon = document.getElementById("mute-status-icon");
   const muteText = document.getElementById("mute-status-text");
 
+  // Honor prefers-reduced-motion: pause decorative background video by default
+  if (video && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.pause();
+    if (playIcon) playIcon.innerHTML = SVG_ICONS.play;
+    if (playText) playText.textContent = "Play Video";
+  }
+
   if (video && playBtn) {
     playBtn.addEventListener("click", () => {
       if (video.paused) {
         video.play();
-        if (playIcon) playIcon.innerHTML = "&#10074;&#10074;";
+        if (playIcon) playIcon.innerHTML = SVG_ICONS.pause;
         if (playText) playText.textContent = "Pause Video";
       } else {
         video.pause();
-        if (playIcon) playIcon.innerHTML = "&#9658;";
+        if (playIcon) playIcon.innerHTML = SVG_ICONS.play;
         if (playText) playText.textContent = "Play Video";
       }
     });
@@ -343,10 +359,10 @@ function initVideoControls() {
     muteBtn.addEventListener("click", () => {
       video.muted = !video.muted;
       if (video.muted) {
-        if (muteIcon) muteIcon.innerHTML = "&#128263;";
+        if (muteIcon) muteIcon.innerHTML = SVG_ICONS.muted;
         if (muteText) muteText.textContent = "Muted";
       } else {
-        if (muteIcon) muteIcon.innerHTML = "&#128266;";
+        if (muteIcon) muteIcon.innerHTML = SVG_ICONS.sound;
         if (muteText) muteText.textContent = "Sound On";
       }
     });
@@ -382,6 +398,60 @@ function initCurrencySelector() {
 // =============================================================================
 // Product Catalog Rendering (Streamlined with Instant Card Actions)
 // =============================================================================
+function buildProductCardHTML(product) {
+  const selectedVIndex = cardSelectedVariants[product.id] ?? product.defaultVariantIndex;
+  const activeVariant = product.variants[selectedVIndex] || product.variants[0];
+
+  return `
+    <article class="product-card" data-product-id="${product.id}">
+      <div class="card-media-wrap" onclick="openProductModal('${product.id}')">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          class="card-img"
+          loading="lazy"
+          decoding="async">
+        <span class="card-badge">${product.badge}</span>
+        <button class="quick-view-overlay-btn" type="button" onclick="event.stopPropagation(); openProductModal('${product.id}')">Quick View</button>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">${product.name}</h3>
+        <p class="card-subtitle">${product.subtitle.split('|')[0].trim()}</p>
+        <div class="card-meta-row">
+          <span class="card-rating">&#9733; ${product.rating.toFixed(2)}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>${product.reviewsCount} reviews</span>
+        </div>
+        <p class="card-desc">${product.description}</p>
+
+        ${product.variants.length > 1 ? `
+          <div class="card-variants-row">
+            ${product.variants.map((v, idx) => `
+              <button
+                type="button"
+                class="variant-btn-pill ${idx === selectedVIndex ? 'active-pill' : ''}"
+                aria-pressed="${idx === selectedVIndex ? 'true' : 'false'}"
+                onclick="selectCardVariant('${product.id}', ${idx})">
+                ${v.name}
+              </button>
+            `).join("")}
+          </div>
+        ` : ''}
+
+        <div class="card-footer">
+          <div class="price-container">
+            <span class="card-price">${formatPrice(activeVariant.price)}</span>
+            <span class="card-sub-price">Subscribe: ${formatPrice(activeVariant.subPrice)}</span>
+          </div>
+          <button type="button" class="btn btn-gold btn-card-add" onclick="quickAddToCartSelected('${product.id}', 1)">
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
 function renderProductGrid() {
   const grid = document.getElementById("product-grid");
   if (!grid) return;
@@ -390,60 +460,7 @@ function renderProductGrid() {
     ? PRODUCTS
     : PRODUCTS.filter((p) => p.category === activeFilter);
 
-  grid.innerHTML = filtered.map((product) => {
-    const selectedVIndex = cardSelectedVariants[product.id] ?? product.defaultVariantIndex;
-    const activeVariant = product.variants[selectedVIndex] || product.variants[0];
-
-    return `
-      <article class="product-card" data-product-id="${product.id}">
-        <div class="card-media-wrap" onclick="openProductModal('${product.id}')" role="button" aria-label="Quick view ${product.name}">
-          <img 
-            src="${product.image}" 
-            alt="${product.name}" 
-            class="card-img" 
-            loading="lazy"
-            decoding="async">
-          <span class="card-badge">${product.badge}</span>
-          <button class="quick-view-overlay-btn" type="button">Quick View</button>
-        </div>
-        <div class="card-body">
-          <span class="card-category">${product.categoryName}</span>
-          <h3 class="card-title">${product.name}</h3>
-          <p class="card-subtitle"><em>${product.subtitle.split('|')[0].trim()}</em></p>
-          <div class="card-meta-row">
-            <span class="card-rating">&#9733; ${product.rating.toFixed(2)}</span>
-            <span>&bull;</span>
-            <span>${product.reviewsCount} reviews</span>
-          </div>
-          <p class="card-desc">${product.description}</p>
-
-          ${product.variants.length > 1 ? `
-            <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
-              ${product.variants.map((v, idx) => `
-                <button 
-                  type="button" 
-                  class="variant-btn-pill ${idx === selectedVIndex ? 'active-pill' : ''}" 
-                  onclick="selectCardVariant('${product.id}', ${idx})"
-                  style="padding: 4px 10px; font-size: 0.72rem; border-radius: 4px; border: 1px solid ${idx === selectedVIndex ? 'var(--color-espresso)' : 'var(--color-cream-border)'}; background: ${idx === selectedVIndex ? 'var(--color-espresso)' : 'var(--color-white)'}; color: ${idx === selectedVIndex ? 'var(--color-gold-bright)' : 'var(--color-text-secondary)'}; cursor: pointer; font-weight: 600;">
-                  ${v.name}
-                </button>
-              `).join("")}
-            </div>
-          ` : ''}
-
-          <div class="card-footer">
-            <div class="price-container">
-              <span class="card-price">${formatPrice(activeVariant.price)}</span>
-              <span class="card-sub-price">Sub & Save: ${formatPrice(activeVariant.subPrice)}</span>
-            </div>
-            <button class="btn btn-gold btn-card-add" onclick="quickAddToCartSelected('${product.id}', 1)">
-              Add to Bag
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+  grid.innerHTML = filtered.map(buildProductCardHTML).join("");
 }
 
 function selectCardVariant(productId, variantIndex) {
@@ -513,10 +530,10 @@ function openProductModal(productId) {
   imgElem.src = product.image;
   imgElem.alt = product.name;
   badgeElem.textContent = product.badge;
-  catElem.textContent = product.categoryName;
+  if (catElem) catElem.textContent = product.categoryName;
   titleElem.textContent = product.name;
   if (subElem) subElem.textContent = product.subtitle;
-  ratingElem.textContent = `${product.rating} (${product.reviewsCount} verified reviews)`;
+  ratingElem.textContent = `${product.rating.toFixed(2)} (${product.reviewsCount} verified reviews)`;
   descElem.textContent = product.description;
   if (qtyInput) qtyInput.value = 1;
 
@@ -530,7 +547,10 @@ function openProductModal(productId) {
 
   const onetimeRadio = document.querySelector('input[name="purchase_plan"][value="onetime"]');
   if (onetimeRadio) onetimeRadio.checked = true;
-  document.getElementById("plan-onetime").classList.add("selected");
+  const planOnetime = document.getElementById("plan-onetime");
+  const planSub = document.getElementById("plan-sub");
+  if (planOnetime) planOnetime.classList.add("selected");
+  if (planSub) planSub.classList.remove("selected");
   // Render gallery thumbnails
   const thumbsContainer = document.getElementById("modal-thumbnails");
   if (thumbsContainer && product.gallery && product.gallery.length > 1) {
@@ -711,7 +731,7 @@ function updateCartUI() {
     if (itemsContainer) {
       itemsContainer.innerHTML = `
         <div class="cart-empty-state">
-          <div class="empty-icon">&#128722;</div>
+          <div class="empty-icon" aria-hidden="true">${SVG_ICONS.bag}</div>
           <p>Your bag is currently empty.</p>
           <a href="#quick-order-section" class="btn btn-gold btn-sm" onclick="closeCartDrawer()">Shop True Bark Collection</a>
         </div>
@@ -808,14 +828,18 @@ function openCartDrawer() {
   if (overlay) {
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
+    const closeBtn = document.getElementById("cart-close-btn");
+    if (closeBtn) closeBtn.focus();
   }
 }
 
 function closeCartDrawer() {
   const overlay = document.getElementById("cart-drawer-overlay");
-  if (overlay) {
+  if (overlay && overlay.classList.contains("open")) {
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
+    const trigger = document.getElementById("cart-trigger");
+    if (trigger) trigger.focus();
   }
 }
 
@@ -869,7 +893,22 @@ function closeCheckoutModal() {
 
 function updateShippingMethod(speed) {
   selectedShippingSpeed = speed;
+  const stdCard = document.getElementById("ship-opt-standard");
+  const expCard = document.getElementById("ship-opt-express");
+  if (stdCard) stdCard.classList.toggle("selected", speed === "standard");
+  if (expCard) expCard.classList.toggle("selected", speed === "express");
   renderCheckoutSummary();
+}
+
+function selectPaymentMethod(radioInput) {
+  document.querySelectorAll(".payment-pill").forEach((pill) => pill.classList.remove("active"));
+  if (radioInput && radioInput.closest(".payment-pill")) {
+    radioInput.closest(".payment-pill").classList.add("active");
+  }
+  const cardBox = document.getElementById("card-fields-box");
+  if (cardBox && radioInput) {
+    cardBox.style.display = radioInput.value === "card" ? "block" : "none";
+  }
 }
 
 function renderCheckoutSummary() {
@@ -889,7 +928,7 @@ function renderCheckoutSummary() {
       <img src="${item.image}" alt="${item.name}">
       <div class="c-title">
         ${item.name}
-        <small style="display:block; color:#888;">${item.variantName} x ${item.quantity}</small>
+        <small class="checkout-item-sub">${item.variantName} &times; ${item.quantity}</small>
       </div>
       <strong>${formatPrice(item.price * item.quantity)}</strong>
     </div>
@@ -1009,14 +1048,13 @@ function showToast(message) {
 
   const toast = document.createElement("div");
   toast.className = "toast";
-  toast.innerHTML = `<span class="toast-gold-check">&#10003;</span> <span>${message}</span>`;
+  toast.innerHTML = `<span class="toast-gold-check" aria-hidden="true">${SVG_ICONS.check}</span><span>${message}</span>`;
   container.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transform = "translateY(10px)";
-    setTimeout(() => toast.remove(), 300);
-  }, 3500);
+    toast.classList.add("leaving");
+    setTimeout(() => toast.remove(), 380);
+  }, 3400);
 }
 
 function setupEventListeners() {
@@ -1025,7 +1063,15 @@ function setupEventListeners() {
   if (toggle && nav) {
     toggle.addEventListener("click", () => {
       const active = nav.classList.toggle("mobile-active");
-      toggle.setAttribute("aria-expanded", active);
+      toggle.setAttribute("aria-expanded", String(active));
+    });
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (nav.classList.contains("mobile-active")) {
+          nav.classList.remove("mobile-active");
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
     });
   }
 
@@ -1062,15 +1108,46 @@ function setupEventListeners() {
 
   if (searchTrigger && searchOverlay) {
     searchTrigger.addEventListener("click", () => {
-      searchOverlay.hidden = !searchOverlay.hidden;
-      if (!searchOverlay.hidden) searchInput.focus();
+      const willOpen = searchOverlay.hidden;
+      searchOverlay.hidden = !willOpen;
+      searchTrigger.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen && searchInput) searchInput.focus();
     });
   }
   if (searchClose && searchOverlay) {
     searchClose.addEventListener("click", () => {
       searchOverlay.hidden = true;
+      if (searchTrigger) {
+        searchTrigger.setAttribute("aria-expanded", "false");
+        searchTrigger.focus();
+      }
     });
   }
+
+  // Keyboard Escape dismissal for Cart Drawer, Search Overlay, and Mobile Nav
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (cartOverlay && cartOverlay.classList.contains("open")) {
+      closeCartDrawer();
+      return;
+    }
+    if (searchOverlay && !searchOverlay.hidden) {
+      searchOverlay.hidden = true;
+      if (searchTrigger) {
+        searchTrigger.setAttribute("aria-expanded", "false");
+        searchTrigger.focus();
+      }
+      return;
+    }
+    if (nav && nav.classList.contains("mobile-active")) {
+      nav.classList.remove("mobile-active");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    }
+  });
+
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       const query = e.target.value.toLowerCase().trim();
@@ -1079,35 +1156,15 @@ function setupEventListeners() {
         return;
       }
       const grid = document.getElementById("product-grid");
-      const matched = PRODUCTS.filter((p) => 
+      const matched = PRODUCTS.filter((p) =>
         p.name.toLowerCase().includes(query) ||
         p.description.toLowerCase().includes(query) ||
         p.subtitle.toLowerCase().includes(query)
       );
       if (matched.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px;">No spices matching "${query}". Try "Cinnamon Sticks", "Tin", or "Powder".</div>`;
+        grid.innerHTML = `<div class="text-center" style="grid-column: 1 / -1; padding: 48px 20px; color: var(--color-text-secondary);">No harvests matching &ldquo;${query}&rdquo;. Try &ldquo;Cylinder Tin&rdquo;, &ldquo;Pouch&rdquo;, or &ldquo;Sticks&rdquo;.</div>`;
       } else {
-        grid.innerHTML = matched.map((product) => {
-          const defaultVariant = product.variants[product.defaultVariantIndex];
-          return `
-            <article class="product-card" data-product-id="${product.id}">
-              <div class="card-media-wrap" onclick="openProductModal('${product.id}')">
-                <img src="${product.image}" alt="${product.name}" class="card-img" loading="lazy">
-                <span class="card-badge">${product.badge}</span>
-                <button class="quick-view-overlay-btn" type="button">Quick View</button>
-              </div>
-              <div class="card-body">
-                <span class="card-category">${product.categoryName}</span>
-                <h3 class="card-title">${product.name}</h3>
-                <p class="card-desc">${product.description}</p>
-                <div class="card-footer">
-                  <span class="card-price">${formatPrice(defaultVariant.price)}</span>
-                  <button class="btn btn-gold btn-card-add" onclick="quickAddToCartSelected('${product.id}', 1)">Add to Bag</button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join("");
+        grid.innerHTML = matched.map(buildProductCardHTML).join("");
       }
     });
   }

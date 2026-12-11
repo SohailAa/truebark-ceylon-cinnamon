@@ -4,26 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>True Bark | AI Market Research, Pricing Benchmark &amp; Growth Agent</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23140D09'/%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%23E8C97E' stroke-width='2.2'/%3E%3Cpath d='M20 11c-3.5 0-6.2 2.8-6.2 6.2 0 2.4 1.4 4.6 3.5 5.6L17 30h6l-.3-7.2c2.1-1 3.5-3.2 3.5-5.6C26.2 13.8 23.5 11 20 11z' fill='%23E8C97E'/%3E%3C/svg%3E">
   <meta name="description" content="Interactive Market Research & Growth Intelligence Agent for True Bark Ceylon Cinnamon. Benchmark unit economics against single-origin competitors, resolve pricing anomalies, and model DTC + B2B cafe growth.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --espresso: #140C08;
+      --espresso: #140D09;
       --espresso-deep: #0E0805;
-      --espresso-card: #1E130D;
-      --espresso-elevated: #281A12;
-      --gold: #D4AF37;
-      --gold-light: #E8C67C;
+      --espresso-card: #1D140E;
+      --espresso-elevated: #271C15;
+      --gold: #C8A156;
+      --gold-light: #E8C97E;
       --gold-muted: #9F7E36;
       --kraft: #C89D66;
       --bark: #8A3C1B;
-      --cream: #FAF6F0;
-      --stone: #C4B5A5;
-      --stone-muted: #8E7B70;
-      --border: rgba(212, 175, 55, 0.26);
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --cream: #F7F4EF;
+      --stone: #CEC3B6;
+      --stone-muted: #9C8E82;
+      --border: rgba(232, 201, 126, 0.24);
+      --border-subtle: rgba(255, 255, 255, 0.1);
       --emerald: #34D399;
       --emerald-bg: rgba(52, 211, 153, 0.12);
       --amber: #FBBF24;
@@ -32,23 +33,44 @@
       --rose-bg: rgba(248, 113, 113, 0.14);
       --sky: #60A5FA;
       --sky-bg: rgba(96, 165, 250, 0.12);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    ::selection { background: var(--gold-light); color: var(--espresso); }
+    :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
     body {
       background: var(--espresso);
       color: var(--cream);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       padding-bottom: 5rem;
       min-height: 100vh;
+      caret-color: var(--gold-light);
     }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 14px;
+      z-index: 1000;
+      background: var(--gold-light);
+      color: var(--espresso);
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform 180ms var(--ease-out);
+    }
+    .skip-link:focus-visible { transform: translateY(0); }
 
     /* Top Header */
     .studio-header {
-      background: linear-gradient(180deg, #100906 0%, #1C110B 100%);
-      border-bottom: 2px solid var(--gold);
+      background: #100906;
+      border-bottom: 1px solid var(--border);
       padding: 1.5rem 2.5rem;
       display: flex;
       justify-content: space-between;
@@ -58,7 +80,6 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
     }
 
     .brand-block {
@@ -67,34 +88,25 @@
       gap: 1rem;
     }
 
-    .agent-pulse-badge {
+    .agent-status-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.38);
       color: var(--emerald);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 600;
       padding: 0.25rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.25rem;
+      margin-top: 0.35rem;
     }
 
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-      animation: pulseGlow 2s infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.2); }
     }
 
     .brand-title {
@@ -122,45 +134,48 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.65rem 1.15rem;
+      min-height: 42px;
+      padding: 0.6rem 1.15rem;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition:
+        transform 160ms var(--ease-out),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        filter 180ms ease;
       border: 1px solid var(--gold);
       font-family: inherit;
     }
 
+    .btn:active {
+      transform: scale(0.97);
+    }
+
     .btn-primary {
-      background: linear-gradient(135deg, #D4AF37 0%, #B38A22 100%);
-      color: #140C08;
+      background: linear-gradient(135deg, #E8C97E 0%, #B89138 100%);
+      color: #140D09;
       font-weight: 700;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
     .btn-outline {
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(232, 201, 126, 0.09);
       color: var(--gold-light);
     }
 
-    .btn-outline:hover {
-      background: rgba(212, 175, 55, 0.22);
-    }
-
     .btn-emerald {
-      background: rgba(52, 211, 153, 0.15);
+      background: rgba(52, 211, 153, 0.14);
       border-color: var(--emerald);
       color: var(--emerald);
     }
 
-    .btn-emerald:hover {
-      background: rgba(52, 211, 153, 0.26);
+    @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+      .btn-primary:active { transform: scale(0.97); }
+      .btn-outline:hover { background: rgba(232, 201, 126, 0.2); }
+      .btn-emerald:hover { background: rgba(52, 211, 153, 0.24); }
     }
 
     .btn-sm {
@@ -442,12 +457,12 @@
     }
 
     .chat-msg .metric-callout {
-      background: rgba(212, 175, 55, 0.1);
-      border-left: 3px solid var(--gold);
-      padding: 0.6rem 0.85rem;
-      border-radius: 0 8px 8px 0;
+      background: rgba(232, 201, 126, 0.08);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
       margin: 0.6rem 0;
-      font-size: 0.83rem;
+      font-size: 0.88rem;
     }
 
     .chat-input-bar {
@@ -568,8 +583,7 @@
     }
 
     .chart-fill.truebark {
-      background: linear-gradient(90deg, #E8C67C 0%, #D4AF37 100%);
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(90deg, #E8C97E 0%, #C8A156 100%);
     }
 
     .chart-fill.competitor-luxury {
@@ -589,7 +603,8 @@
 
     .chart-value {
       text-align: right;
-      font-weight: 700;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--gold-light);
     }
@@ -597,6 +612,8 @@
     /* Data Tables */
     .table-wrap {
       overflow-x: auto;
+      padding: 0.75rem;
+      background: rgba(14, 8, 5, 0.5);
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
     }
@@ -842,17 +859,18 @@
   </style>
 </head>
 <body>
+  <a href="#agent-workspace" class="skip-link">Skip to content</a>
 
   <!-- Sticky Header -->
   <header class="studio-header">
     <div class="brand-block">
       <div>
-        <div class="agent-pulse-badge">
-          <span class="pulse-dot"></span>
-          <span id="agent-engine-status">True Bark Market Intelligence Agent • Active</span>
+        <h1 class="brand-title">TRUE BARK: Market Research &amp; Consumer Growth Agent</h1>
+        <p class="brand-sub">Single-Origin Ceylon Pricing Benchmark &middot; Catalog Anomaly Auditor &middot; DTC &amp; B2B Cafe Growth Simulator</p>
+        <div class="agent-status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="agent-engine-status">True Bark Market Intelligence Engine &middot; Ready</span>
         </div>
-        <h1 class="brand-title">TRUE BARK — Market Research &amp; Consumer Growth Agent</h1>
-        <p class="brand-sub">Single-Origin Ceylon Pricing Benchmark • Catalog Anomaly Auditor • DTC &amp; B2B Cafe Growth Simulator</p>
       </div>
     </div>
     <div class="header-actions no-print">
@@ -1303,38 +1321,36 @@
               <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
                 Currently, every single True Bark SKU ($9.50 to $39.00) sits below the <strong>$45.00 Free Shipping threshold</strong>. Customers buying 1 Gold Tin ($19) face a $26 gap to unlock free shipping.
               </p>
-              <div style="margin-top:0.85rem; font-size:0.83rem; background:rgba(212,175,55,0.08); padding:0.75rem; border-radius:8px; border-left:3px solid var(--gold);">
+              <div style="margin-top:0.85rem; font-size:0.88rem; background:rgba(232,201,126,0.08); padding:0.85rem; border-radius:8px; border:1px solid rgba(232,201,126,0.32);">
                 <strong>Recommended "Free-Shipping Unlock" Bundles:</strong>
                 <ul style="padding-left:1.1rem; margin-top:0.35rem;">
-                  <li><strong>The Barista Morning Kit ($46.00):</strong> 100g Gold Tin ($19) + Box of 25 Barista Sticks ($22) + 10-Stick Travel Pack ($5 add-on) → Crosses $45 automatically!</li>
+                  <li><strong>The Barista Morning Kit ($46.00):</strong> 100g Gold Tin ($19) + Box of 25 Barista Sticks ($22) + 10-Stick Travel Pack ($5 add-on) &rarr; Crosses $45 automatically.</li>
                   <li><strong>The Tin + Refill Reserve ($46.00):</strong> Twin Reserve Duo ($32 optimized) + 100g Refill Pouch ($14 add-on) = $46.00.</li>
                 </ul>
               </div>
             </div>
 
             <div class="strategy-box">
-              <span class="pill pill-emerald" style="margin-bottom:0.4rem;">LTV FLYWHEEL</span>
-              <h3>"Keep the Heirloom Tin, Subscribe to the Pouch"</h3>
-              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
-                Customers love the 73×120mm Gold &amp; Kraft Cylinder Tins as permanent kitchen display pieces, but won't want to throw away metal tins every 60 days.
+              <h3>&ldquo;Keep the Heirloom Tin, Subscribe to the Pouch&rdquo;</h3>
+              <p style="font-size:0.88rem; color:var(--stone); margin-top:0.4rem;">
+                Customers love the 73&times;120mm Gold &amp; Kraft Cylinder Tins as permanent kitchen display pieces, and prefer eco-refills every 60 days.
               </p>
-              <div style="margin-top:0.85rem; font-size:0.83rem; background:rgba(52,211,153,0.08); padding:0.75rem; border-radius:8px; border-left:3px solid var(--emerald);">
+              <div style="margin-top:0.85rem; font-size:0.88rem; background:rgba(52,211,153,0.08); padding:0.85rem; border-radius:8px; border:1px solid rgba(52,211,153,0.32);">
                 <strong>The Eco-Refill Subscription Loop:</strong>
                 <ul style="padding-left:1.1rem; margin-top:0.35rem;">
                   <li><strong>Order 1:</strong> Customer buys 100g Gold Cylinder Tin ($19.00).</li>
                   <li><strong>Day 45 Refill Prompt:</strong> Auto-convert to the <strong>100g Window Pouch ($15.00 retail / $12.75 Sub &amp; Save)</strong> every 60 days.</li>
-                  <li><strong>Margin Boost:</strong> Pouch packaging costs ~$0.65 less than the composite tin, boosting subscription gross margin above <strong>76%</strong>!</li>
+                  <li><strong>Margin Boost:</strong> Pouch packaging costs ~$0.65 less than the composite tin, lifting subscription gross margin above <strong>76%</strong>.</li>
                 </ul>
               </div>
             </div>
 
             <div class="strategy-box">
-              <span class="pill pill-sky" style="margin-bottom:0.4rem;">SAMPLER CONVERSION</span>
               <h3>$9.50 10-Stick Sampler Tripwire</h3>
-              <p style="font-size:0.84rem; color:var(--stone); margin-top:0.4rem;">
-                High-end spice buyers hesitate to spend $30+ on an unfamiliar brand online. Your <strong>10-Pack Barista Stick Sampler ($9.50)</strong> is the ultimate low-friction customer acquisition tripwire.
+              <p style="font-size:0.88rem; color:var(--stone); margin-top:0.4rem;">
+                High-end spice buyers hesitate to spend $30+ on an unfamiliar brand online. Your <strong>10-Pack Barista Stick Sampler ($9.50)</strong> is the low-friction acquisition entry point.
               </p>
-              <div style="margin-top:0.85rem; font-size:0.83rem; background:rgba(96,165,250,0.08); padding:0.75rem; border-radius:8px; border-left:3px solid var(--sky);">
+              <div style="margin-top:0.85rem; font-size:0.88rem; background:rgba(96,165,250,0.08); padding:0.85rem; border-radius:8px; border:1px solid rgba(96,165,250,0.32);">
                 <strong>Tripwire Funnel Mechanics:</strong>
                 <ul style="padding-left:1.1rem; margin-top:0.35rem;">
                   <li>Offer the 10-Pack Sampler at <strong>$9.50 + Free First-Class Envelope Shipping</strong> with a $5.00 credit toward a 100g Cylinder Tin on their next order.</li>
@@ -1403,7 +1419,7 @@
         Google Gemini API Key:
       </label>
       <input type="password" id="gemini-api-key-input" class="sim-Input" placeholder="AIzaSy...">
-      <p style="font-size:0.74rem; color:var(--stone-muted); margin-top:0.35rem;">
+      <p style="font-size:0.88rem; color:var(--stone); margin-top:0.45rem;">
         Need a key? Get one from <a href="https://aistudio.google.com/app/api-keys" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:underline;">Google AI Studio</a>.
       </p>
     </div>
