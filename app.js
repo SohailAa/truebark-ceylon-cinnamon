@@ -23,6 +23,8 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.003%",
     origin: "Matara Estate, Sri Lanka",
     image: "assets/images/Cylinder_Tin_Gold_Square.jpg",
+    hoverImage: "assets/images/tin-wrap-gold-3d.jpg",
+    hoverContain: true,
     gallery: [
       "assets/images/Cylinder_Tin_Gold_Square.jpg",
       "assets/labels/Official_Can_Label_245x119mm_Edition_A_Gold.jpg",
@@ -51,6 +53,8 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.003%",
     origin: "Galle Region, Sri Lanka",
     image: "assets/images/Cylinder_Tin_Kraft_Square.jpg",
+    hoverImage: "assets/images/tin-wrap-kraft-3d.jpg",
+    hoverContain: true,
     gallery: [
       "assets/images/Cylinder_Tin_Kraft_Square.jpg",
       "assets/labels/Official_Can_Label_245x119mm_Edition_B_Kraft.jpg",
@@ -79,6 +83,7 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.003%",
     origin: "Matara & Galle Reserve, Sri Lanka",
     image: "assets/images/Cylinder_Tins_Duo_Square.jpg",
+    hoverImage: "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
     gallery: [
       "assets/images/Cylinder_Tins_Duo_Square.jpg",
       "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
@@ -106,6 +111,7 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.003%",
     origin: "Matara & Galle Estates, Sri Lanka",
     image: "assets/images/gold-espresso-tin-hd.jpg",
+    hoverImage: "assets/images/sample-brown-tin-hd.jpg",
     gallery: [
       "assets/images/gold-espresso-tin-hd.jpg",
       "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionA_Gold.jpg",
@@ -134,6 +140,7 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.004%",
     origin: "Matara & Galle Highlands, Sri Lanka",
     image: "assets/images/Ceylon_Cinnamon_Pouch_100g_Square.jpg?v=tin2026",
+    hoverImage: "assets/images/Ceylon_Cinnamon_Pouch_100g_Gold_Square.jpg?v=tin2026",
     gallery: [
       "assets/images/Ceylon_Cinnamon_Pouch_100g_Square.jpg?v=tin2026",
       "assets/images/Ceylon_Cinnamon_Pouch_100g_Gold_Square.jpg?v=tin2026",
@@ -163,6 +170,7 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.004%",
     origin: "Southern Coast, Sri Lanka",
     image: "assets/images/Ceylon_Cinnamon_Pouch_50g_Square.jpg?v=tin2026",
+    hoverImage: "assets/images/Ceylon_Cinnamon_Pouch_50g_Gold_Square.jpg?v=tin2026",
     gallery: [
       "assets/images/Ceylon_Cinnamon_Pouch_50g_Square.jpg?v=tin2026",
       "assets/images/Ceylon_Cinnamon_Pouch_50g_Gold_Square.jpg?v=tin2026",
@@ -191,6 +199,7 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.003%",
     origin: "Matara Estate, Sri Lanka",
     image: "assets/images/quills-dish-hd.jpg",
+    hoverImage: "assets/images/craft-02-cambium.jpg",
     gallery: [
       "assets/images/quills-dish-hd.jpg",
       "assets/labels/TrueBark_Cinnamon_Sticks_50g_Pouch_Front_8x12cm_EditionA_Gold.jpg",
@@ -218,6 +227,7 @@ const PRODUCTS = [
     coumarin: "Coumarin <0.004%",
     origin: "Southern Coast, Sri Lanka",
     image: "assets/images/sugar-mix-square.jpg",
+    hoverImage: "assets/images/cinnamon-stick-detail.jpg",
     gallery: [
       "assets/images/sugar-mix-square.jpg",
       "assets/images/cinnamon-stick-detail.jpg",
@@ -287,8 +297,40 @@ document.addEventListener("DOMContentLoaded", () => {
   setupDialogPolyfillFallbacks();
   setupEventListeners();
   initImageAccordion();
+  initHeroVideoControls();
   syncStaticPrices();
 });
+
+function initHeroVideoControls() {
+  const video = document.getElementById("hero-video");
+  const playBtn = document.getElementById("video-play-btn");
+  const muteBtn = document.getElementById("video-mute-btn");
+  if (!video) return;
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.pause();
+    if (playBtn) playBtn.textContent = "Play Film";
+  }
+
+  if (playBtn) {
+    playBtn.addEventListener("click", () => {
+      if (video.paused) {
+        video.play();
+        playBtn.textContent = "Pause Film";
+      } else {
+        video.pause();
+        playBtn.textContent = "Play Film";
+      }
+    });
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener("click", () => {
+      video.muted = !video.muted;
+      muteBtn.textContent = video.muted ? "Muted" : "Sound On";
+    });
+  }
+}
 
 // =============================================================================
 // Interactive 3D Hero Sync & Reserve Action
@@ -450,9 +492,18 @@ function buildProductCardHTML(product) {
         <img
           src="${product.image}"
           alt="${product.fullTitle || product.name}"
-          class="harvest-img"
+          class="harvest-img harvest-img--primary"
           loading="lazy"
           decoding="async">
+        ${product.hoverImage ? `
+          <img
+            src="${product.hoverImage}"
+            alt=""
+            aria-hidden="true"
+            class="harvest-img harvest-img--hover ${product.hoverContain ? 'is-contain' : ''}"
+            loading="lazy"
+            decoding="async">
+        ` : ''}
         <button class="harvest-inspect-btn" type="button" onclick="event.stopPropagation(); openProductModal('${product.id}')">
           Quick View
         </button>

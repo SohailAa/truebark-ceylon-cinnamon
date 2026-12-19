@@ -82,6 +82,7 @@
           <li><a href="#why-ceylon-section" class="nav-link">The Craft</a></li>
           <li><a href="#assay-section" class="nav-link">Assay</a></li>
           <li><a href="#reviews-section" class="nav-link">Reviews</a></li>
+          <li class="nav-divider-item"><a href="label-studio.html" class="nav-link nav-link--studio">Label Studio</a></li>
         </ul>
       </nav>
 
@@ -112,8 +113,25 @@
     </div>
   </header>
 
-  <!-- SCREEN 1 — ASYMMETRIC OBSIDIAN HERO + INTERACTIVE 3D STUDIO CYLINDER TIN -->
+  <!-- SCREEN 1 — AMBIENT ESPRESSO VIDEO HERO + INTERACTIVE 3D STUDIO CYLINDER TIN -->
   <section class="flagship-hero" id="hero">
+    <!-- Live Ambient Espresso Video Backdrop -->
+    <div class="hero-backdrop-media" aria-hidden="true">
+      <video
+        id="hero-video"
+        class="hero-bg-video"
+        autoplay
+        loop
+        muted
+        playsinline
+        poster="assets/images/hero-coffee-sachets.jpg">
+        <source src="assets/videos/hero-coffee.mp4" type="video/mp4">
+      </video>
+      <div class="hero-cinema-scrim"></div>
+      <div class="hero-stage-spotlight"></div>
+      <div class="hero-film-grain"></div>
+    </div>
+
     <div class="editorial-wrap hero-split">
       <!-- Left Editorial Anchor -->
       <div class="hero-copy-col">
@@ -199,8 +217,13 @@
           </div>
 
           <div class="tin-stage-meta">
-            <span id="hero-3d-edition-spec" class="mono-num">73&times;120mm Composite Can &middot; Brushed Gold Rims &middot; 100g Net Wt.</span>
-            <span class="stage-drag-hint">Drag to rotate 360&deg;</span>
+            <span id="hero-3d-edition-spec" class="mono-num">73&times;120mm Can &middot; 100g Brushed Gold</span>
+            <div class="hero-ambient-controls">
+              <span class="stage-drag-hint">Drag 360&deg;</span>
+              <span class="meta-dot" aria-hidden="true">&middot;</span>
+              <button type="button" class="film-ctrl-link" id="video-play-btn" aria-label="Pause or play background film">Pause Film</button>
+              <button type="button" class="film-ctrl-link" id="video-mute-btn" aria-label="Unmute or mute background film">Muted</button>
+            </div>
           </div>
         </div>
       </div>
@@ -487,8 +510,12 @@
     </div>
   </section>
 
-  <!-- CLOSING OBSIDIAN INVITATION BAND -->
+  <!-- CLOSING MATARA SUNRISE INVITATION BAND -->
   <section class="closing-band" id="newsletter-section" aria-labelledby="closing-heading">
+    <div class="closing-bg-media" aria-hidden="true">
+      <img src="assets/images/craft-01-terroir.jpg" alt="" class="closing-bg-photo" loading="lazy" decoding="async">
+      <div class="closing-bg-scrim"></div>
+    </div>
     <div class="editorial-wrap closing-inner">
       <div class="closing-copy">
         <h2 id="closing-heading" class="section-display section-display--light">

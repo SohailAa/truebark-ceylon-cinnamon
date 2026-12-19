@@ -493,8 +493,17 @@ section[id] {
   cursor: pointer;
 }
 
+.nav-divider-item {
+  padding-left: 20px;
+  border-left: 1px solid var(--obsidian-rule);
+}
+
+.nav-link--studio {
+  color: var(--brass);
+}
+
 /* ==========================================================================
-   SCREEN 1 — ASYMMETRIC OBSIDIAN HERO + 3D STUDIO CYLINDER TIN
+   SCREEN 1 — AMBIENT ESPRESSO VIDEO HERO + 3D STUDIO CYLINDER TIN
    ========================================================================== */
 @keyframes heroArrive {
   from {
@@ -508,9 +517,9 @@ section[id] {
 }
 
 .flagship-hero {
-  background:
-    radial-gradient(ellipse 58% 68% at 72% 48%, rgba(164, 114, 44, 0.16) 0%, rgba(17, 11, 8, 0) 70%),
-    var(--obsidian);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--obsidian);
   color: var(--ink-light);
   border-bottom: 1px solid var(--obsidian-rule);
   min-height: calc(100svh - 105px);
@@ -518,7 +527,69 @@ section[id] {
   align-items: center;
 }
 
+.hero-backdrop-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.56;
+  filter: saturate(1.12) contrast(1.06);
+  transform: scale(1.03);
+}
+
+/* Sculpted asymmetric cinema scrim: high-contrast obsidian on left copy, translucent warm amber behind 3D tin */
+.hero-cinema-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      98deg,
+      rgba(13, 8, 5, 0.90) 0%,
+      rgba(15, 9, 6, 0.78) 44%,
+      rgba(19, 12, 8, 0.44) 72%,
+      rgba(13, 8, 5, 0.68) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(13, 8, 5, 0.48) 0%,
+      rgba(13, 8, 5, 0.08) 38%,
+      rgba(13, 8, 5, 0.78) 100%
+    );
+}
+
+/* Warm golden studio key-light centered behind the floating 3D cylinder tin */
+.hero-stage-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 46% 62% at 74% 46%,
+    rgba(218, 168, 84, 0.22) 0%,
+    rgba(130, 74, 24, 0.10) 42%,
+    rgba(17, 11, 8, 0) 72%
+  );
+}
+
+/* Tactile 35mm cinema grain */
+.hero-film-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
 .hero-split {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
@@ -647,8 +718,12 @@ section[id] {
 .tin-stage-dock {
   width: 100%;
   margin-top: 6px;
-  padding-top: 16px;
-  border-top: 1px solid var(--obsidian-rule);
+  padding: 12px 14px;
+  background-color: rgba(15, 10, 7, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--obsidian-rule);
+  border-radius: var(--radius-xs);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -747,11 +822,39 @@ section[id] {
   color: var(--ink-light-secondary);
 }
 
+.hero-ambient-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.meta-dot { opacity: 0.45; }
+
+.film-ctrl-link {
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-light-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  cursor: pointer;
+  transition: color var(--dur-ui) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .film-ctrl-link:hover { color: var(--brass); }
+}
+
 /* ==========================================================================
    SCREEN 2 — BORDERLESS ARCHITECTURAL HARVEST COLLECTION
    ========================================================================== */
 .collection-band {
   background-color: var(--travertine);
+  background-image:
+    radial-gradient(ellipse 80% 44% at 50% 0%, rgba(196, 152, 74, 0.08) 0%, rgba(250, 250, 249, 0) 65%),
+    url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.75' fill='%23150F0B' fill-opacity='0.035'/%3E%3C/svg%3E");
   padding: clamp(72px, 9vw, 120px) 0;
   border-bottom: 1px solid var(--light-rule);
 }
@@ -877,11 +980,25 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 420ms var(--ease-out);
+  transition: transform 420ms var(--ease-out), opacity 320ms var(--ease-out);
+}
+
+.harvest-img--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-color: var(--obsidian);
+}
+
+.harvest-img--hover.is-contain {
+  object-fit: contain;
+  padding: 14px;
 }
 
 .harvest-inspect-btn {
   position: absolute;
+  z-index: 2;
   right: 12px;
   bottom: 12px;
   min-height: 36px;
@@ -903,7 +1020,8 @@ section[id] {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .harvest-media:hover .harvest-img { transform: scale(1.035); }
+  .harvest-media:hover .harvest-img--primary { transform: scale(1.035); }
+  .harvest-media:hover .harvest-img--hover { opacity: 1; }
   .harvest-media:hover .harvest-inspect-btn,
   .harvest-inspect-btn:focus-visible {
     opacity: 1;
@@ -1279,6 +1397,10 @@ section[id] {
    ========================================================================== */
 .assay-band {
   background-color: var(--travertine);
+  background-image:
+    radial-gradient(ellipse 64% 70% at 14% 40%, rgba(196, 152, 74, 0.085) 0%, rgba(250, 250, 249, 0) 68%),
+    url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23150F0B' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M-40 90 Q 80 30, 180 110 T 360 90'/%3E%3Cpath d='M-40 165 Q 95 105, 195 185 T 360 165'/%3E%3Cpath d='M-40 245 Q 75 185, 185 265 T 360 245'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 100%, 420px 420px;
   padding: clamp(76px, 9vw, 128px) 0;
   border-bottom: 1px solid var(--light-rule);
 }
@@ -1463,16 +1585,47 @@ section[id] {
 .quote-author strong { color: var(--ink-dark); font-weight: 600; }
 .quote-author span { color: var(--ink-muted); }
 
-/* Obsidian Closing Band */
+/* Matara Sunrise Closing Band */
 .closing-band {
+  position: relative;
+  overflow: hidden;
   background-color: var(--obsidian);
   color: var(--ink-light);
-  padding: clamp(68px, 8vw, 108px) 0;
+  padding: clamp(80px, 9vw, 124px) 0;
   border-top: 1px solid var(--obsidian-rule);
   border-bottom: 1px solid var(--obsidian-rule);
 }
 
+.closing-bg-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.closing-bg-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.42;
+  filter: saturate(0.95) contrast(1.06);
+}
+
+.closing-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(13, 8, 5, 0.90) 0%,
+    rgba(16, 10, 6, 0.78) 52%,
+    rgba(13, 8, 5, 0.86) 100%
+  );
+}
+
 .closing-inner {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: end;
@@ -2448,6 +2601,13 @@ section[id] {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
+  }
+  .nav-divider-item {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: 0;
+    border-top: 1px solid var(--obsidian-rule);
+    width: 100%;
   }
 
   .hero-ledger {
