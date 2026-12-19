@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://truebark-ceylon-cinnamon.vercel.app/sitemap.xml
