@@ -150,7 +150,7 @@
 
         <div class="hero-actions">
           <button type="button" class="btn-brass btn-lg" id="hero-reserve-btn" onclick="reserveHeroTin()">
-            <span>Reserve 100g Tin</span>
+            <span id="hero-reserve-label">Reserve 100g Gold Tin</span>
             <span class="btn-sep" aria-hidden="true">&middot;</span>
             <span id="hero-reserve-price" class="mono-num">$19.00</span>
           </button>
@@ -202,25 +202,88 @@
             <div class="tin-3d-canvas-wrap" id="hero-3d-canvas-wrap" role="img" aria-label="Rotatable 3D model of the 73 by 120 millimeter True Bark Ceylon Cinnamon composite cylinder tin"></div>
           </div>
 
-          <!-- Minimal Studio Control Bar -->
+          <!-- Sliding 8-Product Hero Showcase Dock -->
           <div class="tin-stage-dock">
-            <div class="tin-edition-switch" role="group" aria-label="Choose 100g tin edition">
-              <button type="button" class="edition-pill is-active" data-tin-edition="gold" aria-pressed="true">
-                <span class="swatch-dot swatch-gold" aria-hidden="true"></span>
-                <span>Dark Gold</span>
-                <span class="edition-price mono-num" data-price-usd="19">$19</span>
+            <div class="hero-slider-bar">
+              <button type="button" class="slider-nav-arrow" id="hero-slider-prev" aria-label="Previous product">
+                <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
               </button>
-              <button type="button" class="edition-pill" data-tin-edition="kraft" aria-pressed="false">
-                <span class="swatch-dot swatch-kraft" aria-hidden="true"></span>
-                <span>Artisan Kraft</span>
-                <span class="edition-price mono-num" data-price-usd="17">$17</span>
+
+              <div class="hero-product-slider" id="hero-product-slider" role="group" aria-label="Select product to inspect in 3D">
+                <button type="button" class="hero-slide-pill is-active" data-hero-product="gold-tin" aria-pressed="true">
+                  <img src="assets/images/thumb-01-gold-tin.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">Gold Tin</span>
+                    <span class="edition-price mono-num" data-price-usd="19">$19</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-slide-pill" data-hero-product="kraft-tin" aria-pressed="false">
+                  <img src="assets/images/thumb-02-kraft-tin.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">Kraft Tin</span>
+                    <span class="edition-price mono-num" data-price-usd="17">$17</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-slide-pill" data-hero-product="twin-duo" aria-pressed="false">
+                  <img src="assets/images/thumb-03-duo.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">Twin Duo</span>
+                    <span class="edition-price mono-num" data-price-usd="32">$32</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-slide-pill" data-hero-product="tin-50g" aria-pressed="false">
+                  <img src="assets/images/thumb-04-50g-tin.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">50g Tin</span>
+                    <span class="edition-price mono-num" data-price-usd="12.5">$12.50</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-slide-pill" data-hero-product="pouch-100g" aria-pressed="false">
+                  <img src="assets/images/thumb-05-100g-pouch.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">100g Pouch</span>
+                    <span class="edition-price mono-num" data-price-usd="15">$15</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-slide-pill" data-hero-product="pouch-50g" aria-pressed="false">
+                  <img src="assets/images/thumb-06-50g-pouch.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">50g Pouch</span>
+                    <span class="edition-price mono-num" data-price-usd="11">$11</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-slide-pill" data-hero-product="alba-quills" aria-pressed="false">
+                  <img src="assets/images/thumb-07-quills.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">Alba Quills</span>
+                    <span class="edition-price mono-num" data-price-usd="14">$14</span>
+                  </span>
+                </button>
+                <button type="button" class="hero-slide-pill" data-hero-product="barista-sticks" aria-pressed="false">
+                  <img src="assets/images/thumb-08-sticks.webp" alt="" width="34" height="34" class="slide-thumb" decoding="async">
+                  <span class="slide-text">
+                    <span class="slide-name">1g Sticks</span>
+                    <span class="edition-price mono-num" data-price-usd="22">$22</span>
+                  </span>
+                </button>
+              </div>
+
+              <button type="button" class="slider-nav-arrow" id="hero-slider-next" aria-label="Next product">
+                <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
               </button>
             </div>
 
-            <div class="tin-view-controls" role="group" aria-label="Inspect tin angle">
-              <button type="button" class="view-angle-btn is-active" data-tin-view="front" aria-pressed="true">Front</button>
-              <button type="button" class="view-angle-btn" data-tin-view="seal" aria-pressed="false">Heritage Seal</button>
-              <button type="button" class="view-angle-btn" data-tin-view="nutrition" aria-pressed="false">Nutrition</button>
+            <div class="tin-stage-toolbar">
+              <div class="tin-view-controls" id="hero-view-controls" role="group" aria-label="Inspect product angle">
+                <button type="button" class="view-angle-btn is-active" data-tin-view="front" aria-pressed="true">Front</button>
+                <button type="button" class="view-angle-btn" data-tin-view="seal" aria-pressed="false">Heritage Seal</button>
+                <button type="button" class="view-angle-btn" data-tin-view="nutrition" aria-pressed="false">Nutrition</button>
+              </div>
+              <span class="slider-counter mono-num" id="hero-slider-counter">01 / 08</span>
             </div>
           </div>
 

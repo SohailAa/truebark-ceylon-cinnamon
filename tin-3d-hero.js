@@ -1,25 +1,33 @@
 /**
- * True Bark — Interactive 3D Studio Cylinder Tin Hero (WebGL / Three.js)
- * Renders the physical 73mm × 120mm composite cylinder can wrapped in the
- * actual formalized 235mm active print artwork, with PBR specular gold-foil
- * mapping, spun-metal chime rims, procedural studio softbox reflections,
- * drag-to-spin spring inertia, and live Gold / Kraft edition switching.
+ * True Bark — Interactive 3D Multi-Product Hero Showcase (WebGL / Three.js)
+ * Showcases all 8 True Bark SKUs in genuine interactive 3D:
+ *   1. 100g Gold Cylinder Tin (73×120mm PBR Gold Foil)
+ *   2. 100g Artisan Kraft Cylinder Tin (73×120mm Matte Black Rims)
+ *   3. Twin Reserve Duo (Dual Side-by-Side 100g Cans)
+ *   4. 50g Keepsake Cylinder Tin (Compact Discovery Can)
+ *   5. 100g Eco-Refill Window Pouch (Sculpted 3D Gusseted Stand-Up Pouch + Front/Back Labels)
+ *   6. 50g Window Pouch — Dark Gold Edition (Sculpted 3D Foil Stand-Up Pouch)
+ *   7. 50g Alba Whole Quills Pouch (Sculpted 3D Kraft Stand-Up Pouch)
+ *   8. 1g Barista Foil Sticks (3D Sculpted Metallic Foil Stick Trio + Front/Back Panels)
  */
 
 import * as THREE from './assets/vendor/three.module.min.js';
 
-const EDITIONS = {
-  gold: {
-    id: 'gold',
+const HERO_PRODUCTS = [
+  {
+    key: 'gold-tin',
+    modelType: 'tin',
     productId: 'true-bark-powder-gold-tin',
     variantIndex: 0,
     priceUSD: 19.0,
-    title: 'Edition A · Dark Gold',
+    shortName: 'Gold Tin',
+    ctaLabel: 'Reserve 100g Gold Tin',
     spec: '73×120mm Can · 100g Brushed Gold',
+    radius: 0.90,
+    height: 2.94,
     wrapUrl: 'assets/images/tin-wrap-gold-3d.webp',
     metalMapUrl: 'assets/images/tin-wrap-gold-metalness.webp',
     roughMapUrl: 'assets/images/tin-wrap-gold-roughness.webp',
-    fallbackImg: 'assets/images/tin-hero-gold-instant.webp',
     rimColor: 0xdab45e,
     rimMetalness: 0.92,
     rimRoughness: 0.24,
@@ -28,19 +36,27 @@ const EDITIONS = {
     lidRoughness: 0.42,
     labelMetalness: 0.92,
     labelRoughness: 0.96,
-    labelBumpScale: 0.008
+    labelBumpScale: 0.008,
+    views: [
+      { id: 'front', label: 'Front', y: Math.PI - 0.16, x: 0.10 },
+      { id: 'seal', label: 'Heritage Seal', y: Math.PI + 2.08, x: 0.08 },
+      { id: 'nutrition', label: 'Nutrition', y: Math.PI - 2.08, x: 0.08 }
+    ]
   },
-  kraft: {
-    id: 'kraft',
+  {
+    key: 'kraft-tin',
+    modelType: 'tin',
     productId: 'true-bark-powder-brown-tin',
     variantIndex: 0,
     priceUSD: 17.0,
-    title: 'Edition B · Artisan Kraft',
+    shortName: 'Kraft Tin',
+    ctaLabel: 'Reserve 100g Kraft Tin',
     spec: '73×120mm Can · 100g Matte Black',
+    radius: 0.90,
+    height: 2.94,
     wrapUrl: 'assets/images/tin-wrap-kraft-3d.webp',
     metalMapUrl: null,
     roughMapUrl: null,
-    fallbackImg: 'assets/images/Cylinder_Tin_Kraft_Square.jpg',
     rimColor: 0x1b1715,
     rimMetalness: 0.32,
     rimRoughness: 0.44,
@@ -49,16 +65,152 @@ const EDITIONS = {
     lidRoughness: 0.52,
     labelMetalness: 0.05,
     labelRoughness: 0.86,
-    labelBumpScale: 0.004
+    labelBumpScale: 0.004,
+    views: [
+      { id: 'front', label: 'Front', y: Math.PI - 0.16, x: 0.10 },
+      { id: 'seal', label: 'Heritage Seal', y: Math.PI + 2.08, x: 0.08 },
+      { id: 'nutrition', label: 'Nutrition', y: Math.PI - 2.08, x: 0.08 }
+    ]
+  },
+  {
+    key: 'twin-duo',
+    modelType: 'duo',
+    productId: 'true-bark-tins-duo',
+    variantIndex: 0,
+    priceUSD: 32.0,
+    shortName: 'Twin Duo',
+    ctaLabel: 'Reserve Twin Duo',
+    spec: '2× 100g Cans · Gold & Kraft Set',
+    views: [
+      { id: 'front', label: 'Front', y: -0.14, x: 0.11 },
+      { id: 'seal', label: 'Side Angle', y: 0.95, x: 0.10 },
+      { id: 'nutrition', label: 'Rear Specs', y: Math.PI - 0.15, x: 0.08 }
+    ]
+  },
+  {
+    key: 'tin-50g',
+    modelType: 'tin',
+    productId: 'true-bark-powder-50g-tin',
+    variantIndex: 0,
+    priceUSD: 12.5,
+    shortName: '50g Tin',
+    ctaLabel: 'Reserve 50g Tin',
+    spec: '50g Discovery Can · 19 Servings',
+    radius: 0.82,
+    height: 2.34,
+    wrapUrl: 'assets/images/tin-wrap-50g-gold-3d.webp',
+    metalMapUrl: 'assets/images/tin-wrap-50g-gold-metalness.webp',
+    roughMapUrl: 'assets/images/tin-wrap-50g-gold-roughness.webp',
+    rimColor: 0xdab45e,
+    rimMetalness: 0.92,
+    rimRoughness: 0.24,
+    lidColor: 0x1a120c,
+    lidMetalness: 0.35,
+    lidRoughness: 0.42,
+    labelMetalness: 0.92,
+    labelRoughness: 0.96,
+    labelBumpScale: 0.008,
+    views: [
+      { id: 'front', label: 'Front', y: Math.PI - 0.16, x: 0.10 },
+      { id: 'seal', label: 'Heritage Seal', y: Math.PI + 2.08, x: 0.08 },
+      { id: 'nutrition', label: 'Nutrition', y: Math.PI - 2.08, x: 0.08 }
+    ]
+  },
+  {
+    key: 'pouch-100g',
+    modelType: 'pouch',
+    productId: 'true-bark-cinnamon-pouch-100g',
+    variantIndex: 0,
+    priceUSD: 15.0,
+    shortName: '100g Pouch',
+    ctaLabel: 'Reserve 100g Pouch',
+    spec: '15×24×3cm Stand-Up · 100g Kraft Refill',
+    width: 1.98,
+    height: 3.04,
+    depth: 0.72,
+    bodyColor: 0xc8a373,
+    bodyRoughness: 0.86,
+    bodyMetalness: 0.04,
+    frontUrl: 'assets/images/pouch-100g-kraft-front.webp',
+    backUrl: 'assets/images/pouch-100g-kraft-back.webp',
+    metalMapUrl: null,
+    roughMapUrl: null,
+    views: [
+      { id: 'front', label: 'Front', y: -0.22, x: 0.08 },
+      { id: 'seal', label: 'Back Label', y: Math.PI - 0.18, x: 0.06 },
+      { id: 'nutrition', label: 'Gusset Profile', y: 1.15, x: 0.08 }
+    ]
+  },
+  {
+    key: 'pouch-50g',
+    modelType: 'pouch',
+    productId: 'true-bark-cinnamon-pouch-50g',
+    variantIndex: 1,
+    priceUSD: 11.0,
+    shortName: '50g Pouch',
+    ctaLabel: 'Reserve 50g Pouch',
+    spec: '12×20×2cm Stand-Up · 50g Dark Gold',
+    width: 1.78,
+    height: 2.74,
+    depth: 0.62,
+    bodyColor: 0x160f0b,
+    bodyRoughness: 0.64,
+    bodyMetalness: 0.16,
+    frontUrl: 'assets/images/pouch-50g-gold-front.webp',
+    backUrl: 'assets/images/pouch-50g-gold-back.webp',
+    metalMapUrl: 'assets/images/pouch-50g-gold-metalness.webp',
+    roughMapUrl: 'assets/images/pouch-50g-gold-roughness.webp',
+    views: [
+      { id: 'front', label: 'Front', y: -0.22, x: 0.08 },
+      { id: 'seal', label: 'Back Label', y: Math.PI - 0.18, x: 0.06 },
+      { id: 'nutrition', label: 'Gusset Profile', y: 1.15, x: 0.08 }
+    ]
+  },
+  {
+    key: 'alba-quills',
+    modelType: 'pouch',
+    productId: 'true-bark-alba-quills-pouch-50g',
+    variantIndex: 1,
+    priceUSD: 14.0,
+    shortName: 'Alba Quills',
+    ctaLabel: 'Reserve Alba Quills',
+    spec: '50g Whole 0.3mm Quills · Stand-Up Pouch',
+    width: 1.82,
+    height: 2.78,
+    depth: 0.64,
+    bodyColor: 0xc29967,
+    bodyRoughness: 0.88,
+    bodyMetalness: 0.04,
+    frontUrl: 'assets/images/pouch-quills-kraft-front.webp',
+    backUrl: 'assets/images/pouch-quills-kraft-back.webp',
+    metalMapUrl: null,
+    roughMapUrl: null,
+    views: [
+      { id: 'front', label: 'Front', y: -0.22, x: 0.08 },
+      { id: 'seal', label: 'Back Label', y: Math.PI - 0.18, x: 0.06 },
+      { id: 'nutrition', label: 'Gusset Profile', y: 1.15, x: 0.08 }
+    ]
+  },
+  {
+    key: 'barista-sticks',
+    modelType: 'sticks',
+    productId: 'true-bark-sugar-mix',
+    variantIndex: 0,
+    priceUSD: 22.0,
+    shortName: '1g Sticks',
+    ctaLabel: 'Reserve 25 Barista Sticks',
+    spec: '52×115mm Alu-Foil · Box of 25 (1g Dose)',
+    frontUrl: 'assets/images/sachet-1g-front.webp',
+    backUrl: 'assets/images/sachet-1g-back.webp',
+    metalMapUrl: 'assets/images/sachet-1g-metalness.webp',
+    roughMapUrl: 'assets/images/sachet-1g-roughness.webp',
+    views: [
+      { id: 'front', label: 'Front Foil', y: -0.18, x: 0.12 },
+      { id: 'seal', label: 'Rear Specs', y: Math.PI - 0.16, x: 0.10 },
+      { id: 'nutrition', label: 'Trio Angle', y: 0.72, x: 0.14 }
+    ]
   }
-};
-
-// Camera angle presets (u = 0.50 center of front panel faces +Z at rotY = Math.PI)
-const VIEW_PRESETS = {
-  front: { y: Math.PI - 0.16, x: 0.10 },
-  seal: { y: Math.PI + 2.08, x: 0.08 },
-  nutrition: { y: Math.PI - 2.08, x: 0.08 }
-};
+];
 
 function createStudioEnvironment(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -79,15 +231,10 @@ function createStudioEnvironment(renderer) {
     envScene.add(mesh);
   };
 
-  // Warm overhead softbox (brings crisp specular sheen across brushed gold top rim)
   addLightPanel(10, 6, 0xfff1d6, 2.4, [0, 8, 2]);
-  // Tall right-front key strip light (creates dramatic vertical metallic glint down the cylinder)
   addLightPanel(3.2, 11, 0xffe4b3, 3.0, [7.5, 1.5, 6.5]);
-  // Subtle warm-amber left rim kicker (separates silhouette from obsidian background)
   addLightPanel(2.4, 10, 0xd8a85a, 2.0, [-7.5, 0.8, 3.5]);
-  // Soft rear rim highlight
   addLightPanel(4.5, 8, 0xf2d18e, 1.5, [0, 2.5, -8]);
-  // Low warm bounce card
   addLightPanel(12, 12, 0x4b311d, 0.7, [0, -6.5, 0]);
 
   const rt = pmrem.fromScene(envScene, 0.035);
@@ -113,43 +260,242 @@ function createContactShadowTexture() {
   return tex;
 }
 
+// Procedural pillow displacement for a realistic stand-up barrier pouch
+function createSculptedPouchGeometry(width, height, depth) {
+  const geo = new THREE.BoxGeometry(width, height, depth, 28, 36, 6);
+  const pos = geo.attributes.position;
+  const halfW = width / 2;
+  const halfH = height / 2;
+  const halfD = depth / 2;
+
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    let y = pos.getY(i);
+    let z = pos.getZ(i);
+
+    const nx = x / halfW; // -1..1
+    const ny = (y + halfH) / height; // 0 (bottom) .. 1 (top)
+
+    // Taper width subtly wider near base, crisp straight sealed edges at top
+    const widthProfile = 0.94 + 0.06 * Math.sin(Math.min(1, ny * 1.15) * Math.PI);
+    x *= widthProfile;
+
+    // Thickness profile: flat heat-sealed header at top (ny > 0.87), gusseted full belly below
+    let thickFactor;
+    if (ny > 0.88) {
+      thickFactor = 0.07;
+    } else if (ny > 0.82) {
+      // Smooth transition across zipper track
+      const t = (0.88 - ny) / 0.06;
+      thickFactor = 0.07 + t * 0.24;
+    } else {
+      // Full filled pouch body tapering cleanly into bottom gusset
+      const bodyT = ny / 0.82;
+      thickFactor = 0.31 + 0.74 * Math.pow(1 - bodyT, 0.62);
+    }
+
+    // Pinch side edges smoothly into crisp heat-sealed side seams (|nx| > 0.86)
+    const edgePinch = Math.pow(Math.max(0, Math.cos(nx * (Math.PI / 2))), 0.42);
+    const sideSeal = Math.abs(nx) > 0.90 ? 0.06 : 0.06 + 0.94 * edgePinch;
+
+    // Gentle gusset bottom flat foot so it stands squarely
+    const baseFlat = ny < 0.05 ? 0.88 : 1.0;
+
+    z = (z / halfD) * halfD * thickFactor * sideSeal * baseFlat;
+
+    // Subtle horizontal zipper bead ridge at ny ~ 0.86
+    if (Math.abs(ny - 0.865) < 0.015 && Math.abs(nx) < 0.92) {
+      z += Math.sign(z || 1) * 0.016;
+    }
+
+    pos.setXYZ(i, x, y, z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// Curved sticker mesh that conforms seamlessly to the sculpted pouch front/back contour
+function createConformingLabelGeometry(labelW, labelH, pouchW, pouchH, pouchD, yOffset, sideSign) {
+  const geo = new THREE.PlaneGeometry(labelW, labelH, 24, 30);
+  const pos = geo.attributes.position;
+  const halfW = pouchW / 2;
+  const halfH = pouchH / 2;
+  const halfD = pouchD / 2;
+
+  for (let i = 0; i < pos.count; i++) {
+    let lx = pos.getX(i);
+    let ly = pos.getY(i);
+
+    // Flip X for back face so texture reads left-to-right when viewed from -Z
+    const worldX = sideSign > 0 ? lx : -lx;
+    const worldY = ly + yOffset;
+    const nx = Math.max(-0.98, Math.min(0.98, worldX / halfW));
+    const ny = Math.max(0.02, Math.min(0.98, (worldY + halfH) / pouchH));
+
+    let thickFactor;
+    if (ny > 0.88) thickFactor = 0.07;
+    else if (ny > 0.82) thickFactor = 0.07 + ((0.88 - ny) / 0.06) * 0.24;
+    else thickFactor = 0.31 + 0.74 * Math.pow(1 - ny / 0.82, 0.62);
+
+    const edgePinch = Math.pow(Math.max(0, Math.cos(nx * (Math.PI / 2))), 0.42);
+    const sideSeal = Math.abs(nx) > 0.90 ? 0.06 : 0.06 + 0.94 * edgePinch;
+    const surfaceZ = halfD * thickFactor * sideSeal + 0.012;
+
+    pos.setXYZ(i, worldX, worldY, sideSign * surfaceZ);
+  }
+
+  // Note: negating worldX when sideSign < 0 already flips triangle winding to face -Z cleanly.
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// Sculpted horizontal 1g Alu-Foil Barista Stick Pack (115mm × 22mm visual ratio, slightly amplified for hero presence)
+function createBaristaStickGeometry(length = 3.05, height = 0.82, depth = 0.26) {
+  const geo = new THREE.BoxGeometry(length, height, depth, 44, 18, 4);
+  const pos = geo.attributes.position;
+  const halfL = length / 2;
+  const halfH = height / 2;
+  const halfD = depth / 2;
+
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    let y = pos.getY(i);
+    let z = pos.getZ(i);
+
+    const nx = x / halfL; // -1..1 along stick length
+    const ny = y / halfH; // -1..1 top/bottom
+
+    // Left/right crimped heat-seal ends (|nx| > 0.87) pinch completely flat with subtle vertical crimp ribs
+    const absNx = Math.abs(nx);
+    let lenProfile;
+    if (absNx > 0.89) {
+      const crimpRib = Math.sin(absNx * 165) * 0.05;
+      lenProfile = 0.09 + crimpRib;
+    } else if (absNx > 0.80) {
+      const t = (0.89 - absNx) / 0.09;
+      lenProfile = 0.09 + Math.sin(t * (Math.PI / 2)) * 0.91;
+    } else {
+      lenProfile = 1.0;
+    }
+
+    // Pillowed cross-section along stick height
+    const crossSection = Math.pow(Math.max(0.05, Math.cos(ny * (Math.PI / 2))), 0.55);
+    z = (z / halfD) * halfD * lenProfile * crossSection;
+
+    pos.setXYZ(i, x, y, z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createStickFaceGeometry(length, height, depth, sideSign) {
+  const geo = new THREE.PlaneGeometry(length * 0.985, height * 0.96, 42, 16);
+  const pos = geo.attributes.position;
+  const halfL = length / 2;
+  const halfH = height / 2;
+  const halfD = depth / 2;
+
+  for (let i = 0; i < pos.count; i++) {
+    const lx = pos.getX(i);
+    const ly = pos.getY(i);
+    const worldX = sideSign > 0 ? lx : -lx;
+    const nx = Math.max(-0.99, Math.min(0.99, worldX / halfL));
+    const ny = Math.max(-0.98, Math.min(0.98, ly / halfH));
+    const absNx = Math.abs(nx);
+
+    let lenProfile;
+    if (absNx > 0.89) {
+      lenProfile = 0.09 + Math.sin(absNx * 165) * 0.05;
+    } else if (absNx > 0.80) {
+      const t = (0.89 - absNx) / 0.09;
+      lenProfile = 0.09 + Math.sin(t * (Math.PI / 2)) * 0.91;
+    } else {
+      lenProfile = 1.0;
+    }
+
+    const crossSection = Math.pow(Math.max(0.05, Math.cos(ny * (Math.PI / 2))), 0.55);
+    const z = halfD * lenProfile * crossSection + 0.008;
+    pos.setXYZ(i, worldX, ly, sideSign * z);
+  }
+
+  // Note: negating worldX when sideSign < 0 already flips triangle winding to face -Z cleanly.
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function initTinHero3D() {
   const stage = document.getElementById('hero-3d-stage');
   const canvasMount = document.getElementById('hero-3d-canvas-wrap');
   const fallbackImg = document.getElementById('hero-3d-fallback');
   const editionSpecEl = document.getElementById('hero-3d-edition-spec');
-  const editionBtns = [...document.querySelectorAll('[data-tin-edition]')];
-  const viewBtns = [...document.querySelectorAll('[data-tin-view]')];
+  const indexCounterEl = document.getElementById('hero-slider-counter');
+  const sliderTrack = document.getElementById('hero-product-slider');
+  const prevBtn = document.getElementById('hero-slider-prev');
+  const nextBtn = document.getElementById('hero-slider-next');
+  const viewControlsWrap = document.getElementById('hero-view-controls');
 
   if (!stage || !canvasMount) return;
 
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  let activeEditionKey = 'gold';
+  const productBtns = sliderTrack ? [...sliderTrack.querySelectorAll('[data-hero-product]')] : [];
+  let activeIndex = 0;
   let renderer;
 
-  // Sync hero CTA & edition buttons (works even in fallback non-WebGL mode)
-  function syncEditionUI(key) {
-    activeEditionKey = key;
-    const cfg = EDITIONS[key] || EDITIONS.gold;
-    editionBtns.forEach((btn) => {
-      const isMatch = btn.dataset.tinEdition === key;
+  function renderViewAngleButtons(cfg) {
+    if (!viewControlsWrap || !cfg.views) return;
+    viewControlsWrap.innerHTML = cfg.views
+      .map(
+        (v, idx) =>
+          `<button type="button" class="view-angle-btn ${idx === 0 ? 'is-active' : ''}" data-tin-view="${v.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${v.label}</button>`
+      )
+      .join('');
+
+    viewControlsWrap.querySelectorAll('[data-tin-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const view = cfg.views.find((v) => v.id === btn.dataset.tinView);
+        if (!view) return;
+        pauseAutoSpinTemporarily();
+        const twoPi = Math.PI * 2;
+        const baseTurns = Math.round((targetRotY - view.y) / twoPi) * twoPi;
+        targetRotY = baseTurns + view.y;
+        targetRotX = view.x;
+        viewControlsWrap.querySelectorAll('[data-tin-view]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      });
+    });
+  }
+
+  function syncProductUI(idx, shouldScrollBtn = true) {
+    activeIndex = (idx + HERO_PRODUCTS.length) % HERO_PRODUCTS.length;
+    const cfg = HERO_PRODUCTS[activeIndex];
+
+    productBtns.forEach((btn, i) => {
+      const isMatch = i === activeIndex;
       btn.classList.toggle('is-active', isMatch);
       btn.setAttribute('aria-pressed', String(isMatch));
+      if (isMatch && shouldScrollBtn && sliderTrack) {
+        const targetLeft = btn.offsetLeft - sliderTrack.clientWidth / 2 + btn.clientWidth / 2;
+        sliderTrack.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion ? 'auto' : 'smooth' });
+      }
     });
-    if (editionSpecEl) {
-      editionSpecEl.textContent = cfg.spec;
+
+    if (editionSpecEl) editionSpecEl.textContent = cfg.spec;
+    if (indexCounterEl) {
+      indexCounterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(HERO_PRODUCTS.length).padStart(2, '0')}`;
     }
-    if (fallbackImg && !stage.classList.contains('is-3d-ready')) {
-      fallbackImg.src = cfg.fallbackImg;
-    }
+
+    renderViewAngleButtons(cfg);
+
     if (typeof window.syncHeroReserveEdition === 'function') {
-      window.syncHeroReserveEdition(cfg.productId, cfg.variantIndex, cfg.priceUSD, cfg.title);
+      window.syncHeroReserveEdition(cfg.productId, cfg.variantIndex, cfg.priceUSD, cfg.ctaLabel);
     }
   }
 
-  // Test WebGL availability safely
   try {
     renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -157,14 +503,10 @@ function initTinHero3D() {
       powerPreference: 'high-performance'
     });
   } catch (err) {
-    // Graceful static fallback already displayed
-    editionBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        syncEditionUI(btn.dataset.tinEdition);
-        if (fallbackImg) fallbackImg.src = EDITIONS[btn.dataset.tinEdition].fallbackImg;
-      });
-    });
-    syncEditionUI('gold');
+    productBtns.forEach((btn, i) => btn.addEventListener('click', () => syncProductUI(i)));
+    if (prevBtn) prevBtn.addEventListener('click', () => syncProductUI(activeIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => syncProductUI(activeIndex + 1));
+    syncProductUI(0, false);
     return;
   }
 
@@ -175,18 +517,16 @@ function initTinHero3D() {
   canvasMount.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const envMap = createStudioEnvironment(renderer);
-  scene.environment = envMap;
+  scene.environment = createStudioEnvironment(renderer);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
-  camera.position.set(0, 0.36, 7.15);
+  camera.position.set(0, 0.36, 7.05);
   camera.lookAt(0, -0.02, 0);
 
-  // Studio Three-Point Light Rig
-  const ambient = new THREE.AmbientLight(0xffe9c8, 0.35);
-  scene.add(ambient);
+  // Three-point warm darkroom studio lighting
+  scene.add(new THREE.AmbientLight(0xffe9c8, 0.38));
 
-  const keyLight = new THREE.DirectionalLight(0xfff2dc, 2.0);
+  const keyLight = new THREE.DirectionalLight(0xfff2dc, 2.05);
   keyLight.position.set(4.5, 5.2, 5.8);
   scene.add(keyLight);
 
@@ -194,88 +534,23 @@ function initTinHero3D() {
   rimLight.position.set(-5.2, 2.2, -3.4);
   scene.add(rimLight);
 
-  const fillLight = new THREE.PointLight(0xffd79a, 0.85, 16);
+  const fillLight = new THREE.PointLight(0xffd79a, 0.88, 16);
   fillLight.position.set(-3.2, -1.2, 4.4);
   scene.add(fillLight);
 
-  // Build exact 73mm diameter × 120mm height composite cylinder tin
-  const RADIUS = 0.90;
-  const HEIGHT = 2.94; // ratio: (2 * 0.90) / 2.94 = 0.612 vs physical 73/120 = 0.608
-  const SEGS = 96;
+  const showcaseRoot = new THREE.Group();
+  scene.add(showcaseRoot);
 
-  const tinGroup = new THREE.Group();
-  scene.add(tinGroup);
-
-  // 1. Main cylindrical label wrap
-  const labelGeo = new THREE.CylinderGeometry(RADIUS, RADIUS, HEIGHT - 0.12, SEGS, 1, true);
-  const labelMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.95,
-    metalness: 0.92,
-    envMapIntensity: 1.35
-  });
-  const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-  tinGroup.add(labelMesh);
-
-  // 2. Spun-metal top & bottom rolled chime rims
-  const rimMat = new THREE.MeshStandardMaterial({
-    color: EDITIONS.gold.rimColor,
-    metalness: EDITIONS.gold.rimMetalness,
-    roughness: EDITIONS.gold.rimRoughness,
-    envMapIntensity: 1.5
-  });
-
-  const lidMat = new THREE.MeshStandardMaterial({
-    color: EDITIONS.gold.lidColor,
-    metalness: EDITIONS.gold.lidMetalness,
-    roughness: EDITIONS.gold.lidRoughness,
-    envMapIntensity: 1.2
-  });
-
-  // Top rolled bead rim
-  const topRim = new THREE.Mesh(new THREE.TorusGeometry(RADIUS + 0.008, 0.044, 24, SEGS), rimMat);
-  topRim.rotation.x = Math.PI / 2;
-  topRim.position.y = HEIGHT / 2 - 0.044;
-  tinGroup.add(topRim);
-
-  // Top recessed collar ring
-  const topCollar = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS - 0.02, RADIUS - 0.02, 0.09, SEGS), rimMat);
-  topCollar.position.y = HEIGHT / 2 - 0.07;
-  tinGroup.add(topCollar);
-
-  // Top brushed plug lid surface (slightly recessed inside gold rim)
-  const topLid = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS - 0.065, RADIUS - 0.065, 0.04, SEGS), lidMat);
-  topLid.position.y = HEIGHT / 2 - 0.032;
-  tinGroup.add(topLid);
-
-  // Subtle decorative inner score ring on top lid
-  const topGroove = new THREE.Mesh(new THREE.TorusGeometry(RADIUS - 0.14, 0.008, 12, SEGS), rimMat);
-  topGroove.rotation.x = Math.PI / 2;
-  topGroove.position.y = HEIGHT / 2 - 0.01;
-  tinGroup.add(topGroove);
-
-  // Bottom rolled bead chime
-  const botRim = new THREE.Mesh(new THREE.TorusGeometry(RADIUS + 0.006, 0.04, 24, SEGS), rimMat);
-  botRim.rotation.x = Math.PI / 2;
-  botRim.position.y = -HEIGHT / 2 + 0.04;
-  tinGroup.add(botRim);
-
-  // Bottom metal base plate
-  const botCap = new THREE.Mesh(new THREE.CylinderGeometry(RADIUS - 0.015, RADIUS - 0.015, 0.05, SEGS), rimMat);
-  botCap.position.y = -HEIGHT / 2 + 0.03;
-  tinGroup.add(botCap);
-
-  // Grounded contact shadow beneath the tin (stays flat beneath the floating/tilted tin)
-  const shadowGeo = new THREE.PlaneGeometry(3.2, 3.2);
+  // Grounded studio contact shadow
   const shadowMat = new THREE.MeshBasicMaterial({
     map: createContactShadowTexture(),
     transparent: true,
     depthWrite: false,
     opacity: 0.85
   });
-  const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
+  const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), shadowMat);
   shadowPlane.rotation.x = -Math.PI / 2;
-  shadowPlane.position.y = -HEIGHT / 2 - 0.24;
+  shadowPlane.position.y = -1.71;
   scene.add(shadowPlane);
 
   // Texture loader & cache
@@ -283,19 +558,20 @@ function initTinHero3D() {
   const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
   const texCache = {};
 
-  function loadTex(url, isColor) {
+  function loadTex(url, isColor, repeatWrap = false) {
     if (!url) return Promise.resolve(null);
-    if (texCache[url]) return Promise.resolve(texCache[url]);
+    const cacheKey = `${url}|${repeatWrap ? 'r' : 'c'}`;
+    if (texCache[cacheKey]) return Promise.resolve(texCache[cacheKey]);
     return new Promise((resolve) => {
       loader.load(
         url,
         (tex) => {
           tex.anisotropy = maxAniso;
-          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapS = repeatWrap ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
           tex.wrapT = THREE.ClampToEdgeWrapping;
           tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
           tex.needsUpdate = true;
-          texCache[url] = tex;
+          texCache[cacheKey] = tex;
           resolve(tex);
         },
         undefined,
@@ -304,47 +580,281 @@ function initTinHero3D() {
     });
   }
 
-  async function applyEdition(key, spin = false) {
-    const cfg = EDITIONS[key] || EDITIONS.gold;
-    syncEditionUI(key);
+  // Reusable cylinder can factory
+  async function buildCylinderCanGroup(cfg) {
+    const group = new THREE.Group();
+    const R = cfg.radius || 0.90;
+    const H = cfg.height || 2.94;
+    const SEGS = 96;
 
     const [wrapTex, metalTex, roughTex] = await Promise.all([
-      loadTex(cfg.wrapUrl, true),
-      loadTex(cfg.metalMapUrl, false),
-      loadTex(cfg.roughMapUrl, false)
+      loadTex(cfg.wrapUrl, true, true),
+      loadTex(cfg.metalMapUrl, false, true),
+      loadTex(cfg.roughMapUrl, false, true)
     ]);
 
-    if (wrapTex) {
-      labelMat.map = wrapTex;
-      labelMat.metalnessMap = metalTex;
-      labelMat.roughnessMap = roughTex;
-      labelMat.bumpMap = metalTex;
-      labelMat.bumpScale = metalTex ? cfg.labelBumpScale : 0;
-      labelMat.metalness = cfg.labelMetalness;
-      labelMat.roughness = cfg.labelRoughness;
-      labelMat.needsUpdate = true;
-    }
+    const labelMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: wrapTex,
+      metalnessMap: metalTex,
+      roughnessMap: roughTex,
+      bumpMap: metalTex,
+      bumpScale: metalTex ? cfg.labelBumpScale : 0,
+      metalness: cfg.labelMetalness,
+      roughness: cfg.labelRoughness,
+      envMapIntensity: 1.35
+    });
+    group.add(new THREE.Mesh(new THREE.CylinderGeometry(R, R, H - 0.12, SEGS, 1, true), labelMat));
 
-    rimMat.color.setHex(cfg.rimColor);
-    rimMat.metalness = cfg.rimMetalness;
-    rimMat.roughness = cfg.rimRoughness;
-    rimMat.needsUpdate = true;
+    const rimMat = new THREE.MeshStandardMaterial({
+      color: cfg.rimColor,
+      metalness: cfg.rimMetalness,
+      roughness: cfg.rimRoughness,
+      envMapIntensity: 1.5
+    });
+    const lidMat = new THREE.MeshStandardMaterial({
+      color: cfg.lidColor,
+      metalness: cfg.lidMetalness,
+      roughness: cfg.lidRoughness,
+      envMapIntensity: 1.2
+    });
 
-    lidMat.color.setHex(cfg.lidColor);
-    lidMat.metalness = cfg.lidMetalness;
-    lidMat.roughness = cfg.lidRoughness;
-    lidMat.needsUpdate = true;
+    const topRim = new THREE.Mesh(new THREE.TorusGeometry(R + 0.008, 0.044, 24, SEGS), rimMat);
+    topRim.rotation.x = Math.PI / 2;
+    topRim.position.y = H / 2 - 0.044;
+    group.add(topRim);
 
-    if (spin && !reducedMotion) {
-      targetRotY += Math.PI * 2;
-    }
+    const topCollar = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.02, R - 0.02, 0.09, SEGS), rimMat);
+    topCollar.position.y = H / 2 - 0.07;
+    group.add(topCollar);
+
+    const topLid = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.065, R - 0.065, 0.04, SEGS), lidMat);
+    topLid.position.y = H / 2 - 0.032;
+    group.add(topLid);
+
+    const topGroove = new THREE.Mesh(new THREE.TorusGeometry(R - 0.14, 0.008, 12, SEGS), rimMat);
+    topGroove.rotation.x = Math.PI / 2;
+    topGroove.position.y = H / 2 - 0.01;
+    group.add(topGroove);
+
+    const botRim = new THREE.Mesh(new THREE.TorusGeometry(R + 0.006, 0.04, 24, SEGS), rimMat);
+    botRim.rotation.x = Math.PI / 2;
+    botRim.position.y = -H / 2 + 0.04;
+    group.add(botRim);
+
+    const botCap = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.015, R - 0.015, 0.05, SEGS), rimMat);
+    botCap.position.y = -H / 2 + 0.03;
+    group.add(botCap);
+
+    return group;
   }
 
-  // Rotation & interaction physics state
-  let currentRotY = VIEW_PRESETS.front.y;
-  let targetRotY = VIEW_PRESETS.front.y;
-  let currentRotX = VIEW_PRESETS.front.x;
-  let targetRotX = VIEW_PRESETS.front.x;
+  // Twin Reserve Duo (Gold + Kraft side-by-side)
+  async function buildTwinDuoGroup() {
+    const group = new THREE.Group();
+    const [goldCan, kraftCan] = await Promise.all([
+      buildCylinderCanGroup(HERO_PRODUCTS[0]),
+      buildCylinderCanGroup(HERO_PRODUCTS[1])
+    ]);
+    goldCan.scale.setScalar(0.80);
+    kraftCan.scale.setScalar(0.80);
+    goldCan.position.set(-0.82, 0, 0.06);
+    kraftCan.position.set(0.82, 0, -0.06);
+    goldCan.rotation.y = Math.PI + 0.18;
+    kraftCan.rotation.y = Math.PI - 0.22;
+    group.add(goldCan, kraftCan);
+    return group;
+  }
+
+  // Sculpted 3D Stand-Up Barrier Pouch with Front & Back Labels
+  async function buildStandUpPouchGroup(cfg) {
+    const group = new THREE.Group();
+    const W = cfg.width;
+    const H = cfg.height;
+    const D = cfg.depth;
+
+    const [frontTex, backTex, metalTex, roughTex] = await Promise.all([
+      loadTex(cfg.frontUrl, true, false),
+      loadTex(cfg.backUrl, true, false),
+      loadTex(cfg.metalMapUrl, false, false),
+      loadTex(cfg.roughMapUrl, false, false)
+    ]);
+
+    // Sculpted stand-up pouch shell
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: cfg.bodyColor,
+      roughness: cfg.bodyRoughness,
+      metalness: cfg.bodyMetalness,
+      envMapIntensity: 1.1
+    });
+    const bodyMesh = new THREE.Mesh(createSculptedPouchGeometry(W, H, D), bodyMat);
+    group.add(bodyMesh);
+
+    // Front sticker (8:12 aspect applied cleanly below top zipper)
+    const frontMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: frontTex,
+      metalnessMap: metalTex,
+      roughnessMap: roughTex,
+      metalness: metalTex ? 0.88 : 0.05,
+      roughness: roughTex ? 0.92 : 0.80,
+      envMapIntensity: metalTex ? 1.35 : 0.9
+    });
+    const frontGeo = createConformingLabelGeometry(W * 0.78, H * 0.74, W, H, D, -H * 0.06, 1);
+    group.add(new THREE.Mesh(frontGeo, frontMat));
+
+    // Behind sticker (10:14 aspect — full Nutrition Facts, Sword Lion Seal & Barcode)
+    const backMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: backTex,
+      metalness: 0.06,
+      roughness: 0.82,
+      envMapIntensity: 0.9
+    });
+    const backGeo = createConformingLabelGeometry(W * 0.84, H * 0.77, W, H, D, -H * 0.05, -1);
+    group.add(new THREE.Mesh(backGeo, backMat));
+
+    return group;
+  }
+
+  // Sculpted 3D Trio of Metallic 1g Alu-Foil Barista Sticks
+  async function buildBaristaSticksGroup(cfg) {
+    const group = new THREE.Group();
+    const [frontTex, backTex, metalTex, roughTex] = await Promise.all([
+      loadTex(cfg.frontUrl, true, false),
+      loadTex(cfg.backUrl, true, false),
+      loadTex(cfg.metalMapUrl, false, false),
+      loadTex(cfg.roughMapUrl, false, false)
+    ]);
+
+    const L = 3.0;
+    const H = 0.84;
+    const D = 0.25;
+
+    const shellGeo = createBaristaStickGeometry(L, H, D);
+    const frontGeo = createStickFaceGeometry(L, H, D, 1);
+    const backGeo = createStickFaceGeometry(L, H, D, -1);
+
+    const shellMat = new THREE.MeshStandardMaterial({
+      color: 0x2b1910,
+      metalness: 0.55,
+      roughness: 0.36,
+      envMapIntensity: 1.4
+    });
+
+    const frontMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: frontTex,
+      metalnessMap: metalTex,
+      roughnessMap: roughTex,
+      bumpMap: metalTex,
+      bumpScale: 0.006,
+      metalness: 0.90,
+      roughness: 0.92,
+      envMapIntensity: 1.45
+    });
+
+    const backMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      map: backTex,
+      metalness: 0.35,
+      roughness: 0.45,
+      envMapIntensity: 1.2
+    });
+
+    const makeStick = () => {
+      const s = new THREE.Group();
+      s.add(new THREE.Mesh(shellGeo, shellMat));
+      s.add(new THREE.Mesh(frontGeo, frontMat));
+      s.add(new THREE.Mesh(backGeo, backMat));
+      return s;
+    };
+
+    // Sculptural hero trio display: foreground main stick + two fanned companion sticks
+    const heroStick = makeStick();
+    heroStick.position.set(0, 0.02, 0.26);
+    heroStick.rotation.z = 0.06;
+
+    const upperStick = makeStick();
+    upperStick.position.set(-0.08, 0.72, -0.18);
+    upperStick.rotation.z = 0.24;
+    upperStick.rotation.y = 0.14;
+
+    const lowerStick = makeStick();
+    lowerStick.position.set(0.10, -0.68, -0.22);
+    lowerStick.rotation.z = -0.18;
+    lowerStick.rotation.y = -0.14;
+
+    group.add(heroStick, upperStick, lowerStick);
+    return group;
+  }
+
+  // Model cache so sliding back & forth between all 8 products is 100% instantaneous
+  const modelCache = {};
+  let activeModelGroup = null;
+  let loadToken = 0;
+
+  async function showProductByIndex(idx, spinTransition = false) {
+    syncProductUI(idx, true);
+    const cfg = HERO_PRODUCTS[activeIndex];
+    const token = ++loadToken;
+
+    let meshGroup = modelCache[cfg.key];
+    if (!meshGroup) {
+      if (cfg.modelType === 'tin') meshGroup = await buildCylinderCanGroup(cfg);
+      else if (cfg.modelType === 'duo') meshGroup = await buildTwinDuoGroup();
+      else if (cfg.modelType === 'pouch') meshGroup = await buildStandUpPouchGroup(cfg);
+      else if (cfg.modelType === 'sticks') meshGroup = await buildBaristaSticksGroup(cfg);
+      modelCache[cfg.key] = meshGroup;
+    }
+
+    // Abort if user already slid to another item while loading
+    if (token !== loadToken) return;
+
+    if (activeModelGroup) {
+      showcaseRoot.remove(activeModelGroup);
+    }
+    activeModelGroup = meshGroup;
+    showcaseRoot.add(activeModelGroup);
+
+    // Adjust contact shadow footprint per product type
+    if (cfg.modelType === 'duo') {
+      shadowPlane.scale.set(1.45, 0.95, 1);
+      shadowPlane.position.y = -1.42;
+    } else if (cfg.modelType === 'sticks') {
+      shadowPlane.scale.set(1.38, 0.85, 1);
+      shadowPlane.position.y = -1.48;
+    } else if (cfg.modelType === 'pouch') {
+      shadowPlane.scale.set(1.08, 0.78, 1);
+      shadowPlane.position.y = -(cfg.height / 2) - 0.22;
+    } else {
+      shadowPlane.scale.set(1.0, 1.0, 1);
+      shadowPlane.position.y = -((cfg.height || 2.94) / 2) - 0.24;
+    }
+
+    // Set smooth target orientation for this product's hero Front pose
+    const frontView = cfg.views[0];
+    if (spinTransition && !reducedMotion) {
+      currentRotY = frontView.y - 1.35;
+      targetRotY = frontView.y;
+      targetRotX = frontView.x;
+    } else {
+      currentRotY = frontView.y;
+      targetRotY = frontView.y;
+      currentRotX = frontView.x;
+      targetRotX = frontView.x;
+    }
+
+    showcaseRoot.rotation.y = currentRotY;
+    showcaseRoot.rotation.x = currentRotX;
+    renderer.render(scene, camera);
+  }
+
+  // Rotation & drag spring physics
+  let currentRotY = HERO_PRODUCTS[0].views[0].y;
+  let targetRotY = HERO_PRODUCTS[0].views[0].y;
+  let currentRotX = HERO_PRODUCTS[0].views[0].x;
+  let targetRotX = HERO_PRODUCTS[0].views[0].x;
 
   let isDragging = false;
   let pointerStartX = 0;
@@ -365,7 +875,6 @@ function initTinHero3D() {
     }
   }
 
-  // Pointer drag-to-rotate (mouse + touch)
   const domEl = renderer.domElement;
   domEl.style.touchAction = 'pan-y';
 
@@ -385,8 +894,13 @@ function initTinHero3D() {
       pointerStartX = e.clientX;
       pointerStartY = e.clientY;
       targetRotY += dx * 0.0088;
-      targetRotX = Math.max(-0.24, Math.min(0.38, targetRotX + dy * 0.0042));
-      clearActiveViewButtons();
+      targetRotX = Math.max(-0.26, Math.min(0.40, targetRotX + dy * 0.0042));
+      if (viewControlsWrap) {
+        viewControlsWrap.querySelectorAll('[data-tin-view]').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+      }
     } else if (finePointer && !reducedMotion) {
       const rect = domEl.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
@@ -401,7 +915,6 @@ function initTinHero3D() {
     isDragging = false;
     stage.classList.remove('is-dragging');
   }
-
   domEl.addEventListener('pointerup', endDrag);
   domEl.addEventListener('pointercancel', endDrag);
   domEl.addEventListener('pointerleave', () => {
@@ -409,49 +922,51 @@ function initTinHero3D() {
     hoverOffsetY = 0;
   });
 
-  function clearActiveViewButtons() {
-    viewBtns.forEach((b) => {
-      b.classList.remove('is-active');
-      b.setAttribute('aria-pressed', 'false');
+  // Wire sliding product menu buttons + Prev/Next arrows + keyboard arrows
+  productBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      if (idx === activeIndex) return;
+      pauseAutoSpinTemporarily();
+      showProductByIndex(idx, true);
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      pauseAutoSpinTemporarily();
+      showProductByIndex(activeIndex - 1, true);
     });
   }
 
-  // Edition buttons
-  editionBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.dataset.tinEdition;
-      if (next === activeEditionKey) return;
-      applyEdition(next, true);
-    });
-  });
-
-  // View preset buttons (Front / Heritage Seal / Nutrition)
-  viewBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const preset = VIEW_PRESETS[btn.dataset.tinView];
-      if (!preset) return;
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
       pauseAutoSpinTemporarily();
-      // Find shortest angular turn so spinning feels silky and never jumps wildly
-      const twoPi = Math.PI * 2;
-      const baseTurns = Math.round((targetRotY - preset.y) / twoPi) * twoPi;
-      targetRotY = baseTurns + preset.y;
-      targetRotX = preset.x;
-      viewBtns.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
+      showProductByIndex(activeIndex + 1, true);
     });
-  });
+  }
 
-  // Resize observer keeps aspect crisp across desktop & mobile
+  if (sliderTrack) {
+    sliderTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        pauseAutoSpinTemporarily();
+        showProductByIndex(activeIndex + 1, true);
+        productBtns[activeIndex]?.focus();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        pauseAutoSpinTemporarily();
+        showProductByIndex(activeIndex - 1, true);
+        productBtns[activeIndex]?.focus();
+      }
+    });
+  }
+
   function handleResize() {
     const rect = canvasMount.getBoundingClientRect();
     const w = Math.max(260, Math.round(rect.width));
     const h = Math.max(320, Math.round(rect.height));
     camera.aspect = w / h;
-    // Slight responsive camera pull-back on narrow viewports so full tin + lid rim stay framed
-    camera.position.z = w < 420 ? 7.9 : 7.05;
+    camera.position.z = w < 420 ? 8.1 : 7.05;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
@@ -460,7 +975,6 @@ function initTinHero3D() {
   ro.observe(canvasMount);
   handleResize();
 
-  // Pause rendering when scrolled offscreen to save GPU & battery
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -471,7 +985,6 @@ function initTinHero3D() {
     io.observe(stage);
   }
 
-  // Start clock fresh right when 3D becomes visible so float starts cleanly from y=0 with zero jump
   let startTime = 0;
   let lastFrame = 0;
   function animate(now) {
@@ -480,7 +993,6 @@ function initTinHero3D() {
       lastFrame = now;
       return;
     }
-
     if (!startTime) {
       startTime = now;
       lastFrame = now;
@@ -497,24 +1009,22 @@ function initTinHero3D() {
     currentRotY += (targetRotY + hoverOffsetX - currentRotY) * ease;
     currentRotX += (targetRotX + hoverOffsetY - currentRotX) * ease;
 
-    tinGroup.rotation.y = currentRotY;
-    tinGroup.rotation.x = currentRotX;
-    tinGroup.position.y = reducedMotion ? 0 : Math.sin(elapsed * 1.35) * 0.045;
+    showcaseRoot.rotation.y = currentRotY;
+    showcaseRoot.rotation.x = currentRotX;
+    showcaseRoot.position.y = reducedMotion ? 0 : Math.sin(elapsed * 1.35) * 0.042;
 
     renderer.render(scene, camera);
   }
 
-  // Preload Edition A immediately, paint exact Frame 0 before handing off from instant poster
-  applyEdition('gold', false).then(() => {
-    tinGroup.rotation.y = VIEW_PRESETS.front.y;
-    tinGroup.rotation.x = VIEW_PRESETS.front.x;
-    tinGroup.position.y = 0;
+  // Paint Product #1 (Gold Tin) instantaneously to match the 82KB preloaded transparent poster
+  showProductByIndex(0, false).then(() => {
+    showcaseRoot.position.y = 0;
     renderer.render(scene, camera);
     stage.classList.add('is-3d-ready');
     window.dispatchEvent(new CustomEvent('truebark:3d-ready'));
     requestAnimationFrame(animate);
-    // Warm-cache Edition B after first frame settles
-    setTimeout(() => loadTex(EDITIONS.kraft.wrapUrl, true), 400);
+    // Quietly warm-cache Kraft tin texture after hydration settles
+    setTimeout(() => loadTex(HERO_PRODUCTS[1].wrapUrl, true, true), 500);
   });
 }
 

@@ -358,10 +358,14 @@ function initHeroVideoControls() {
 // =============================================================================
 // Interactive 3D Hero Sync & Reserve Action
 // =============================================================================
-function syncHeroReserveEdition(productId, variantIndex, priceUSD) {
+function syncHeroReserveEdition(productId, variantIndex, priceUSD, ctaLabel) {
   heroActiveProductId = productId;
   heroActiveVariantIndex = variantIndex;
   heroActivePriceUSD = priceUSD;
+  const labelEl = document.getElementById("hero-reserve-label");
+  if (labelEl && ctaLabel) {
+    labelEl.textContent = ctaLabel;
+  }
   const priceEl = document.getElementById("hero-reserve-price");
   if (priceEl) {
     priceEl.textContent = formatPrice(priceUSD);
