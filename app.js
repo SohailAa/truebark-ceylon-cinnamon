@@ -307,15 +307,38 @@ function initHeroVideoControls() {
   const muteBtn = document.getElementById("video-mute-btn");
   if (!video) return;
 
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.pause();
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let videoLoaded = false;
+
+  function loadAndPlayVideo() {
+    if (videoLoaded) return;
+    videoLoaded = true;
+    const src = video.dataset.src;
+    if (src && !video.querySelector("source")) {
+      const source = document.createElement("source");
+      source.src = src;
+      source.type = "video/mp4";
+      video.appendChild(source);
+      video.preload = "auto";
+      video.load();
+    }
+    const p = video.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  }
+
+  if (reducedMotion) {
     if (playBtn) playBtn.textContent = "Play Film";
+  } else {
+    // Wait until 3D tin finishes first paint (or max 550ms) so the 10MB MP4 never delays the 3D hero
+    const startAmbientFilm = () => loadAndPlayVideo();
+    window.addEventListener("truebark:3d-ready", startAmbientFilm, { once: true });
+    setTimeout(startAmbientFilm, 550);
   }
 
   if (playBtn) {
     playBtn.addEventListener("click", () => {
-      if (video.paused) {
-        video.play();
+      if (!videoLoaded || video.paused) {
+        loadAndPlayVideo();
         playBtn.textContent = "Pause Film";
       } else {
         video.pause();

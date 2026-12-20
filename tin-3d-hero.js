@@ -6,7 +6,7 @@
  * drag-to-spin spring inertia, and live Gold / Kraft edition switching.
  */
 
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import * as THREE from './assets/vendor/three.module.min.js';
 
 const EDITIONS = {
   gold: {
@@ -16,10 +16,10 @@ const EDITIONS = {
     priceUSD: 19.0,
     title: 'Edition A · Dark Gold',
     spec: '73×120mm Can · 100g Brushed Gold',
-    wrapUrl: 'assets/images/tin-wrap-gold-3d.jpg',
-    metalMapUrl: 'assets/images/tin-wrap-gold-metalness.jpg',
-    roughMapUrl: 'assets/images/tin-wrap-gold-roughness.jpg',
-    fallbackImg: 'assets/images/Cylinder_Tin_Gold_Square.jpg',
+    wrapUrl: 'assets/images/tin-wrap-gold-3d.webp',
+    metalMapUrl: 'assets/images/tin-wrap-gold-metalness.webp',
+    roughMapUrl: 'assets/images/tin-wrap-gold-roughness.webp',
+    fallbackImg: 'assets/images/tin-hero-gold-instant.webp',
     rimColor: 0xdab45e,
     rimMetalness: 0.92,
     rimRoughness: 0.24,
@@ -37,7 +37,7 @@ const EDITIONS = {
     priceUSD: 17.0,
     title: 'Edition B · Artisan Kraft',
     spec: '73×120mm Can · 100g Matte Black',
-    wrapUrl: 'assets/images/tin-wrap-kraft-3d.jpg',
+    wrapUrl: 'assets/images/tin-wrap-kraft-3d.webp',
     metalMapUrl: null,
     roughMapUrl: null,
     fallbackImg: 'assets/images/Cylinder_Tin_Kraft_Square.jpg',
@@ -471,17 +471,26 @@ function initTinHero3D() {
     io.observe(stage);
   }
 
-  // Animation loop
-  const clock = new THREE.Clock();
-  function animate() {
+  // Start clock fresh right when 3D becomes visible so float starts cleanly from y=0 with zero jump
+  let startTime = 0;
+  let lastFrame = 0;
+  function animate(now) {
     requestAnimationFrame(animate);
-    if (!isVisible) return;
+    if (!isVisible) {
+      lastFrame = now;
+      return;
+    }
 
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const elapsed = clock.elapsedTime;
+    if (!startTime) {
+      startTime = now;
+      lastFrame = now;
+    }
+    const dt = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+    const elapsed = (now - startTime) / 1000;
 
     if (autoSpinEnabled && !isDragging) {
-      targetRotY += dt * 0.22;
+      targetRotY += dt * 0.20;
     }
 
     const ease = reducedMotion ? 0.28 : 0.085;
@@ -490,19 +499,22 @@ function initTinHero3D() {
 
     tinGroup.rotation.y = currentRotY;
     tinGroup.rotation.x = currentRotX;
-    // Gentle vertical breathing float (zero when reduced motion)
     tinGroup.position.y = reducedMotion ? 0 : Math.sin(elapsed * 1.35) * 0.045;
 
     renderer.render(scene, camera);
   }
 
-  // Preload Edition A immediately, reveal 3D smoothly, then warm-cache Edition B
+  // Preload Edition A immediately, paint exact Frame 0 before handing off from instant poster
   applyEdition('gold', false).then(() => {
+    tinGroup.rotation.y = VIEW_PRESETS.front.y;
+    tinGroup.rotation.x = VIEW_PRESETS.front.x;
+    tinGroup.position.y = 0;
     renderer.render(scene, camera);
     stage.classList.add('is-3d-ready');
-    animate();
-    // Preload Kraft texture silently for instant toggle
-    loadTex(EDITIONS.kraft.wrapUrl, true);
+    window.dispatchEvent(new CustomEvent('truebark:3d-ready'));
+    requestAnimationFrame(animate);
+    // Warm-cache Edition B after first frame settles
+    setTimeout(() => loadTex(EDITIONS.kraft.wrapUrl, true), 400);
   });
 }
 
