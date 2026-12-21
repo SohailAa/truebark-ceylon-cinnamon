@@ -126,6 +126,8 @@ button, input, select {
 }
 
 .announcement-bar :focus-visible,
+.site-header :focus-visible,
+.flagship-hero :focus-visible,
 .barista-diptych :focus-visible,
 .craft-accordion-section :focus-visible,
 .closing-band :focus-visible,
@@ -286,10 +288,10 @@ section[id] {
 .btn-sep { opacity: 0.55; }
 
 /* ==========================================================================
-   Announcement Strip (Ceylon Emerald) & Sunlit Alabaster Header
+   Announcement Strip & Translucent Royal Ceylon Emerald Header
    ========================================================================== */
 .announcement-bar {
-  background-color: var(--emerald);
+  background-color: #0B2820;
   color: var(--ink-light-secondary);
   border-bottom: 1px solid var(--emerald-rule);
   font-size: 0.82rem;
@@ -336,11 +338,11 @@ section[id] {
   position: sticky;
   top: 0;
   z-index: 200;
-  background-color: rgba(253, 252, 250, 0.92);
+  background-color: rgba(15, 53, 42, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--light-rule);
-  color: var(--ink-dark);
+  border-bottom: 1px solid var(--emerald-rule);
+  color: var(--ink-light);
 }
 
 .header-inner {
@@ -355,7 +357,7 @@ section[id] {
   display: none;
   background: transparent;
   border: 0;
-  color: var(--ink-dark);
+  color: var(--ink-light);
   min-width: 44px;
   min-height: 44px;
   align-items: center;
@@ -367,11 +369,11 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--ink-dark);
+  color: var(--ink-light);
 }
 
 .brand-mark {
-  color: var(--emerald);
+  color: var(--brass);
   display: inline-flex;
   align-items: center;
 }
@@ -396,7 +398,7 @@ section[id] {
   position: relative;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: var(--ink-light-secondary);
   padding: 6px 0;
   transition: color var(--dur-ui) ease;
 }
@@ -408,14 +410,14 @@ section[id] {
   right: 0;
   bottom: 0;
   height: 1.5px;
-  background-color: var(--terracotta);
+  background-color: var(--brass);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 240ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav-link:hover { color: var(--emerald); }
+  .nav-link:hover { color: var(--ink-light); }
   .nav-link:hover::after { transform: scaleX(1); }
 }
 
@@ -437,7 +439,7 @@ section[id] {
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  color: var(--ink-dark);
+  color: var(--ink-light);
   cursor: pointer;
   transition:
     transform var(--dur-press) var(--ease-out),
@@ -448,8 +450,8 @@ section[id] {
 
 @media (hover: hover) and (pointer: fine) {
   .icon-trigger:hover {
-    color: var(--emerald);
-    border-color: var(--light-rule-strong);
+    color: var(--brass);
+    border-color: var(--emerald-rule);
   }
 }
 
@@ -464,8 +466,8 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--emerald);
-  color: var(--ink-light);
+  background-color: var(--brass);
+  color: var(--emerald-deep);
   border-radius: var(--radius-xs);
   transition: transform 220ms var(--ease-out);
 }
@@ -473,8 +475,8 @@ section[id] {
 
 /* Search Overlay */
 .search-overlay {
-  border-top: 1px solid var(--light-rule);
-  background-color: var(--gallery-white);
+  border-top: 1px solid var(--emerald-rule);
+  background-color: var(--emerald-deep);
   transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
 }
 .search-overlay[hidden] { display: none; }
@@ -498,17 +500,17 @@ section[id] {
   flex: 1;
   background: transparent;
   border: 0;
-  color: var(--ink-dark);
+  color: var(--ink-light);
   font-size: 1rem;
   padding: 6px 0;
 }
-.search-inner input::placeholder { color: var(--ink-muted); }
+.search-inner input::placeholder { color: var(--ink-light-muted); }
 .search-inner input:focus { outline: none; }
 
 .search-close-btn {
   background: transparent;
   border: 0;
-  color: var(--ink-secondary);
+  color: var(--ink-light-secondary);
   font-size: 1.6rem;
   min-width: 44px;
   min-height: 44px;
@@ -517,16 +519,16 @@ section[id] {
 
 .nav-divider-item {
   padding-left: 20px;
-  border-left: 1px solid var(--light-rule-strong);
+  border-left: 1px solid var(--emerald-rule);
 }
 
 .nav-link--studio {
-  color: var(--terracotta);
+  color: var(--brass);
   font-weight: 600;
 }
 
 /* ==========================================================================
-   SCREEN 1 — SUNLIT CEYLON BOTANICAL ATELIER HERO + COLOMBO ARCH 3D STAGE
+   SCREEN 1 — ROYAL CEYLON EMERALD & BURNISHED GOLD 3D FLAGSHIP HERO
    ========================================================================== */
 @keyframes heroArrive {
   from {
@@ -539,23 +541,25 @@ section[id] {
   }
 }
 
-@keyframes sunburstOrbit {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
+@keyframes goldMoteDrift {
+  0% { transform: translate3d(0, 18px, 0) scale(0.7); opacity: 0; }
+  20% { opacity: 0.72; }
+  80% { opacity: 0.45; }
+  100% { transform: translate3d(14px, -92px, 0) scale(1.1); opacity: 0; }
 }
 
 .flagship-hero {
   position: relative;
   overflow: hidden;
-  background-color: #FAF9F7;
-  color: var(--ink-dark);
-  border-bottom: 1px solid var(--light-rule);
+  background-color: #0F352A;
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--emerald-rule);
   min-height: calc(100svh - 105px);
   display: flex;
   align-items: center;
 }
 
-.hero-atelier-backdrop {
+.hero-backdrop-media {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -563,43 +567,115 @@ section[id] {
   overflow: hidden;
 }
 
-/* Sunlit Sri Lankan coastal sunrise wash: luminous apricot-gold + spiced cinnamon mist + emerald breath */
-.hero-sunrise-wash {
+.hero-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.26;
+  filter: saturate(1.18) contrast(1.06);
+  transform: scale(1.03);
+}
+
+/* Multi-layered Royal Ceylon Emerald Canopy & Golden Dawn Spotlight */
+.hero-emerald-atmosphere {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 52% 64% at 76% 42%, rgba(226, 168, 86, 0.26) 0%, rgba(196, 108, 52, 0.10) 44%, rgba(250, 249, 247, 0) 76%),
-    radial-gradient(ellipse 44% 52% at 14% 88%, rgba(18, 55, 44, 0.08) 0%, rgba(18, 55, 44, 0) 68%),
-    radial-gradient(ellipse 38% 42% at 6% 12%, rgba(230, 196, 116, 0.18) 0%, rgba(250, 249, 247, 0) 70%);
+    radial-gradient(ellipse 38% 52% at 74% 38%, rgba(242, 204, 122, 0.28) 0%, rgba(196, 146, 62, 0.12) 42%, rgba(15, 53, 42, 0) 72%),
+    radial-gradient(ellipse 56% 68% at 72% 42%, rgba(30, 102, 79, 0.74) 0%, rgba(16, 58, 46, 0.78) 54%, rgba(10, 38, 30, 0.94) 100%),
+    radial-gradient(ellipse 46% 58% at 12% 20%, rgba(24, 84, 65, 0.62) 0%, rgba(15, 53, 42, 0) 70%);
 }
 
-/* Engraved Sri Lankan highland topographic contour & botanical linework */
-.hero-botanical-contours {
+/* Sun-filtered diagonal tropical morning light shafts */
+.hero-sunbeam-rays {
   position: absolute;
   inset: 0;
-  opacity: 0.42;
-  background-image: url("data:image/svg+xml,%3Csvg width='520' height='520' viewBox='0 0 520 520' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-40 160 C 90 110, 190 220, 310 170 S 470 90, 560 150' stroke='%23A8461C' stroke-opacity='0.14' stroke-width='1'/%3E%3Cpath d='M-40 220 C 110 165, 200 280, 330 225 S 480 140, 560 210' stroke='%2312372C' stroke-opacity='0.12' stroke-width='0.9'/%3E%3Cpath d='M-40 360 C 120 310, 210 420, 350 365 S 480 280, 560 350' stroke='%23A8461C' stroke-opacity='0.11' stroke-width='0.9'/%3E%3Ccircle cx='420' cy='110' r='54' stroke='%23C28B3E' stroke-opacity='0.16' stroke-width='0.8' stroke-dasharray='3 6'/%3E%3Ccircle cx='96' cy='410' r='38' stroke='%2312372C' stroke-opacity='0.12' stroke-width='0.8'/%3E%3C/svg%3E");
-  background-size: 520px 520px;
+  background: linear-gradient(
+    122deg,
+    rgba(240, 206, 128, 0) 8%,
+    rgba(240, 206, 128, 0.075) 20%,
+    rgba(240, 206, 128, 0) 32%,
+    rgba(240, 206, 128, 0.06) 49%,
+    rgba(240, 206, 128, 0) 60%,
+    rgba(240, 206, 128, 0.095) 74%,
+    rgba(240, 206, 128, 0) 88%
+  );
 }
 
-/* Tactile fine archival paper grain */
+/* Engraved antique-gold Sri Lankan botanical leaf & highland contour linework */
+.hero-botanical-filigree {
+  position: absolute;
+  inset: 0;
+  opacity: 0.65;
+  background-image: url("data:image/svg+xml,%3Csvg width='560' height='560' viewBox='0 0 560 560' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-40 160 C 90 95, 200 225, 330 165 S 490 85, 600 145' stroke='%23E6C474' stroke-opacity='0.14' stroke-width='1'/%3E%3Cpath d='M-40 245 C 105 180, 215 310, 350 245 S 500 160, 600 225' stroke='%23E6C474' stroke-opacity='0.09' stroke-width='0.9'/%3E%3Cpath d='M-40 410 C 120 345, 230 475, 370 405 S 510 320, 600 385' stroke='%23E6C474' stroke-opacity='0.11' stroke-width='0.9'/%3E%3Ccircle cx='440' cy='120' r='58' stroke='%23E6C474' stroke-opacity='0.12' stroke-width='0.8' stroke-dasharray='3 7'/%3E%3Cpath d='M92 460 Q 112 418 154 408 Q 144 450 92 460 Z' stroke='%23E6C474' stroke-opacity='0.14' stroke-width='0.9'/%3E%3Cpath d='M92 460 L 146 416' stroke='%23E6C474' stroke-opacity='0.10' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size: 560px 560px;
+}
+
+/* Monumental ghosted heritage watermark adding deep editorial dimensionality */
+.hero-watermark-word {
+  position: absolute;
+  top: 40%;
+  right: -3%;
+  transform: translateY(-50%);
+  width: clamp(680px, 78vw, 1180px);
+  aspect-ratio: 1160 / 220;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 220'%3E%3Ctext x='580' y='175' text-anchor='middle' fill='%23E6C474' fill-opacity='0.06' font-family='Georgia, serif' font-size='198' font-weight='600' letter-spacing='28'%3ECEYLON%3C/text%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Floating golden spice-dust motes drifting gently across the emerald light shafts */
+.hero-gold-motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-gold-motes span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--brass);
+  opacity: 0;
+  animation: goldMoteDrift 13s ease-in-out infinite;
+}
+.hero-gold-motes span:nth-child(1) { left: 60%; top: 68%; animation-delay: 0s; animation-duration: 12s; }
+.hero-gold-motes span:nth-child(2) { left: 74%; top: 58%; width: 3px; height: 3px; animation-delay: 2.4s; animation-duration: 15s; }
+.hero-gold-motes span:nth-child(3) { left: 83%; top: 72%; animation-delay: 4.8s; animation-duration: 11s; }
+.hero-gold-motes span:nth-child(4) { left: 48%; top: 64%; width: 3px; height: 3px; animation-delay: 6.5s; animation-duration: 16s; }
+.hero-gold-motes span:nth-child(5) { left: 68%; top: 44%; width: 5px; height: 5px; animation-delay: 1.6s; animation-duration: 14s; }
+.hero-gold-motes span:nth-child(6) { left: 26%; top: 76%; width: 3px; height: 3px; animation-delay: 8.2s; animation-duration: 17s; }
+
+/* Tactile fine cinema grain */
 .hero-film-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.032;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
 
-.hero-split {
+/* Balanced Hero Shell: Spacious 2-Col Upper Stage + Full-Width 8-SKU Bottom Gallery Rail */
+.hero-stage-shell {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vh, 34px);
+  padding-top: clamp(28px, 4vh, 48px);
+  padding-bottom: clamp(28px, 4vh, 44px);
+}
+
+.hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   align-items: center;
-  gap: clamp(32px, 5vw, 72px);
-  padding-top: clamp(36px, 5vh, 64px);
-  padding-bottom: clamp(40px, 5vh, 64px);
+  gap: clamp(28px, 4.5vw, 68px);
 }
 
 .hero-copy-col {
@@ -611,32 +687,32 @@ section[id] {
 .hero-display {
   font-family: var(--font-serif);
   font-variant-numeric: lining-nums;
-  font-size: clamp(3.3rem, 6.2vw, 5.65rem);
+  font-size: clamp(3.2rem, 5.8vw, 5.4rem);
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.028em;
-  color: var(--ink-dark);
+  color: var(--ink-light);
   text-wrap: balance;
   max-width: 11ch;
   animation: heroArrive 520ms var(--ease-out) both;
 }
 
 .hero-display .display-accent {
-  color: var(--terracotta);
-  font-weight: 500;
+  color: var(--brass);
+  font-weight: 400;
 }
 
 .hero-summary {
-  margin-top: 26px;
-  font-size: clamp(1.02rem, 1.2vw, 1.14rem);
+  margin-top: 22px;
+  font-size: clamp(1.02rem, 1.15vw, 1.12rem);
   line-height: 1.62;
-  color: var(--ink-secondary);
+  color: var(--ink-light-secondary);
   max-width: 48ch;
   animation: heroArrive 520ms var(--ease-out) 60ms both;
 }
 
 .hero-actions {
-  margin-top: 34px;
+  margin-top: 30px;
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
@@ -644,116 +720,44 @@ section[id] {
 }
 
 .hero-ledger {
-  margin-top: clamp(40px, 6vh, 64px);
-  padding-top: 22px;
-  border-top: 1px solid rgba(168, 70, 28, 0.24);
+  margin-top: clamp(32px, 4.5vh, 48px);
+  padding-top: 20px;
+  border-top: 1px solid var(--emerald-rule);
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
   animation: heroArrive 520ms var(--ease-out) 160ms both;
 }
 
 .ledger-cell dt {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--ink-light-muted);
   margin-bottom: 4px;
 }
 
 .ledger-cell dd {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--emerald);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink-light);
 }
 
-/* Sculptural Colombo Sun-Arch Portal + 3D Interactive Multi-Product Stage */
+/* Open Floating 3D Sculpture Stage (Zero Box / Zero Arch!) */
 .hero-stage-col {
-  width: 100%;
-  min-width: 0;
-  animation: heroArrive 560ms var(--ease-out) 90ms both;
-}
-
-.tin-3d-stage {
-  position: relative;
   width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  animation: heroArrive 560ms var(--ease-out) 90ms both;
 }
 
 .tin-3d-viewport {
   position: relative;
   width: 100%;
-  height: clamp(395px, 56vh, 540px);
-}
-
-/* Slowly orbiting engraved Sri Lankan botanical sunburst compass behind the arch crown */
-.hero-sunburst-halo {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  width: min(92%, 440px);
-  height: auto;
-  color: var(--terracotta);
-  pointer-events: none;
-  z-index: 0;
-  animation: sunburstOrbit 68s linear infinite;
-}
-
-/* Colombo Architectural Sun-Arch Alcove framing sunlit amber glow + live slow espresso film */
-.hero-arch-portal {
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(76%, 372px);
-  border-radius: 999px 999px 18px 18px;
-  overflow: hidden;
-  z-index: 1;
-  background: radial-gradient(
-    ellipse 86% 78% at 50% 42%,
-    #F3E2C5 0%,
-    #DFBE8F 46%,
-    #B67F45 86%,
-    #7B4A24 100%
-  );
-  border: 1px solid rgba(168, 70, 28, 0.34);
-  box-shadow:
-    0 24px 56px rgba(18, 20, 18, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  pointer-events: none;
-}
-
-.hero-arch-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.36;
-  filter: sepia(0.35) saturate(1.25) brightness(1.06);
-  mix-blend-mode: multiply;
-  transform: scale(1.06);
-}
-
-.hero-arch-glaze {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 248, 232, 0.52) 0%, rgba(235, 198, 134, 0.18) 54%, rgba(18, 55, 44, 0.24) 100%),
-    linear-gradient(180deg, rgba(255, 249, 238, 0.16) 0%, rgba(168, 70, 28, 0.06) 55%, rgba(18, 55, 44, 0.34) 100%);
-}
-
-.hero-arch-inner-frame {
-  position: absolute;
-  inset: 9px;
-  border-radius: 999px 999px 12px 12px;
-  border: 1px solid rgba(255, 246, 224, 0.58);
+  height: clamp(360px, 48vh, 470px);
 }
 
 .tin-3d-fallback {
@@ -781,17 +785,17 @@ section[id] {
   transition: opacity 200ms var(--ease-out);
 }
 
-.tin-3d-stage.is-3d-ready .tin-3d-canvas-wrap {
+.hero-stage-shell.is-3d-ready .tin-3d-canvas-wrap {
   opacity: 1;
 }
 
-.tin-3d-stage.is-3d-ready .tin-3d-fallback {
+.hero-stage-shell.is-3d-ready .tin-3d-fallback {
   opacity: 0;
   visibility: hidden;
   transition: opacity 220ms var(--ease-out) 140ms, visibility 0s linear 360ms;
 }
 
-.tin-3d-stage.is-dragging .tin-3d-canvas-wrap {
+.hero-stage-shell.is-dragging .tin-3d-canvas-wrap {
   cursor: grabbing;
 }
 
@@ -801,44 +805,108 @@ section[id] {
   display: block;
 }
 
-/* Frosted Sunlit Alabaster 8-Product Sliding Showcase Dock */
+/* Minimal Floating Angle & Drag Strip right below the 3D Sculpture */
+.hero-angle-strip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 6px 14px;
+  border-radius: var(--radius-xs);
+  background-color: rgba(10, 36, 28, 0.56);
+  border: 1px solid var(--emerald-rule);
+}
+
+.tin-view-controls {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.view-angle-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-light-muted);
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease, background-color var(--dur-ui) ease;
+}
+.view-angle-btn.is-active {
+  color: var(--brass);
+  background-color: rgba(230, 196, 116, 0.12);
+  border-color: var(--emerald-rule-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .view-angle-btn:hover { color: var(--ink-light); }
+}
+
+.stage-drag-hint {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-light-secondary);
+  padding-left: 12px;
+  border-left: 1px solid var(--emerald-rule);
+}
+
+/* Full-Width Architectural 8-Product Showcase Ribbon */
 .tin-stage-dock {
   position: relative;
   z-index: 4;
   width: 100%;
   min-width: 0;
-  margin-top: 8px;
-  padding: 10px 12px;
-  background-color: rgba(255, 255, 255, 0.88);
+  padding: 12px 14px;
+  background-color: rgba(10, 36, 28, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(168, 70, 28, 0.20);
+  border: 1px solid var(--emerald-rule);
   border-radius: var(--radius-sm);
-  box-shadow: 0 12px 32px rgba(24, 20, 16, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+.dock-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--ink-light-muted);
+  padding: 0 2px;
+}
+
+.slider-counter {
+  font-size: 0.75rem;
+  color: var(--brass);
+  white-space: nowrap;
 }
 
 .hero-slider-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
   min-width: 0;
 }
 
 .slider-nav-arrow {
   flex-shrink: 0;
-  width: 34px;
+  width: 36px;
   min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--travertine);
-  border: 1px solid var(--light-rule-strong);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--emerald-rule);
   border-radius: var(--radius-xs);
-  color: var(--ink-dark);
+  color: var(--ink-light-secondary);
   cursor: pointer;
   transition:
     transform var(--dur-press) var(--ease-out),
@@ -850,9 +918,9 @@ section[id] {
 
 @media (hover: hover) and (pointer: fine) {
   .slider-nav-arrow:hover {
-    border-color: var(--emerald);
-    color: var(--ink-light);
-    background-color: var(--emerald);
+    border-color: var(--brass);
+    color: var(--brass);
+    background-color: rgba(230, 196, 116, 0.12);
   }
 }
 
@@ -864,7 +932,7 @@ section[id] {
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
-  padding: 2px 4px;
+  padding: 2px;
   -webkit-overflow-scrolling: touch;
 }
 .hero-product-slider::-webkit-scrollbar { display: none; }
@@ -872,16 +940,17 @@ section[id] {
 .hero-slide-pill {
   position: relative;
   overflow: hidden;
-  flex: 0 0 auto;
+  flex: 1 0 auto;
+  min-width: 122px;
   scroll-snap-align: center;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   min-height: 48px;
-  padding: 6px 12px 6px 7px;
-  background: var(--travertine);
-  color: var(--ink-dark);
-  border: 1px solid var(--light-rule-strong);
+  padding: 6px 10px 6px 7px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-light-secondary);
+  border: 1px solid var(--emerald-rule);
   border-radius: var(--radius-xs);
   cursor: pointer;
   white-space: nowrap;
@@ -894,8 +963,8 @@ section[id] {
 .hero-slide-pill:active { transform: scale(0.97); }
 
 .hero-slide-pill.is-active {
-  background: var(--emerald);
-  border-color: var(--emerald);
+  background: rgba(230, 196, 116, 0.16);
+  border-color: var(--brass);
   color: var(--ink-light);
 }
 
@@ -915,9 +984,9 @@ section[id] {
 
 @media (hover: hover) and (pointer: fine) {
   .hero-slide-pill:hover:not(.is-active) {
-    border-color: var(--terracotta);
-    color: var(--ink-dark);
-    background: var(--gallery-white);
+    border-color: var(--emerald-rule-strong);
+    color: var(--ink-light);
+    background: rgba(255, 255, 255, 0.09);
   }
 }
 
@@ -927,11 +996,8 @@ section[id] {
   object-fit: cover;
   border-radius: 2px;
   flex-shrink: 0;
-  background-color: var(--stone-mat);
-  border: 1px solid rgba(24, 20, 16, 0.12);
-}
-.hero-slide-pill.is-active .slide-thumb {
-  border-color: rgba(230, 196, 116, 0.45);
+  background-color: var(--emerald-deep);
+  border: 1px solid rgba(230, 196, 116, 0.28);
 }
 
 .slide-text {
@@ -941,78 +1007,15 @@ section[id] {
 }
 
 .slide-name {
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 600;
   color: inherit;
 }
 
 .edition-price {
   font-size: 0.72rem;
-  color: var(--terracotta);
-  font-weight: 600;
-}
-.hero-slide-pill.is-active .edition-price {
   color: var(--brass);
-}
-
-.tin-stage-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 7px;
-  border-top: 1px solid var(--light-rule);
-}
-
-.slider-counter {
-  font-size: 0.74rem;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-.tin-view-controls {
-  display: inline-flex;
-  gap: 4px;
-  flex-wrap: wrap;
-}
-
-.view-angle-btn {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--ink-muted);
-  min-height: 36px;
-  padding: 6px 9px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  white-space: nowrap;
-  border-radius: var(--radius-xs);
-  cursor: pointer;
-  transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease, background-color var(--dur-ui) ease;
-}
-.view-angle-btn.is-active {
-  color: var(--emerald);
-  background-color: rgba(18, 55, 44, 0.08);
-  border-color: rgba(18, 55, 44, 0.28);
-}
-@media (hover: hover) and (pointer: fine) {
-  .view-angle-btn:hover { color: var(--ink-dark); }
-}
-
-.tin-stage-meta {
-  width: 100%;
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-}
-
-.stage-drag-hint {
-  white-space: nowrap;
-  color: var(--terracotta);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ==========================================================================
@@ -2802,9 +2805,8 @@ section[id] {
     top: 58px;
     left: 0;
     right: 0;
-    background-color: var(--gallery-white);
-    border-bottom: 1px solid var(--light-rule);
-    box-shadow: 0 18px 36px rgba(24, 20, 16, 0.10);
+    background-color: var(--emerald-deep);
+    border-bottom: 1px solid var(--emerald-rule);
     padding: 16px 24px 24px;
   }
   .main-nav.mobile-active { display: block; }
@@ -2823,31 +2825,39 @@ section[id] {
     padding-left: 0;
     padding-top: 14px;
     border-left: 0;
-    border-top: 1px solid var(--light-rule);
+    border-top: 1px solid var(--emerald-rule);
     width: 100%;
   }
 
-  /* Product-First Sunlit Mobile Hero: Headline + Colombo Sun-Arch 3D Product + 8-SKU Slider + Reserve CTA ALL above the fold */
+  /* Product-First Royal Emerald Mobile Hero: Headline + Open 3D Sculpture + 8-SKU Rail + Gold Reserve CTA ALL above the fold */
   .flagship-hero {
     min-height: 0;
     align-items: flex-start;
   }
-  .hero-sunrise-wash {
+  .hero-emerald-atmosphere {
     background:
-      radial-gradient(ellipse 84% 48% at 50% 34%, rgba(226, 168, 86, 0.28) 0%, rgba(196, 108, 52, 0.10) 48%, rgba(250, 249, 247, 0) 76%),
-      radial-gradient(ellipse 68% 42% at 50% 92%, rgba(18, 55, 44, 0.08) 0%, rgba(18, 55, 44, 0) 70%);
+      radial-gradient(ellipse 74% 38% at 50% 31%, rgba(242, 204, 122, 0.30) 0%, rgba(196, 146, 62, 0.12) 45%, rgba(15, 53, 42, 0) 74%),
+      radial-gradient(ellipse 92% 60% at 50% 34%, rgba(30, 102, 79, 0.72) 0%, rgba(15, 53, 42, 0.84) 60%, rgba(10, 38, 30, 0.96) 100%);
   }
-  .hero-split {
-    gap: 16px;
+  .hero-watermark-word {
+    top: 26%;
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 118vw;
+  }
+  .hero-stage-shell {
+    gap: 14px;
     padding-top: 16px;
     padding-bottom: 32px;
   }
+  .hero-split,
   .hero-copy-col {
     display: contents;
   }
   .hero-display {
     order: 1;
-    font-size: clamp(2.15rem, 8.6vw, 2.75rem);
+    font-size: clamp(2.1rem, 8.4vw, 2.65rem);
     line-height: 1.02;
     max-width: none;
     text-align: center;
@@ -2855,26 +2865,36 @@ section[id] {
   }
   .hero-stage-col {
     order: 2;
-  }
-  .tin-3d-viewport {
-    height: clamp(244px, 34svh, 290px);
-  }
-  .hero-sunburst-halo {
-    width: min(82%, 275px);
-    top: 48%;
-  }
-  .hero-arch-portal {
-    top: 6px;
-    bottom: 6px;
-    width: min(74%, 250px);
-  }
-  .tin-stage-dock {
-    margin-top: 4px;
-    padding: 8px;
     gap: 6px;
   }
+  .tin-3d-viewport {
+    height: clamp(232px, 31svh, 275px);
+  }
+  .hero-angle-strip {
+    width: 100%;
+    justify-content: space-between;
+    padding: 4px 10px;
+    gap: 6px;
+  }
+  .view-angle-btn {
+    min-height: 38px;
+    padding: 5px 8px;
+    font-size: 0.75rem;
+  }
+  .stage-drag-hint {
+    padding-left: 8px;
+    font-size: 0.7rem;
+  }
+  .tin-stage-dock {
+    order: 3;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .dock-meta-row {
+    font-size: 0.7rem;
+  }
   .slider-nav-arrow {
-    width: 38px;
+    width: 36px;
     min-height: 46px;
   }
   .hero-product-slider {
@@ -2882,26 +2902,15 @@ section[id] {
     gap: 6px;
   }
   .hero-slide-pill {
+    flex: 0 0 auto;
+    min-width: 118px;
     min-height: 46px;
     padding: 5px 10px 5px 6px;
     gap: 8px;
   }
-  .view-angle-btn {
-    min-height: 40px;
-    padding: 6px 10px;
-    font-size: 0.78rem;
-  }
-  .tin-stage-meta {
-    margin-top: 8px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 0.72rem;
-  }
   .hero-actions {
-    order: 3;
-    margin-top: 4px;
+    order: 4;
+    margin-top: 2px;
     width: 100%;
     flex-direction: column;
     gap: 10px;
@@ -2915,15 +2924,15 @@ section[id] {
     padding: 12px 18px;
   }
   .hero-summary {
-    order: 4;
-    margin-top: 8px;
+    order: 5;
+    margin-top: 6px;
     font-size: 0.94rem;
     line-height: 1.56;
     text-align: left;
   }
   .hero-ledger {
-    order: 5;
-    margin-top: 8px;
+    order: 6;
+    margin-top: 6px;
     padding-top: 18px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 16px;
@@ -3138,7 +3147,7 @@ section[id] {
   .hero-actions,
   .hero-ledger,
   .hero-stage-col,
-  .hero-sunburst-halo {
+  .hero-gold-motes span {
     animation: none !important;
   }
   .acc-panel,

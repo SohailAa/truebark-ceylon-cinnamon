@@ -541,12 +541,12 @@ function initTinHero3D() {
   const showcaseRoot = new THREE.Group();
   scene.add(showcaseRoot);
 
-  // Soft daylight contact shadow grounded inside the sunlit arch
+  // Soft grounded emerald-studio contact shadow
   const shadowMat = new THREE.MeshBasicMaterial({
     map: createContactShadowTexture(),
     transparent: true,
     depthWrite: false,
-    opacity: 0.42
+    opacity: 0.68
   });
   const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), shadowMat);
   shadowPlane.rotation.x = -Math.PI / 2;
