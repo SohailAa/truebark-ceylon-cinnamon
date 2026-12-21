@@ -908,6 +908,7 @@ function initTinHero3D() {
   if (stageDock) {
     stageDock.addEventListener('pointerenter', () => { isDockInteracting = true; });
     stageDock.addEventListener('pointerleave', () => { isDockInteracting = false; });
+    stageDock.addEventListener('touchstart', () => { pauseAutoSpinTemporarily(7500); }, { passive: true });
     stageDock.addEventListener('focusin', () => { isDockInteracting = true; });
     stageDock.addEventListener('focusout', (e) => {
       if (!stageDock.contains(e.relatedTarget)) isDockInteracting = false;
@@ -1004,9 +1005,9 @@ function initTinHero3D() {
   function handleResize() {
     const rect = canvasMount.getBoundingClientRect();
     const w = Math.max(260, Math.round(rect.width));
-    const h = Math.max(320, Math.round(rect.height));
+    const h = Math.max(240, Math.round(rect.height));
     camera.aspect = w / h;
-    camera.position.z = w < 420 ? 8.1 : 7.05;
+    camera.position.z = w < 360 ? 7.65 : w < 440 ? 7.15 : 7.05;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }

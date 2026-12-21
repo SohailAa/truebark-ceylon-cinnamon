@@ -881,6 +881,7 @@ function updateCartUI() {
   const stickyBarTotal = document.getElementById("sticky-bar-total");
 
   const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+  document.body.classList.toggle("has-cart-items", totalItems > 0);
   if (counter) counter.textContent = totalItems;
   if (drawerCount) drawerCount.textContent = `(${totalItems} item${totalItems === 1 ? '' : 's'})`;
 
