@@ -22,11 +22,11 @@ const PRODUCTS = [
     weight: "Net Wt 100g (3.5oz) · 73×120mm Can",
     coumarin: "Coumarin <0.003%",
     origin: "Matara Estate, Sri Lanka",
-    image: "assets/images/Cylinder_Tin_Gold_Square.jpg",
-    hoverImage: "assets/images/tin-wrap-gold-3d.jpg",
+    image: "assets/images/web/gold-tin.webp",
+    hoverImage: "assets/images/tin-wrap-gold-3d.webp",
     hoverContain: true,
     gallery: [
-      "assets/images/Cylinder_Tin_Gold_Square.jpg",
+      "assets/images/web/gold-tin.webp",
       "assets/labels/Official_Can_Label_245x119mm_Edition_A_Gold.jpg",
       "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
       "assets/images/gold-tin-square.jpg"
@@ -52,11 +52,11 @@ const PRODUCTS = [
     weight: "Net Wt 100g (3.5oz) · 73×120mm Can",
     coumarin: "Coumarin <0.003%",
     origin: "Galle Region, Sri Lanka",
-    image: "assets/images/Cylinder_Tin_Kraft_Square.jpg",
-    hoverImage: "assets/images/tin-wrap-kraft-3d.jpg",
+    image: "assets/images/web/kraft-tin.webp",
+    hoverImage: "assets/images/tin-wrap-kraft-3d.webp",
     hoverContain: true,
     gallery: [
-      "assets/images/Cylinder_Tin_Kraft_Square.jpg",
+      "assets/images/web/kraft-tin.webp",
       "assets/labels/Official_Can_Label_245x119mm_Edition_B_Kraft.jpg",
       "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
       "assets/images/brown-tin-square.jpg"
@@ -82,10 +82,10 @@ const PRODUCTS = [
     weight: "Twin Set: 2× 100g (200g Total)",
     coumarin: "Coumarin <0.003%",
     origin: "Matara & Galle Reserve, Sri Lanka",
-    image: "assets/images/Cylinder_Tins_Duo_Square.jpg",
+    image: "assets/images/web/twin-duo.webp",
     hoverImage: "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
     gallery: [
-      "assets/images/Cylinder_Tins_Duo_Square.jpg",
+      "assets/images/web/twin-duo.webp",
       "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
       "assets/labels/Official_Can_Label_245x119mm_Edition_A_Gold.jpg",
       "assets/labels/Official_Can_Label_245x119mm_Edition_B_Kraft.jpg"
@@ -110,13 +110,13 @@ const PRODUCTS = [
     weight: "Net Wt 50g (1.76oz) · 19 Servings",
     coumarin: "Coumarin <0.003%",
     origin: "Matara & Galle Estates, Sri Lanka",
-    image: "assets/images/gold-espresso-tin-hd.jpg",
-    hoverImage: "assets/images/sample-brown-tin-hd.jpg",
+    image: "assets/images/web/tin-50g-gold.webp",
+    hoverImage: "assets/images/web/tin-50g-kraft.webp",
     gallery: [
-      "assets/images/gold-espresso-tin-hd.jpg",
+      "assets/images/web/tin-50g-gold.webp",
       "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionA_Gold.jpg",
       "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionB_Kraft.jpg",
-      "assets/images/sample-brown-tin-hd.jpg"
+      "assets/images/web/tin-50g-kraft.webp"
     ],
     variants: [
       { id: "tin-50g-edition-a-gold", shortLabel: "Gold", name: "50g Gold Cylinder Tin (Edition A)", price: 12.50, subPrice: 10.63 },
@@ -139,11 +139,11 @@ const PRODUCTS = [
     weight: "Net Wt 100g (3.5oz) · 15×24×3cm Pouch",
     coumarin: "Coumarin <0.004%",
     origin: "Matara & Galle Highlands, Sri Lanka",
-    image: "assets/images/Ceylon_Cinnamon_Pouch_100g_Square.jpg?v=tin2026",
-    hoverImage: "assets/images/Ceylon_Cinnamon_Pouch_100g_Gold_Square.jpg?v=tin2026",
+    image: "assets/images/web/pouch-100g-kraft.webp",
+    hoverImage: "assets/images/web/pouch-100g-gold.webp",
     gallery: [
-      "assets/images/Ceylon_Cinnamon_Pouch_100g_Square.jpg?v=tin2026",
-      "assets/images/Ceylon_Cinnamon_Pouch_100g_Gold_Square.jpg?v=tin2026",
+      "assets/images/web/pouch-100g-kraft.webp",
+      "assets/images/web/pouch-100g-gold.webp",
       "assets/labels/Official_Front_Sticker_8x12cm_100g_Kraft.jpg",
       "assets/labels/Official_Behind_Sticker_10x14cm_100g_Kraft.jpg",
       "assets/labels/Official_Front_Sticker_8x12cm_100g_Gold.jpg"
@@ -169,11 +169,11 @@ const PRODUCTS = [
     weight: "Net Wt 50g (1.76oz) · 12×20×2cm Pouch",
     coumarin: "Coumarin <0.004%",
     origin: "Southern Coast, Sri Lanka",
-    image: "assets/images/Ceylon_Cinnamon_Pouch_50g_Square.jpg?v=tin2026",
-    hoverImage: "assets/images/Ceylon_Cinnamon_Pouch_50g_Gold_Square.jpg?v=tin2026",
+    image: "assets/images/web/pouch-50g-kraft.webp",
+    hoverImage: "assets/images/web/pouch-50g-gold.webp",
     gallery: [
-      "assets/images/Ceylon_Cinnamon_Pouch_50g_Square.jpg?v=tin2026",
-      "assets/images/Ceylon_Cinnamon_Pouch_50g_Gold_Square.jpg?v=tin2026",
+      "assets/images/web/pouch-50g-kraft.webp",
+      "assets/images/web/pouch-50g-gold.webp",
       "assets/labels/Official_Front_Sticker_8x12cm_50g_Kraft.jpg",
       "assets/labels/Official_Behind_Sticker_10x14cm_50g_Kraft.jpg"
     ],
@@ -198,10 +198,10 @@ const PRODUCTS = [
     weight: "Net Wt 50g (1.76oz) · Whole Alba Quills",
     coumarin: "Coumarin <0.003%",
     origin: "Matara Estate, Sri Lanka",
-    image: "assets/images/quills-dish-hd.jpg",
-    hoverImage: "assets/images/craft-02-cambium.jpg",
+    image: "assets/images/web/alba-quills.webp",
+    hoverImage: "assets/images/web/craft-02-cambium.webp",
     gallery: [
-      "assets/images/quills-dish-hd.jpg",
+      "assets/images/web/alba-quills.webp",
       "assets/labels/TrueBark_Cinnamon_Sticks_50g_Pouch_Front_8x12cm_EditionA_Gold.jpg",
       "assets/labels/TrueBark_Cinnamon_Sticks_50g_Pouch_Front_8x12cm_EditionB_Kraft.jpg"
     ],
@@ -226,11 +226,11 @@ const PRODUCTS = [
     weight: "1g per stick · 52×115mm Barrier Foil",
     coumarin: "Coumarin <0.004%",
     origin: "Southern Coast, Sri Lanka",
-    image: "assets/images/sugar-mix-square.jpg",
-    hoverImage: "assets/images/cinnamon-stick-detail.jpg",
+    image: "assets/images/web/sticks-box.webp",
+    hoverImage: "assets/images/web/barista-macro.webp",
     gallery: [
-      "assets/images/sugar-mix-square.jpg",
-      "assets/images/cinnamon-stick-detail.jpg",
+      "assets/images/web/sticks-box.webp",
+      "assets/images/web/barista-macro.webp",
       "assets/images/sachet-supplier-ortho.jpg",
       "assets/images/sugar-mix-sachets.jpg"
     ],
@@ -285,6 +285,71 @@ const SVG_ICONS = {
   bag: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`,
   check: `<svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
 };
+
+// =============================================================================
+// Analytics & Attribution Event Bridge (GA4 / Meta Pixel / GTM DataLayer)
+// =============================================================================
+const GA4_EVENT_MAP = {
+  ViewContent: "view_item",
+  AddToCart: "add_to_cart",
+  InitiateCheckout: "begin_checkout",
+  Purchase: "purchase",
+  Lead: "generate_lead"
+};
+
+window.__trueBarkEvents = window.__trueBarkEvents || [];
+
+function trackTrueBarkEvent(eventName, payload = {}) {
+  const curr = CURRENCIES[currentCurrency] || CURRENCIES.USD;
+  const convertedValue = typeof payload.value === "number"
+    ? Number((payload.value * curr.rate).toFixed(2))
+    : undefined;
+
+  const eventRecord = {
+    event: eventName,
+    currency: currentCurrency,
+    ...(convertedValue !== undefined ? { value: convertedValue } : {}),
+    ...payload,
+    ...(convertedValue !== undefined ? { value: convertedValue } : {}),
+    timestamp: new Date().toISOString()
+  };
+
+  window.__trueBarkEvents.push(eventRecord);
+
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
+      event: GA4_EVENT_MAP[eventName] || eventName,
+      ecommerce: eventRecord
+    });
+  }
+
+  if (typeof window.gtag === "function") {
+    window.gtag("event", GA4_EVENT_MAP[eventName] || eventName, {
+      currency: eventRecord.currency,
+      value: eventRecord.value,
+      transaction_id: eventRecord.orderId,
+      items: eventRecord.items || (eventRecord.id ? [{
+        item_id: eventRecord.id,
+        item_name: eventRecord.name || eventRecord.id,
+        item_variant: eventRecord.variant,
+        quantity: eventRecord.quantity || 1,
+        price: eventRecord.value
+      }] : undefined)
+    });
+  }
+
+  if (typeof window.fbq === "function") {
+    window.fbq("track", eventName, {
+      currency: eventRecord.currency,
+      value: eventRecord.value,
+      content_name: eventRecord.name || eventRecord.source,
+      content_ids: eventRecord.id ? [eventRecord.id] : undefined,
+      content_type: eventRecord.id ? "product" : undefined
+    });
+  }
+}
+
+window.trackTrueBarkEvent = trackTrueBarkEvent;
 
 // =============================================================================
 // Initialization
@@ -676,6 +741,14 @@ function openProductModal(productId) {
     thumbsContainer.style.display = "none";
   }
 
+  const viewedVariant = product.variants[currentModalVariantIndex] || product.variants[0];
+  trackTrueBarkEvent("ViewContent", {
+    id: product.id,
+    name: product.fullTitle || product.name,
+    variant: viewedVariant ? viewedVariant.id : undefined,
+    value: viewedVariant ? viewedVariant.price : undefined
+  });
+
   dialog.showModal();
 }
 
@@ -787,6 +860,14 @@ function addToCart(item) {
   saveCartToStorage();
   updateCartUI();
   bumpCartIcon();
+  trackTrueBarkEvent("AddToCart", {
+    id: item.productId,
+    name: item.name,
+    variant: item.variantId,
+    quantity: item.quantity,
+    isSubscription: Boolean(item.isSubscription),
+    value: item.price * item.quantity
+  });
   showToast(`Added ${item.quantity}x ${item.name}`);
 }
 
@@ -977,6 +1058,19 @@ function openCheckoutModal() {
 
   const dialog = document.getElementById("checkout-dialog");
   renderCheckoutSummary();
+  const cartSubtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  trackTrueBarkEvent("InitiateCheckout", {
+    itemCount: cart.reduce((acc, item) => acc + item.quantity, 0),
+    value: cartSubtotal,
+    items: cart.map((item) => ({
+      item_id: item.productId,
+      item_name: item.name,
+      item_variant: item.variantId,
+      quantity: item.quantity,
+      price: item.price
+    }))
+  });
+
   dialog.showModal();
 }
 
@@ -1106,6 +1200,23 @@ function handleCheckoutSubmit(e) {
       </div>
     `).join("");
 
+    const purchasedItems = cart.map((item) => ({
+      item_id: item.productId,
+      item_name: item.name,
+      item_variant: item.variantId,
+      quantity: item.quantity,
+      price: item.price
+    }));
+    const purchasedSubtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+    const purchasedDiscount = appliedPromo && appliedPromo.discountRate ? purchasedSubtotal * appliedPromo.discountRate : 0;
+    const purchasedValue = Math.max(0, purchasedSubtotal - purchasedDiscount);
+
+    trackTrueBarkEvent("Purchase", {
+      orderId,
+      value: purchasedValue,
+      items: purchasedItems
+    });
+
     cart = [];
     appliedPromo = null;
     saveCartToStorage();
@@ -1132,6 +1243,10 @@ function handleNewsletter(e) {
   appliedPromo = { code: "TRUEBARK15", discountRate: 0.15, freeShip: false };
   updateCartUI();
   emailInput.value = "";
+  trackTrueBarkEvent("Lead", {
+    source: "newsletter_15off",
+    promoCode: "TRUEBARK15"
+  });
   showToast("TRUEBARK15 (15% off) applied to your bag");
 }
 

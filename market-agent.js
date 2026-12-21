@@ -44,14 +44,14 @@ const TRUE_BARK_SKUS = [
     format: "15×24×3cm Stand-Up Pouch (100g)",
     segment: "artisan",
     grams: 100,
-    currentPrice: 18.00,
+    currentPrice: 15.00,
     recommendedPrice: 15.00,
     rawCostPerKg: 24.00,
     packCost: 0.48, // Stand-up window pouch + 8x12cm front & 10x14cm rear stickers
     fulfillCost: 1.15,
     origin: "Matara & Galle Highlands (Alba & C5)",
     coumarin: "< 0.004% (Lab Certified)",
-    rationale: "ANOMALY FIX: Currently $18.00 ($1 MORE than the 100g Kraft Tin at $17.00). Lowering to $15.00 ($12.75 Sub) positions the pouch as the natural eco-refill for tin owners while maintaining a 74% gross margin."
+    rationale: "LIVE IN APP.JS: Priced at $15.00 ($12.75 Sub) as the natural eco-refill beneath the $17 Kraft Tin while maintaining a ~73% gross margin."
   },
   {
     id: "pouch-50g",
@@ -59,21 +59,21 @@ const TRUE_BARK_SKUS = [
     format: "12×20×2cm Stand-Up Pouch (50g)",
     segment: "retail",
     grams: 50,
-    currentPrice: 12.00,
+    currentPrice: 11.00,
     recommendedPrice: 11.00,
     rawCostPerKg: 24.00,
     packCost: 0.42,
     fulfillCost: 1.05,
     origin: "Southern Coast, Sri Lanka (Alba & C5)",
     coumarin: "< 0.004% (Lab Certified)",
-    rationale: "Trial pantry pouch. Adjusting from $12.00 to $11.00 ($9.35 Sub) makes it an easy impulse cart-topper to push $34–$36 orders over the $45 free shipping threshold."
+    rationale: "LIVE IN APP.JS: Trial pantry pouch at $11.00 ($9.35 Sub) — easy cart-topper pushing $34–$36 orders over the $45 complimentary shipping threshold."
   },
   {
     id: "sticks-25box",
-    name: "True Bark 5g Barista Sticks (Box of 25)",
-    format: "25 × 5g Nitrogen Alu-Foil Sticks (125g)",
+    name: "True Bark 1g Barista Sticks (Box of 25)",
+    format: "25 × 1g Nitrogen Alu-Foil Sticks (25g)",
     segment: "barista",
-    grams: 125,
+    grams: 25,
     currentPrice: 22.00,
     recommendedPrice: 22.00,
     rawCostPerKg: 24.00,
@@ -81,29 +81,29 @@ const TRUE_BARK_SKUS = [
     fulfillCost: 1.35,
     origin: "Southern Coast, Sri Lanka (Micro-Milled)",
     coumarin: "< 0.004% (Lab Certified)",
-    rationale: "Category-defining hero SKU ($0.88/stick | $0.176/g). Zero direct Ceylon competitors offer nitrogen-flushed 5g espresso sticks."
+    rationale: "Category-defining hero SKU ($0.88/stick | 25 × 1g single-cup espresso dose). Ultra-high ~87% gross margin on 25g total fill ($0.60 raw cinnamon)."
   },
   {
     id: "sticks-50box",
-    name: "True Bark 5g Barista Sticks (Cafe Box of 50)",
-    format: "50 × 5g Nitrogen Alu-Foil Sticks (250g)",
+    name: "True Bark 1g Barista Sticks (Cafe Box of 50)",
+    format: "50 × 1g Nitrogen Alu-Foil Sticks (50g)",
     segment: "barista",
-    grams: 250,
-    currentPrice: 38.00,
+    grams: 50,
+    currentPrice: 36.00,
     recommendedPrice: 36.00,
     rawCostPerKg: 24.00,
     packCost: 1.35, // 50 x $0.01 foil sachets ($0.50) + cafe display box ($0.85)
     fulfillCost: 1.65,
     origin: "Southern Coast, Sri Lanka (Micro-Milled)",
     coumarin: "< 0.004% (Lab Certified)",
-    rationale: "B2B Cafe & Daily Espresso workhorse ($0.72–$0.76/stick | $0.144–$0.152/g). At $21.60–$22.50 B2B wholesale ($0.43–$0.45/stick), cafes earn 120%+ margin charging $1.00 per Ceylon crema upgrade."
+    rationale: "B2B Cafe & Daily Espresso workhorse ($0.72/stick DTC). At $21.50 B2B wholesale ($0.43/stick), cafes earn 130%+ margin charging $1.00 per Ceylon crema upgrade."
   },
   {
     id: "sticks-10sampler",
-    name: "True Bark 5g Barista Sticks (10-Pack Sampler)",
-    format: "10 × 5g Alu-Foil Sticks (50g)",
+    name: "True Bark 1g Barista Sticks (10-Pack Sampler)",
+    format: "10 × 1g Alu-Foil Sticks (10g)",
     segment: "barista",
-    grams: 50,
+    grams: 10,
     currentPrice: 9.50,
     recommendedPrice: 9.50,
     rawCostPerKg: 24.00,
@@ -111,7 +111,7 @@ const TRUE_BARK_SKUS = [
     fulfillCost: 0.95,
     origin: "Southern Coast, Sri Lanka (Micro-Milled)",
     coumarin: "< 0.004% (Lab Certified)",
-    rationale: "High-converting DTC acquisition tripwire under $10 ($0.95/stick). Ideal for TikTok/Instagram sampling & checkout upsells."
+    rationale: "High-converting DTC acquisition tripwire under $10 ($0.95/stick | 10g fill). Ideal for TikTok/Instagram sampling & checkout upsells."
   },
   {
     id: "twin-reserve-duo",
@@ -119,14 +119,14 @@ const TRUE_BARK_SKUS = [
     format: "2 × 100g Cylinder Cans (200g Total)",
     segment: "artisan",
     grams: 200,
-    currentPrice: 39.00,
+    currentPrice: 32.00,
     recommendedPrice: 32.00,
     rawCostPerKg: 24.00,
     packCost: 2.20,
     fulfillCost: 1.85,
     origin: "Ceylon Heritage Reserve (Alba & C5)",
     coumarin: "< 0.003% (Lab Certified)",
-    rationale: "CRITICAL ANOMALY FIX: Buying 1 Gold ($19) + 1 Kraft ($17) separately costs $36.00, yet the Twin Duo is listed at $39.00 (+$3 penalty!). Repricing to $32.00 ($16/tin) creates a true 11% bundle savings."
+    rationale: "LIVE IN APP.JS: Repriced to $32.00 ($16/tin) delivering an authentic $4 (11%) bundle savings vs buying Gold ($19) + Kraft ($17) separately."
   },
   {
     id: "gold-tin-2pack",
@@ -134,14 +134,14 @@ const TRUE_BARK_SKUS = [
     format: "2 × 100g Gold Cylinder Cans (200g)",
     segment: "artisan",
     grams: 200,
-    currentPrice: 39.00,
+    currentPrice: 34.00,
     recommendedPrice: 34.00,
     rawCostPerKg: 24.00,
     packCost: 2.30,
     fulfillCost: 1.85,
     origin: "Matara Estate, Sri Lanka (Alba & C5)",
     coumarin: "< 0.003% (Lab Certified)",
-    rationale: "CRITICAL ANOMALY FIX: 2 single Gold Tins cost $38.00 ($19 × 2), yet the 2-Pack is $39.00 ($19.50/tin). Repricing to $34.00 ($17.00/tin) gives buyers an 11% multi-pack incentive."
+    rationale: "LIVE IN APP.JS: Repriced to $34.00 ($17.00/tin) giving buyers a true $4 (11%) multi-pack incentive vs $38 for two singles."
   },
   {
     id: "kraft-tin-2pack",
@@ -149,14 +149,14 @@ const TRUE_BARK_SKUS = [
     format: "2 × 100g Kraft Cylinder Cans (200g)",
     segment: "artisan",
     grams: 200,
-    currentPrice: 37.00,
+    currentPrice: 30.00,
     recommendedPrice: 30.00,
     rawCostPerKg: 24.00,
     packCost: 2.10,
     fulfillCost: 1.85,
     origin: "Galle Region, Sri Lanka (Alba & C5)",
     coumarin: "< 0.003% (Lab Certified)",
-    rationale: "LIVE IN APP.JS: Repriced from $37.00 to $30.00 ($15.00/tin) to unlock a 12% savings over buying 2 single Kraft Tins ($34.00)."
+    rationale: "LIVE IN APP.JS: Repriced to $30.00 ($15.00/tin) unlocking $4 (12%) savings over buying two single Kraft Tins ($34.00)."
   },
   {
     id: "tin-50g-gold",

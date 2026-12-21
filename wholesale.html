@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>True Bark Wholesale | 1g Barista Ceylon Cinnamon Sticks &amp; Bulk Tins for Cafes</title>
+  <meta name="description" content="Direct single-estate Matara &amp; Galle Ceylon cinnamon wholesale program for specialty coffee bars, roasteries, and bakeries. Nitrogen-flushed 1g barista sticks, retail 100g tins, and 1kg culinary pouches.">
+  <link rel="canonical" href="https://truebark-ceylon-cinnamon.vercel.app/wholesale.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://truebark-ceylon-cinnamon.vercel.app/wholesale.html">
+  <meta property="og:title" content="True Bark Wholesale | Specialty Coffee &amp; Culinary Program">
+  <meta property="og:description" content="60-mesh Ceylon inner cambium in 1g nitrogen-flushed barista sticks, retail keepsake tins, and culinary refill pouches.">
+  <meta property="og:image" content="https://truebark-ceylon-cinnamon.vercel.app/assets/images/cinnamon-stick-detail.jpg">
+  <meta name="theme-color" content="#110B08">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23110B08'/%3E%3Ccircle cx='20' cy='20' r='13' fill='none' stroke='%23E5C57B' stroke-width='2'/%3E%3Cpath d='M20 11c-3.5 0-6.2 2.8-6.2 6.2 0 2.4 1.4 4.6 3.5 5.6L17 30h6l-.3-7.2c2.1-1 3.5-3.2 3.5-5.6C26.2 13.8 23.5 11 20 11z' fill='%23E5C57B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .ws-hero {
+      background-color: var(--obsidian);
+      color: var(--ink-light);
+      padding: clamp(56px, 7vw, 96px) 0;
+      border-bottom: 1px solid var(--obsidian-rule);
+    }
+    .ws-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+    .ws-hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 620px;
+    }
+    .ws-hero-media {
+      position: relative;
+      min-height: 420px;
+      background-color: #16181A;
+      border: 1px solid var(--obsidian-rule);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+    .ws-hero-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ws-tiers-band {
+      background-color: var(--travertine);
+      padding: clamp(68px, 8vw, 112px) 0;
+      border-bottom: 1px solid var(--light-rule);
+    }
+    .ws-tiers-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--light-rule);
+      margin-bottom: 40px;
+    }
+    .ws-ledger {
+      border-top: 1px solid var(--obsidian);
+    }
+    .ws-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr) minmax(0, 0.85fr) minmax(0, 1.1fr);
+      gap: 24px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--light-rule);
+      align-items: baseline;
+    }
+    .ws-row--head {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--obsidian);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .ws-sku-title {
+      font-family: var(--font-serif);
+      font-variant-numeric: lining-nums;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      line-height: 1.15;
+    }
+    .ws-sku-note {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .ws-price-big {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+    .ws-unit-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ochre);
+      margin-top: 2px;
+    }
+    .ws-form-band {
+      background-color: var(--gallery-white);
+      padding: clamp(68px, 8vw, 112px) 0;
+    }
+    .ws-form-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(36px, 6vw, 84px);
+      align-items: start;
+    }
+    .ws-benefits-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--light-rule);
+    }
+    .ws-benefit-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--light-rule);
+      font-size: 0.92rem;
+    }
+    .ws-benefit-item dt { color: var(--ink-muted); }
+    .ws-benefit-item dd { color: var(--ink-dark); font-weight: 600; text-align: right; }
+    .ws-form-box {
+      background-color: var(--travertine);
+      border: 1px solid var(--light-rule);
+      padding: clamp(24px, 4vw, 40px);
+    }
+    .ws-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ws-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .ws-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .ws-field input,
+    .ws-field select,
+    .ws-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      background-color: var(--gallery-white);
+      border: 1px solid var(--light-rule-strong);
+      border-radius: var(--radius-xs);
+      color: var(--ink-dark);
+      font-size: 0.94rem;
+    }
+    .ws-field textarea { min-height: 96px; resize: vertical; }
+    .ws-submit-status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--status-pure);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+    @media (max-width: 960px) {
+      .ws-hero-grid,
+      .ws-form-split { grid-template-columns: 1fr; }
+      .ws-hero-copy { margin-left: 0; max-width: none; }
+      .ws-hero-media { min-height: 0; aspect-ratio: 16 / 9; }
+      .ws-row { grid-template-columns: 1fr; gap: 8px; }
+      .ws-row--head { display: none; }
+    }
+    @media (max-width: 767px) {
+      body { padding-bottom: 0; }
+    }
+    @media (max-width: 600px) {
+      .ws-form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#wholesale-tiers" class="skip-link">Skip to wholesale pricing</a>
+
+  <header class="site-header">
+    <div class="editorial-wrap header-inner">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="main-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+
+      <a href="index.html" class="brand-lockup" aria-label="True Bark Storefront">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="18" cy="18" r="15.5"></circle>
+            <path d="M18 9.5c-3.4 0-6 2.6-6 5.9 0 2.3 1.3 4.4 3.4 5.4L15 27.5h6l-.4-6.7c2.1-1 3.4-3.1 3.4-5.4 0-3.3-2.6-5.9-6-5.9z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </span>
+        <span class="brand-wordmark">TRUE BARK</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Wholesale Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Storefront</a></li>
+          <li><a href="#wholesale-tiers" class="nav-link">Cafe Tiers</a></li>
+          <li><a href="#sample-request" class="nav-link">Sample Kit</a></li>
+          <li><a href="policies.html" class="nav-link">Policies</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#sample-request" class="btn-brass btn-sm">Request Samples</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="ws-hero">
+    <div class="editorial-wrap ws-hero-grid">
+      <div class="ws-hero-copy">
+        <h1 class="hero-display">
+          Single-Estate <span class="display-accent">Ceylon</span> for Specialty Bars.
+        </h1>
+        <p class="hero-summary">
+          Built for third-wave espresso programs, craft bakeries, and specialty grocers. 60-mesh Sri Lankan inner cambium milled below 38&deg;C so every latte dusting suspends silkily in microfoam with zero woody grit.
+        </p>
+        <div class="hero-actions">
+          <a href="#sample-request" class="btn-brass btn-lg">Order Barista Sample Kit</a>
+          <a href="#wholesale-tiers" class="btn-ghost-light btn-lg">View Wholesale Tiers</a>
+        </div>
+      </div>
+
+      <div class="ws-hero-media">
+        <img src="assets/images/web/barista-macro.webp" alt="Embossed gold-foil True Bark 1g Ceylon Cinnamon Barista Stick" width="1400" height="781">
+      </div>
+    </div>
+  </section>
+
+  <main class="ws-tiers-band" id="wholesale-tiers">
+    <div class="editorial-wrap">
+      <div class="ws-tiers-head">
+        <div>
+          <h2 class="section-display">Wholesale Formats &amp; Margin Economics</h2>
+          <p class="section-intro">Direct Matara &amp; Galle harvests packed in nitrogen-flushed 1g barista sticks, retail keepsake tins, and back-of-house pouches.</p>
+        </div>
+        <span class="mono-num" style="font-size:0.84rem; color:var(--ink-muted);">Net-30 available for established roasteries</span>
+      </div>
+
+      <div class="ws-ledger" role="table" aria-label="True Bark B2B wholesale pricing tiers">
+        <div class="ws-row ws-row--head" role="row">
+          <div role="columnheader">Wholesale SKU</div>
+          <div role="columnheader">Case Pack / MOQ</div>
+          <div role="columnheader">Wholesale Price</div>
+          <div role="columnheader">Bar / Retail Margin</div>
+        </div>
+
+        <div class="ws-row" role="row">
+          <div role="cell">
+            <div class="ws-sku-title">1g Barista Foil Sticks — Cafe Box of 50</div>
+            <p class="ws-sku-note">50 &times; 1g (52&times;115mm) nitrogen-flushed barrier sticks for counter espresso service.</p>
+          </div>
+          <div role="cell" class="mono-num">Min 2 Boxes (100 sticks)</div>
+          <div role="cell">
+            <span class="ws-price-big mono-num">$21.50 / box</span>
+            <span class="ws-unit-note mono-num">$0.43 per 1g stick</span>
+          </div>
+          <div role="cell">130%+ margin at $1.00 Ceylon crema add-on (or $36 MSRP retail box)</div>
+        </div>
+
+        <div class="ws-row" role="row">
+          <div role="cell">
+            <div class="ws-sku-title">1g Barista Foil Sticks — Roastery Case of 500</div>
+            <p class="ws-sku-note">10 display boxes &middot; includes Matara &amp; Galle botanical tasting tent cards.</p>
+          </div>
+          <div role="cell" class="mono-num">1 Master Case (500 sticks)</div>
+          <div role="cell">
+            <span class="ws-price-big mono-num">$185.00 / case</span>
+            <span class="ws-unit-note mono-num">$0.37 per 1g stick</span>
+          </div>
+          <div role="cell">170%+ margin on espresso upgrades &middot; zero bar waste or clumping</div>
+        </div>
+
+        <div class="ws-row" role="row">
+          <div role="cell">
+            <div class="ws-sku-title">100g Keepsake Cylinder Tins (Gold or Kraft)</div>
+            <p class="ws-sku-note">73&times;120mm composite cans for specialty retail shelves &amp; cafe gift walls.</p>
+          </div>
+          <div role="cell" class="mono-num">Case of 12 Tins (Mixable)</div>
+          <div role="cell">
+            <span class="ws-price-big mono-num">$10.25 – $11.40 / tin</span>
+            <span class="ws-unit-note mono-num">40% off $17–$19 MSRP</span>
+          </div>
+          <div role="cell">40% keystone retail margin + $15 eco-refill pouches for repeat visits</div>
+        </div>
+
+        <div class="ws-row" role="row">
+          <div role="cell">
+            <div class="ws-sku-title">Co-Branded 1g Barista Stick Production Run</div>
+            <p class="ws-sku-note">Your roastery emblem hot-stamped beside True Bark Ceylon provenance on 52&times;115mm foil.</p>
+          </div>
+          <div role="cell" class="mono-num">5,000 Sticks (5.0 kg batch)</div>
+          <div role="cell">
+            <span class="ws-price-big mono-num">Custom Quote</span>
+            <span class="ws-unit-note mono-num">3–4 week lead from Sri Lanka</span>
+          </div>
+          <div role="cell">Dedicated single-estate lot with batch Certificate of Analysis</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="ws-form-band" id="sample-request">
+    <div class="editorial-wrap ws-form-split">
+      <div>
+        <h2 class="section-display">Request a Barista Tasting Kit</h2>
+        <p class="section-intro">
+          Taste True Bark side-by-side in steamed oat milk and espresso crema before ordering a full case. Qualified cafes and bakeries receive complimentary 1g stick samples plus our Matara batch lab assay summary.
+        </p>
+
+        <dl class="ws-benefits-list">
+          <div class="ws-benefit-item">
+            <dt>Coumarin Assay</dt>
+            <dd class="mono-num">&lt;0.004% Verified</dd>
+          </div>
+          <div class="ws-benefit-item">
+            <dt>Milling Fineness</dt>
+            <dd class="mono-num">60-Mesh Crema Silk</dd>
+          </div>
+          <div class="ws-benefit-item">
+            <dt>Dispatch Cadence</dt>
+            <dd>Ships Within 24 Hours</dd>
+          </div>
+          <div class="ws-benefit-item">
+            <dt>Direct Desk</dt>
+            <dd><a href="mailto:wholesale@truebarkceylon.com">wholesale@truebarkceylon.com</a></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="ws-form-box">
+        <form id="wholesale-inquiry-form" onsubmit="submitWholesaleInquiry(event)">
+          <div class="ws-form-grid">
+            <div class="ws-field">
+              <label for="ws-company">Cafe, Roastery, or Bakery Name</label>
+              <input type="text" id="ws-company" required placeholder="Heartwood Coffee Roasters">
+            </div>
+            <div class="ws-field">
+              <label for="ws-contact">Your Name</label>
+              <input type="text" id="ws-contact" required placeholder="Maya Chen">
+            </div>
+          </div>
+
+          <div class="ws-form-grid">
+            <div class="ws-field">
+              <label for="ws-email">Work Email</label>
+              <input type="email" id="ws-email" required placeholder="buyer@roastery.com">
+            </div>
+            <div class="ws-field">
+              <label for="ws-volume">Monthly Specialty Drinks / Volume</label>
+              <select id="ws-volume">
+                <option value="under-2000">Under 2,000 drinks / mo</option>
+                <option value="2000-8000" selected>2,000 – 8,000 drinks / mo</option>
+                <option value="8000-plus">8,000+ drinks / Multi-location</option>
+                <option value="retail-grocery">Specialty Retail / Bakery</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ws-field">
+            <label for="ws-interest">Primary Program Interest</label>
+            <select id="ws-interest">
+              <option value="1g-barista-sticks">1g Barista Foil Sticks (50-box / 500-case)</option>
+              <option value="retail-cylinder-tins">100g &amp; 50g Keepsake Cylinder Tins (Retail)</option>
+              <option value="co-branded-5000">Co-Branded 5,000-Stick Run</option>
+              <option value="bulk-culinary">Bulk Culinary Powder &amp; Whole Alba Quills</option>
+            </select>
+          </div>
+
+          <div class="ws-field">
+            <label for="ws-notes">Shipping City &amp; Notes</label>
+            <textarea id="ws-notes" placeholder="City/State, number of cafe locations, or questions about coumarin COA / co-branding..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-obsidian btn-block btn-lg">Send Wholesale &amp; Sample Inquiry</button>
+          <p class="ws-submit-status" id="ws-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-base">
+      <div class="editorial-wrap footer-base-inner">
+        <p>&copy; 2026 True Bark Spice Co. Pure Sri Lankan <em>Cinnamomum verum</em>.</p>
+        <p>
+          <a href="index.html">Storefront</a> &middot;
+          <a href="policies.html#shipping">Shipping &amp; Returns</a> &middot;
+          <a href="policies.html#privacy">Privacy</a> &middot;
+          <a href="policies.html#terms">Terms</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function submitWholesaleInquiry(e) {
+      e.preventDefault();
+      const company = document.getElementById('ws-company').value.trim();
+      const contact = document.getElementById('ws-contact').value.trim();
+      const email = document.getElementById('ws-email').value.trim();
+      const volume = document.getElementById('ws-volume').value;
+      const interest = document.getElementById('ws-interest').value;
+      const notes = document.getElementById('ws-notes').value.trim();
+
+      const subject = encodeURIComponent(`True Bark Wholesale Inquiry — ${company}`);
+      const body = encodeURIComponent(
+        `Company: ${company}\nContact: ${contact}\nEmail: ${email}\nVolume: ${volume}\nProgram: ${interest}\nNotes: ${notes || 'Requesting Barista Sample Kit'}`
+      );
+
+      window.__trueBarkEvents = window.__trueBarkEvents || [];
+      window.__trueBarkEvents.push({
+        event: 'Lead',
+        source: 'wholesale_sample_inquiry',
+        program: interest,
+        volume,
+        timestamp: new Date().toISOString()
+      });
+
+      if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({ event: 'generate_lead', event_category: 'wholesale', event_label: interest });
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', { event_category: 'wholesale', event_label: interest });
+      }
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', { content_name: interest });
+      }
+
+      const statusEl = document.getElementById('ws-status');
+      statusEl.textContent = '';
+      statusEl.append('Inquiry prepared for ');
+      const strongEl = document.createElement('strong');
+      strongEl.textContent = company;
+      statusEl.append(strongEl, '. ');
+      const mailLink = document.createElement('a');
+      mailLink.href = `mailto:wholesale@truebarkceylon.com?subject=${subject}&body=${body}`;
+      mailLink.style.textDecoration = 'underline';
+      mailLink.style.color = 'var(--obsidian)';
+      mailLink.textContent = 'Click here to open in your email client';
+      statusEl.append(mailLink, ' or write directly to wholesale@truebarkceylon.com.');
+    }
+
+    (function initSubpageMobileNav() {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const nav = document.getElementById('main-nav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', () => {
+        const active = nav.classList.toggle('mobile-active');
+        toggle.setAttribute('aria-expanded', String(active));
+      });
+      nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('mobile-active');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
