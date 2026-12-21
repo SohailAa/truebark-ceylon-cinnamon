@@ -368,11 +368,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initHeroVideoControls() {
   const video = document.getElementById("hero-video");
-  const playBtn = document.getElementById("video-play-btn");
-  const muteBtn = document.getElementById("video-mute-btn");
   if (!video) return;
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
   let videoLoaded = false;
 
   function loadAndPlayVideo() {
@@ -387,37 +387,14 @@ function initHeroVideoControls() {
       video.preload = "auto";
       video.load();
     }
+    video.muted = true;
     const p = video.play();
     if (p && typeof p.catch === "function") p.catch(() => {});
   }
 
-  if (reducedMotion) {
-    if (playBtn) playBtn.textContent = "Play Film";
-  } else {
-    // Wait until 3D tin finishes first paint (or max 550ms) so the 10MB MP4 never delays the 3D hero
-    const startAmbientFilm = () => loadAndPlayVideo();
-    window.addEventListener("truebark:3d-ready", startAmbientFilm, { once: true });
-    setTimeout(startAmbientFilm, 550);
-  }
-
-  if (playBtn) {
-    playBtn.addEventListener("click", () => {
-      if (!videoLoaded || video.paused) {
-        loadAndPlayVideo();
-        playBtn.textContent = "Pause Film";
-      } else {
-        video.pause();
-        playBtn.textContent = "Play Film";
-      }
-    });
-  }
-
-  if (muteBtn) {
-    muteBtn.addEventListener("click", () => {
-      video.muted = !video.muted;
-      muteBtn.textContent = video.muted ? "Muted" : "Sound On";
-    });
-  }
+  // Wait until 3D hero finishes first paint (or max 550ms) so the 10MB MP4 never delays first paint
+  window.addEventListener("truebark:3d-ready", loadAndPlayVideo, { once: true });
+  setTimeout(loadAndPlayVideo, 550);
 }
 
 // =============================================================================

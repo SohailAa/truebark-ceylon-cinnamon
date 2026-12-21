@@ -789,13 +789,35 @@ function initTinHero3D() {
     return group;
   }
 
-  // Model cache so sliding back & forth between all 8 products is 100% instantaneous
+  // Preload textures for a product quietly in the background so auto-rotation never pops in
+  function warmCacheProduct(idx) {
+    const nextCfg = HERO_PRODUCTS[(idx + HERO_PRODUCTS.length) % HERO_PRODUCTS.length];
+    if (!nextCfg) return;
+    if (nextCfg.modelType === 'duo') {
+      warmCacheProduct(0);
+      warmCacheProduct(1);
+      return;
+    }
+    if (nextCfg.wrapUrl) loadTex(nextCfg.wrapUrl, true, true);
+    if (nextCfg.frontUrl) loadTex(nextCfg.frontUrl, true, false);
+    if (nextCfg.backUrl) loadTex(nextCfg.backUrl, true, false);
+    if (nextCfg.metalMapUrl) loadTex(nextCfg.metalMapUrl, false, nextCfg.modelType === 'tin');
+    if (nextCfg.roughMapUrl) loadTex(nextCfg.roughMapUrl, false, nextCfg.modelType === 'tin');
+  }
+
+  // Model cache & automatic 8-product rotation state
+  const AUTO_CYCLE_MS = 5500;
   const modelCache = {};
   let activeModelGroup = null;
   let loadToken = 0;
+  let cycleElapsedMs = 0;
+  let manualCyclePauseUntil = 0;
 
   async function showProductByIndex(idx, spinTransition = false) {
     syncProductUI(idx, true);
+    cycleElapsedMs = 0;
+    stage.style.setProperty('--cycle-progress', '0');
+
     const cfg = HERO_PRODUCTS[activeIndex];
     const token = ++loadToken;
 
@@ -848,6 +870,9 @@ function initTinHero3D() {
     showcaseRoot.rotation.y = currentRotY;
     showcaseRoot.rotation.x = currentRotX;
     renderer.render(scene, camera);
+
+    // Quietly warm-cache the next SKU in the carousel for instant transitions
+    setTimeout(() => warmCacheProduct(activeIndex + 1), 350);
   }
 
   // Rotation & drag spring physics
@@ -864,15 +889,29 @@ function initTinHero3D() {
   let autoSpinEnabled = !reducedMotion;
   let idleResumeTimer = null;
   let isVisible = true;
+  let isDockInteracting = false;
 
-  function pauseAutoSpinTemporarily() {
+  function pauseAutoSpinTemporarily(cycleHoldMs = 9000) {
     autoSpinEnabled = false;
+    cycleElapsedMs = 0;
+    manualCyclePauseUntil = performance.now() + cycleHoldMs;
+    stage.style.setProperty('--cycle-progress', '0');
     if (idleResumeTimer) clearTimeout(idleResumeTimer);
     if (!reducedMotion) {
       idleResumeTimer = setTimeout(() => {
         autoSpinEnabled = true;
       }, 6500);
     }
+  }
+
+  const stageDock = stage.querySelector('.tin-stage-dock');
+  if (stageDock) {
+    stageDock.addEventListener('pointerenter', () => { isDockInteracting = true; });
+    stageDock.addEventListener('pointerleave', () => { isDockInteracting = false; });
+    stageDock.addEventListener('focusin', () => { isDockInteracting = true; });
+    stageDock.addEventListener('focusout', (e) => {
+      if (!stageDock.contains(e.relatedTarget)) isDockInteracting = false;
+    });
   }
 
   const domEl = renderer.domElement;
@@ -914,6 +953,7 @@ function initTinHero3D() {
     if (!isDragging) return;
     isDragging = false;
     stage.classList.remove('is-dragging');
+    manualCyclePauseUntil = Math.max(manualCyclePauseUntil, performance.now() + 7000);
   }
   domEl.addEventListener('pointerup', endDrag);
   domEl.addEventListener('pointercancel', endDrag);
@@ -997,12 +1037,25 @@ function initTinHero3D() {
       startTime = now;
       lastFrame = now;
     }
-    const dt = Math.min((now - lastFrame) / 1000, 0.05);
+    const rawDtMs = Math.max(0, Math.min(now - lastFrame, 1000));
+    const dt = Math.min(rawDtMs / 1000, 0.05);
     lastFrame = now;
     const elapsed = (now - startTime) / 1000;
 
     if (autoSpinEnabled && !isDragging) {
-      targetRotY += dt * 0.20;
+      targetRotY += (rawDtMs / 1000) * 0.36;
+    }
+
+    // Automatic rotation through all 8 products when idle & visible (exact wall-clock cadence)
+    if (!reducedMotion && !isDragging && !isDockInteracting && !document.hidden && now >= manualCyclePauseUntil) {
+      cycleElapsedMs += rawDtMs;
+      const progress = Math.min(1, cycleElapsedMs / AUTO_CYCLE_MS);
+      stage.style.setProperty('--cycle-progress', progress.toFixed(4));
+      if (cycleElapsedMs >= AUTO_CYCLE_MS) {
+        cycleElapsedMs = 0;
+        stage.style.setProperty('--cycle-progress', '0');
+        showProductByIndex(activeIndex + 1, true);
+      }
     }
 
     const ease = reducedMotion ? 0.28 : 0.085;
@@ -1023,8 +1076,6 @@ function initTinHero3D() {
     stage.classList.add('is-3d-ready');
     window.dispatchEvent(new CustomEvent('truebark:3d-ready'));
     requestAnimationFrame(animate);
-    // Quietly warm-cache Kraft tin texture after hydration settles
-    setTimeout(() => loadTex(HERO_PRODUCTS[1].wrapUrl, true, true), 500);
   });
 }
 
