@@ -14,7 +14,7 @@
   <meta property="og:description" content="Harvested from 0.3mm living inner cambium in Matara &amp; Galle, Sri Lanka. Cold-stone milled below 38°C with &lt;0.004% coumarin.">
   <meta property="og:image" content="https://truebark-ceylon-cinnamon.vercel.app/assets/images/Cylinder_Tins_Duo_Square.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#110B08">
+  <meta name="theme-color" content="#12372C">
 
   <!-- Intentional Editorial Typography: Cormorant Garamond, Source Sans 3 & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,22 +201,12 @@
     </div>
   </header>
 
-  <!-- SCREEN 1 — AMBIENT ESPRESSO VIDEO HERO + INTERACTIVE 3D STUDIO CYLINDER TIN -->
+  <!-- SCREEN 1 — SUNLIT CEYLON BOTANICAL ATELIER HERO + 3D STUDIO STAGE -->
   <section class="flagship-hero" id="hero">
-    <!-- Live Ambient Espresso Video Backdrop (instant 19KB poster; MP4 starts after 3D hydrates so it never blocks first paint) -->
-    <div class="hero-backdrop-media" aria-hidden="true">
-      <video
-        id="hero-video"
-        class="hero-bg-video"
-        loop
-        muted
-        playsinline
-        preload="none"
-        poster="assets/images/hero-espresso-poster.webp"
-        data-src="assets/videos/hero-coffee.mp4">
-      </video>
-      <div class="hero-cinema-scrim"></div>
-      <div class="hero-stage-spotlight"></div>
+    <!-- Sunlit Botanical Aura & Topographic Contour Flare -->
+    <div class="hero-atelier-backdrop" aria-hidden="true">
+      <div class="hero-sunrise-wash"></div>
+      <div class="hero-botanical-contours"></div>
       <div class="hero-film-grain"></div>
     </div>
 
@@ -232,12 +222,12 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn-brass btn-lg" id="hero-reserve-btn" onclick="reserveHeroTin()">
+          <button type="button" class="btn-emerald btn-lg" id="hero-reserve-btn" onclick="reserveHeroTin()">
             <span id="hero-reserve-label">Reserve 100g Gold Tin</span>
             <span class="btn-sep" aria-hidden="true">&middot;</span>
             <span id="hero-reserve-price" class="mono-num">$19.00</span>
           </button>
-          <a href="#quick-order-section" class="btn-ghost-light btn-lg">
+          <a href="#quick-order-section" class="btn-outline-ink btn-lg">
             <span>Explore Collection</span>
             <svg class="ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -266,10 +256,43 @@
         </dl>
       </div>
 
-      <!-- Right Interactive 3D Cylinder Tin Studio Stage -->
+      <!-- Right Sculptural Colombo Sun-Arch Portal + Interactive 3D Stage -->
       <div class="hero-stage-col">
         <div class="tin-3d-stage" id="hero-3d-stage" aria-label="Interactive 3D 100g True Bark Cylinder Tin">
           <div class="tin-3d-viewport">
+            <!-- Rotating Sri Lankan Botanical Sunburst Compass Halo -->
+            <svg class="hero-sunburst-halo" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <circle cx="180" cy="180" r="168" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 7" opacity="0.62"></circle>
+              <circle cx="180" cy="180" r="144" stroke="currentColor" stroke-width="0.7" opacity="0.34"></circle>
+              <g stroke="currentColor" stroke-width="0.9" opacity="0.48">
+                <line x1="180" y1="6" x2="180" y2="26"></line>
+                <line x1="180" y1="334" x2="180" y2="354"></line>
+                <line x1="6" y1="180" x2="26" y2="180"></line>
+                <line x1="334" y1="180" x2="354" y2="180"></line>
+                <line x1="57" y1="57" x2="72" y2="72"></line>
+                <line x1="288" y1="288" x2="303" y2="303"></line>
+                <line x1="303" y1="57" x2="288" y2="72"></line>
+                <line x1="72" y1="288" x2="57" y2="303"></line>
+              </g>
+              <path d="M180 18 L184 30 L180 42 L176 30 Z M180 318 L184 330 L180 342 L176 330 Z M18 180 L30 184 L42 180 L30 176 Z M318 180 L330 184 L342 180 L330 176 Z" fill="currentColor" opacity="0.6"></path>
+            </svg>
+
+            <!-- Colombo Architectural Sun-Arch Alcove framing ambient golden espresso motion -->
+            <div class="hero-arch-portal" aria-hidden="true">
+              <video
+                id="hero-video"
+                class="hero-arch-video"
+                loop
+                muted
+                playsinline
+                preload="none"
+                poster="assets/images/hero-espresso-poster.webp"
+                data-src="assets/videos/hero-coffee.mp4">
+              </video>
+              <div class="hero-arch-glaze"></div>
+              <div class="hero-arch-inner-frame"></div>
+            </div>
+
             <!-- Pixel-matched transparent 3D Frame-0 poster paints instantaneously at 0ms -->
             <img
               id="hero-3d-fallback"

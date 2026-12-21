@@ -4,12 +4,23 @@
    ========================================================================== */
 
 :root {
-  /* Committed Architectural Palette — Roasted Obsidian, Warm Travertine & Burnished Brass */
-  --obsidian: #110B08;
-  --obsidian-elev: #19110C;
-  --obsidian-soft: #241913;
-  --obsidian-rule: rgba(232, 204, 139, 0.16);
-  --obsidian-rule-strong: rgba(232, 204, 139, 0.32);
+  /* Sunlit Ceylon Botanical Atelier Palette — Alabaster Limestone, Deep Ceylon Emerald, Spiced Terracotta & Burnished Brass */
+  --emerald: #12372C;
+  --emerald-deep: #0D2920;
+  --emerald-elev: #184638;
+  --emerald-hover: #1B4E3F;
+  --emerald-rule: rgba(232, 198, 119, 0.22);
+  --emerald-rule-strong: rgba(232, 198, 119, 0.42);
+
+  --terracotta: #A8461C;
+  --terracotta-soft: #C25B2B;
+  --cinnamon-bark: #361C12;
+
+  --obsidian: #12372C;
+  --obsidian-elev: #184638;
+  --obsidian-soft: #1B4B3D;
+  --obsidian-rule: rgba(232, 198, 119, 0.22);
+  --obsidian-rule-strong: rgba(232, 198, 119, 0.42);
 
   --travertine: #F9F9F8;
   --gallery-white: #FFFFFF;
@@ -17,20 +28,20 @@
   --light-rule: #E4E2DC;
   --light-rule-strong: #C9C5BC;
 
-  --ink-dark: #150F0B;
-  --ink-secondary: #53453B;
-  --ink-muted: #66564B;            /* >= 6.4:1 on #F6F2EB & #FCFBF8 */
+  --ink-dark: #181410;
+  --ink-secondary: #4C4238;
+  --ink-muted: #665B50;            /* >= 6.4:1 on #F9F9F8 & #FFFFFF */
 
-  --ink-light: #F6F1E8;
-  --ink-light-secondary: #CEC3B4;  /* >= 10.8:1 on #110B08 */
-  --ink-light-muted: #A99B89;      /* >= 6.9:1 on #110B08 */
+  --ink-light: #FAF8F3;
+  --ink-light-secondary: #DAE3DD;  /* >= 10.6:1 on #12372C */
+  --ink-light-muted: #B6C7BD;      /* >= 6.9:1 on #12372C */
 
-  --brass: #E4C37A;                /* >= 11.4:1 on #110B08 */
-  --brass-hover: #EDD395;
-  --ochre: #7A5413;                /* >= 6.2:1 on #F6F2EB */
+  --brass: #E6C474;                /* >= 8.2:1 on #12372C */
+  --brass-hover: #F0D48D;
+  --ochre: #8A4614;                /* >= 6.4:1 on #F9F9F8 */
   --bark: #6E2F13;
 
-  --status-pure: #1E5A28;
+  --status-pure: #165B33;
   --status-warn: #9E2B20;
 
   /* Typography */
@@ -70,7 +81,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  background-color: var(--obsidian);
+  background-color: var(--travertine);
   color: var(--ink-dark);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -115,8 +126,6 @@ button, input, select {
 }
 
 .announcement-bar :focus-visible,
-.site-header :focus-visible,
-.flagship-hero :focus-visible,
 .barista-diptych :focus-visible,
 .craft-accordion-section :focus-visible,
 .closing-band :focus-visible,
@@ -197,6 +206,7 @@ section[id] {
    Shared Architectural Buttons (Flat Matte Brass & Obsidian — Zero Glossy Gradients)
    ========================================================================== */
 .btn-brass,
+.btn-emerald,
 .btn-obsidian,
 .btn-ghost-light,
 .btn-outline-ink {
@@ -221,6 +231,7 @@ section[id] {
 }
 
 .btn-brass:active,
+.btn-emerald:active,
 .btn-obsidian:active,
 .btn-ghost-light:active,
 .btn-outline-ink:active {
@@ -229,33 +240,43 @@ section[id] {
 
 .btn-brass {
   background-color: var(--brass);
-  color: var(--obsidian);
+  color: var(--emerald-deep);
   border-color: var(--brass);
 }
 
-.btn-obsidian {
-  background-color: var(--obsidian);
+.btn-emerald {
+  background-color: var(--emerald);
   color: var(--ink-light);
-  border-color: var(--obsidian);
+  border-color: var(--emerald);
+}
+.btn-emerald .mono-num {
+  color: var(--brass);
+}
+
+.btn-obsidian {
+  background-color: var(--emerald);
+  color: var(--ink-light);
+  border-color: var(--emerald);
 }
 
 .btn-ghost-light {
   background-color: transparent;
   color: var(--ink-light);
-  border-color: var(--obsidian-rule-strong);
+  border-color: var(--emerald-rule-strong);
 }
 
 .btn-outline-ink {
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.72);
   color: var(--ink-dark);
-  border-color: var(--light-rule-strong);
+  border-color: rgba(24, 20, 16, 0.28);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-brass:hover { background-color: var(--brass-hover); border-color: var(--brass-hover); }
-  .btn-obsidian:hover { background-color: #2A1D15; border-color: #2A1D15; }
-  .btn-ghost-light:hover { border-color: var(--brass); color: var(--brass); background-color: rgba(228, 195, 122, 0.07); }
-  .btn-outline-ink:hover { border-color: var(--obsidian); background-color: var(--obsidian); color: var(--ink-light); }
+  .btn-emerald:hover { background-color: var(--emerald-hover); border-color: var(--emerald-hover); }
+  .btn-obsidian:hover { background-color: var(--emerald-hover); border-color: var(--emerald-hover); }
+  .btn-ghost-light:hover { border-color: var(--brass); color: var(--brass); background-color: rgba(230, 196, 116, 0.10); }
+  .btn-outline-ink:hover { border-color: var(--emerald); background-color: var(--emerald); color: var(--ink-light); }
 }
 
 .btn-lg { min-height: 50px; padding: 13px 28px; font-size: 0.95rem; }
@@ -265,12 +286,12 @@ section[id] {
 .btn-sep { opacity: 0.55; }
 
 /* ==========================================================================
-   Announcement Strip & Minimal Obsidian Header
+   Announcement Strip (Ceylon Emerald) & Sunlit Alabaster Header
    ========================================================================== */
 .announcement-bar {
-  background-color: #0B0705;
+  background-color: var(--emerald);
   color: var(--ink-light-secondary);
-  border-bottom: 1px solid var(--obsidian-rule);
+  border-bottom: 1px solid var(--emerald-rule);
   font-size: 0.82rem;
 }
 
@@ -291,7 +312,7 @@ section[id] {
   font-family: var(--font-mono);
   font-size: 0.84em;
   color: var(--brass);
-  border: 1px solid var(--obsidian-rule-strong);
+  border: 1px solid var(--emerald-rule-strong);
   padding: 1px 6px;
   border-radius: var(--radius-xs);
 }
@@ -299,7 +320,7 @@ section[id] {
 .currency-wrap select {
   background: transparent;
   color: var(--ink-light);
-  border: 1px solid var(--obsidian-rule);
+  border: 1px solid var(--emerald-rule);
   border-radius: var(--radius-xs);
   padding: 3px 8px;
   font-family: var(--font-mono);
@@ -307,7 +328,7 @@ section[id] {
   cursor: pointer;
 }
 .currency-wrap select option {
-  background: var(--obsidian);
+  background: var(--emerald-deep);
   color: var(--ink-light);
 }
 
@@ -315,11 +336,11 @@ section[id] {
   position: sticky;
   top: 0;
   z-index: 200;
-  background-color: rgba(17, 11, 8, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--obsidian-rule);
-  color: var(--ink-light);
+  background-color: rgba(253, 252, 250, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--light-rule);
+  color: var(--ink-dark);
 }
 
 .header-inner {
@@ -334,7 +355,7 @@ section[id] {
   display: none;
   background: transparent;
   border: 0;
-  color: var(--ink-light);
+  color: var(--ink-dark);
   min-width: 44px;
   min-height: 44px;
   align-items: center;
@@ -346,11 +367,11 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--ink-light);
+  color: var(--ink-dark);
 }
 
 .brand-mark {
-  color: var(--brass);
+  color: var(--emerald);
   display: inline-flex;
   align-items: center;
 }
@@ -375,7 +396,7 @@ section[id] {
   position: relative;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--ink-light-secondary);
+  color: var(--ink-secondary);
   padding: 6px 0;
   transition: color var(--dur-ui) ease;
 }
@@ -386,15 +407,15 @@ section[id] {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 1px;
-  background-color: var(--brass);
+  height: 1.5px;
+  background-color: var(--terracotta);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 240ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav-link:hover { color: var(--ink-light); }
+  .nav-link:hover { color: var(--emerald); }
   .nav-link:hover::after { transform: scaleX(1); }
 }
 
@@ -416,7 +437,7 @@ section[id] {
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--radius-xs);
-  color: var(--ink-light);
+  color: var(--ink-dark);
   cursor: pointer;
   transition:
     transform var(--dur-press) var(--ease-out),
@@ -427,8 +448,8 @@ section[id] {
 
 @media (hover: hover) and (pointer: fine) {
   .icon-trigger:hover {
-    color: var(--brass);
-    border-color: var(--obsidian-rule);
+    color: var(--emerald);
+    border-color: var(--light-rule-strong);
   }
 }
 
@@ -443,8 +464,8 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--brass);
-  color: var(--obsidian);
+  background-color: var(--emerald);
+  color: var(--ink-light);
   border-radius: var(--radius-xs);
   transition: transform 220ms var(--ease-out);
 }
@@ -452,8 +473,8 @@ section[id] {
 
 /* Search Overlay */
 .search-overlay {
-  border-top: 1px solid var(--obsidian-rule);
-  background-color: var(--obsidian-elev);
+  border-top: 1px solid var(--light-rule);
+  background-color: var(--gallery-white);
   transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out);
 }
 .search-overlay[hidden] { display: none; }
@@ -477,17 +498,17 @@ section[id] {
   flex: 1;
   background: transparent;
   border: 0;
-  color: var(--ink-light);
+  color: var(--ink-dark);
   font-size: 1rem;
   padding: 6px 0;
 }
-.search-inner input::placeholder { color: var(--ink-light-muted); }
+.search-inner input::placeholder { color: var(--ink-muted); }
 .search-inner input:focus { outline: none; }
 
 .search-close-btn {
   background: transparent;
   border: 0;
-  color: var(--ink-light-secondary);
+  color: var(--ink-secondary);
   font-size: 1.6rem;
   min-width: 44px;
   min-height: 44px;
@@ -496,15 +517,16 @@ section[id] {
 
 .nav-divider-item {
   padding-left: 20px;
-  border-left: 1px solid var(--obsidian-rule);
+  border-left: 1px solid var(--light-rule-strong);
 }
 
 .nav-link--studio {
-  color: var(--brass);
+  color: var(--terracotta);
+  font-weight: 600;
 }
 
 /* ==========================================================================
-   SCREEN 1 — AMBIENT ESPRESSO VIDEO HERO + 3D STUDIO CYLINDER TIN
+   SCREEN 1 — SUNLIT CEYLON BOTANICAL ATELIER HERO + COLOMBO ARCH 3D STAGE
    ========================================================================== */
 @keyframes heroArrive {
   from {
@@ -517,18 +539,23 @@ section[id] {
   }
 }
 
+@keyframes sunburstOrbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
 .flagship-hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--obsidian);
-  color: var(--ink-light);
-  border-bottom: 1px solid var(--obsidian-rule);
+  background-color: #FAF9F7;
+  color: var(--ink-dark);
+  border-bottom: 1px solid var(--light-rule);
   min-height: calc(100svh - 105px);
   display: flex;
   align-items: center;
 }
 
-.hero-backdrop-media {
+.hero-atelier-backdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -536,54 +563,30 @@ section[id] {
   overflow: hidden;
 }
 
-.hero-bg-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.56;
-  filter: saturate(1.12) contrast(1.06);
-  transform: scale(1.03);
-}
-
-/* Sculpted asymmetric cinema scrim: high-contrast obsidian on left copy, translucent warm amber behind 3D tin */
-.hero-cinema-scrim {
+/* Sunlit Sri Lankan coastal sunrise wash: luminous apricot-gold + spiced cinnamon mist + emerald breath */
+.hero-sunrise-wash {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(
-      98deg,
-      rgba(13, 8, 5, 0.90) 0%,
-      rgba(15, 9, 6, 0.78) 44%,
-      rgba(19, 12, 8, 0.44) 72%,
-      rgba(13, 8, 5, 0.68) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(13, 8, 5, 0.48) 0%,
-      rgba(13, 8, 5, 0.08) 38%,
-      rgba(13, 8, 5, 0.78) 100%
-    );
+    radial-gradient(ellipse 52% 64% at 76% 42%, rgba(226, 168, 86, 0.26) 0%, rgba(196, 108, 52, 0.10) 44%, rgba(250, 249, 247, 0) 76%),
+    radial-gradient(ellipse 44% 52% at 14% 88%, rgba(18, 55, 44, 0.08) 0%, rgba(18, 55, 44, 0) 68%),
+    radial-gradient(ellipse 38% 42% at 6% 12%, rgba(230, 196, 116, 0.18) 0%, rgba(250, 249, 247, 0) 70%);
 }
 
-/* Warm golden studio key-light centered behind the floating 3D cylinder tin */
-.hero-stage-spotlight {
+/* Engraved Sri Lankan highland topographic contour & botanical linework */
+.hero-botanical-contours {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse 46% 62% at 74% 46%,
-    rgba(218, 168, 84, 0.22) 0%,
-    rgba(130, 74, 24, 0.10) 42%,
-    rgba(17, 11, 8, 0) 72%
-  );
+  opacity: 0.42;
+  background-image: url("data:image/svg+xml,%3Csvg width='520' height='520' viewBox='0 0 520 520' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-40 160 C 90 110, 190 220, 310 170 S 470 90, 560 150' stroke='%23A8461C' stroke-opacity='0.14' stroke-width='1'/%3E%3Cpath d='M-40 220 C 110 165, 200 280, 330 225 S 480 140, 560 210' stroke='%2312372C' stroke-opacity='0.12' stroke-width='0.9'/%3E%3Cpath d='M-40 360 C 120 310, 210 420, 350 365 S 480 280, 560 350' stroke='%23A8461C' stroke-opacity='0.11' stroke-width='0.9'/%3E%3Ccircle cx='420' cy='110' r='54' stroke='%23C28B3E' stroke-opacity='0.16' stroke-width='0.8' stroke-dasharray='3 6'/%3E%3Ccircle cx='96' cy='410' r='38' stroke='%2312372C' stroke-opacity='0.12' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size: 520px 520px;
 }
 
-/* Tactile 35mm cinema grain */
+/* Tactile fine archival paper grain */
 .hero-film-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  opacity: 0.032;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
@@ -612,22 +615,22 @@ section[id] {
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.028em;
-  color: var(--ink-light);
+  color: var(--ink-dark);
   text-wrap: balance;
   max-width: 11ch;
   animation: heroArrive 520ms var(--ease-out) both;
 }
 
 .hero-display .display-accent {
-  color: var(--brass);
-  font-weight: 400;
+  color: var(--terracotta);
+  font-weight: 500;
 }
 
 .hero-summary {
   margin-top: 26px;
   font-size: clamp(1.02rem, 1.2vw, 1.14rem);
   line-height: 1.62;
-  color: var(--ink-light-secondary);
+  color: var(--ink-secondary);
   max-width: 48ch;
   animation: heroArrive 520ms var(--ease-out) 60ms both;
 }
@@ -643,7 +646,7 @@ section[id] {
 .hero-ledger {
   margin-top: clamp(40px, 6vh, 64px);
   padding-top: 22px;
-  border-top: 1px solid var(--obsidian-rule);
+  border-top: 1px solid rgba(168, 70, 28, 0.24);
   width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -655,17 +658,17 @@ section[id] {
   font-size: 0.76rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
   margin-bottom: 4px;
 }
 
 .ledger-cell dd {
   font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--ink-light);
+  font-weight: 600;
+  color: var(--emerald);
 }
 
-/* 3D Interactive Multi-Product Stage */
+/* Sculptural Colombo Sun-Arch Portal + 3D Interactive Multi-Product Stage */
 .hero-stage-col {
   width: 100%;
   min-width: 0;
@@ -684,12 +687,79 @@ section[id] {
 .tin-3d-viewport {
   position: relative;
   width: 100%;
-  height: clamp(390px, 56vh, 540px);
+  height: clamp(395px, 56vh, 540px);
+}
+
+/* Slowly orbiting engraved Sri Lankan botanical sunburst compass behind the arch crown */
+.hero-sunburst-halo {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(92%, 440px);
+  height: auto;
+  color: var(--terracotta);
+  pointer-events: none;
+  z-index: 0;
+  animation: sunburstOrbit 68s linear infinite;
+}
+
+/* Colombo Architectural Sun-Arch Alcove framing sunlit amber glow + live slow espresso film */
+.hero-arch-portal {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(76%, 372px);
+  border-radius: 999px 999px 18px 18px;
+  overflow: hidden;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 42%,
+    #F3E2C5 0%,
+    #DFBE8F 46%,
+    #B67F45 86%,
+    #7B4A24 100%
+  );
+  border: 1px solid rgba(168, 70, 28, 0.34);
+  box-shadow:
+    0 24px 56px rgba(18, 20, 18, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+.hero-arch-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.36;
+  filter: sepia(0.35) saturate(1.25) brightness(1.06);
+  mix-blend-mode: multiply;
+  transform: scale(1.06);
+}
+
+.hero-arch-glaze {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 44%, rgba(255, 248, 232, 0.52) 0%, rgba(235, 198, 134, 0.18) 54%, rgba(18, 55, 44, 0.24) 100%),
+    linear-gradient(180deg, rgba(255, 249, 238, 0.16) 0%, rgba(168, 70, 28, 0.06) 55%, rgba(18, 55, 44, 0.34) 100%);
+}
+
+.hero-arch-inner-frame {
+  position: absolute;
+  inset: 9px;
+  border-radius: 999px 999px 12px 12px;
+  border: 1px solid rgba(255, 246, 224, 0.58);
 }
 
 .tin-3d-fallback {
   position: absolute;
   inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -702,6 +772,7 @@ section[id] {
 .tin-3d-canvas-wrap {
   position: absolute;
   inset: 0;
+  z-index: 3;
   width: 100%;
   height: 100%;
   cursor: grab;
@@ -730,16 +801,20 @@ section[id] {
   display: block;
 }
 
+/* Frosted Sunlit Alabaster 8-Product Sliding Showcase Dock */
 .tin-stage-dock {
+  position: relative;
+  z-index: 4;
   width: 100%;
   min-width: 0;
-  margin-top: 4px;
+  margin-top: 8px;
   padding: 10px 12px;
-  background-color: rgba(15, 10, 7, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--obsidian-rule);
-  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(168, 70, 28, 0.20);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 12px 32px rgba(24, 20, 16, 0.06);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -760,10 +835,10 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--obsidian-rule);
+  background: var(--travertine);
+  border: 1px solid var(--light-rule-strong);
   border-radius: var(--radius-xs);
-  color: var(--ink-light-secondary);
+  color: var(--ink-dark);
   cursor: pointer;
   transition:
     transform var(--dur-press) var(--ease-out),
@@ -775,9 +850,9 @@ section[id] {
 
 @media (hover: hover) and (pointer: fine) {
   .slider-nav-arrow:hover {
-    border-color: var(--brass);
-    color: var(--brass);
-    background-color: rgba(228, 195, 122, 0.08);
+    border-color: var(--emerald);
+    color: var(--ink-light);
+    background-color: var(--emerald);
   }
 }
 
@@ -804,9 +879,9 @@ section[id] {
   gap: 9px;
   min-height: 48px;
   padding: 6px 12px 6px 7px;
-  background: rgba(255, 255, 255, 0.025);
-  color: var(--ink-light-secondary);
-  border: 1px solid var(--obsidian-rule);
+  background: var(--travertine);
+  color: var(--ink-dark);
+  border: 1px solid var(--light-rule-strong);
   border-radius: var(--radius-xs);
   cursor: pointer;
   white-space: nowrap;
@@ -819,8 +894,8 @@ section[id] {
 .hero-slide-pill:active { transform: scale(0.97); }
 
 .hero-slide-pill.is-active {
-  background: var(--obsidian-soft);
-  border-color: var(--brass);
+  background: var(--emerald);
+  border-color: var(--emerald);
   color: var(--ink-light);
 }
 
@@ -830,19 +905,19 @@ section[id] {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 2px;
+  height: 2.5px;
   background-color: var(--brass);
   transform-origin: left;
   transform: scaleX(var(--cycle-progress, 0));
-  opacity: 0.9;
+  opacity: 0.96;
   pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hero-slide-pill:hover:not(.is-active) {
-    border-color: var(--obsidian-rule-strong);
-    color: var(--ink-light);
-    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--terracotta);
+    color: var(--ink-dark);
+    background: var(--gallery-white);
   }
 }
 
@@ -852,8 +927,11 @@ section[id] {
   object-fit: cover;
   border-radius: 2px;
   flex-shrink: 0;
-  background-color: var(--obsidian);
-  border: 1px solid rgba(228, 195, 122, 0.18);
+  background-color: var(--stone-mat);
+  border: 1px solid rgba(24, 20, 16, 0.12);
+}
+.hero-slide-pill.is-active .slide-thumb {
+  border-color: rgba(230, 196, 116, 0.45);
 }
 
 .slide-text {
@@ -870,6 +948,10 @@ section[id] {
 
 .edition-price {
   font-size: 0.72rem;
+  color: var(--terracotta);
+  font-weight: 600;
+}
+.hero-slide-pill.is-active .edition-price {
   color: var(--brass);
 }
 
@@ -879,12 +961,12 @@ section[id] {
   justify-content: space-between;
   gap: 10px;
   padding-top: 7px;
-  border-top: 1px solid var(--obsidian-rule);
+  border-top: 1px solid var(--light-rule);
 }
 
 .slider-counter {
   font-size: 0.74rem;
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
   white-space: nowrap;
 }
 
@@ -897,22 +979,23 @@ section[id] {
 .view-angle-btn {
   background: transparent;
   border: 1px solid transparent;
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
   min-height: 36px;
   padding: 6px 9px;
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   border-radius: var(--radius-xs);
   cursor: pointer;
-  transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease;
+  transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease, background-color var(--dur-ui) ease;
 }
 .view-angle-btn.is-active {
-  color: var(--brass);
-  border-color: var(--obsidian-rule-strong);
+  color: var(--emerald);
+  background-color: rgba(18, 55, 44, 0.08);
+  border-color: rgba(18, 55, 44, 0.28);
 }
 @media (hover: hover) and (pointer: fine) {
-  .view-angle-btn:hover { color: var(--ink-light); }
+  .view-angle-btn:hover { color: var(--ink-dark); }
 }
 
 .tin-stage-meta {
@@ -923,12 +1006,13 @@ section[id] {
   align-items: center;
   gap: 12px;
   font-size: 0.76rem;
-  color: var(--ink-light-muted);
+  color: var(--ink-muted);
 }
 
 .stage-drag-hint {
   white-space: nowrap;
-  color: var(--ink-light-secondary);
+  color: var(--terracotta);
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -1237,14 +1321,18 @@ section[id] {
 }
 
 /* ==========================================================================
-   SCREEN 3 — FULL-BLEED OBSIDIAN BARISTA STICK DIPTYCH
+   SCREEN 3 — FULL-BLEED CEYLON EMERALD BARISTA STICK DIPTYCH
    ========================================================================== */
 .barista-diptych {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-  background-color: var(--obsidian);
+  background-color: var(--emerald);
+  background-image:
+    radial-gradient(ellipse 68% 72% at 92% 18%, rgba(230, 196, 116, 0.14) 0%, rgba(18, 55, 44, 0) 62%),
+    url("data:image/svg+xml,%3Csvg width='360' height='360' viewBox='0 0 360 360' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-20 260 C 80 210, 160 310, 260 250 S 350 180, 390 230' stroke='%23E6C474' stroke-opacity='0.09' stroke-width='1'/%3E%3Cpath d='M-20 110 C 90 60, 180 155, 290 100 S 360 50, 390 85' stroke='%23E6C474' stroke-opacity='0.07' stroke-width='0.9'/%3E%3C/svg%3E");
   color: var(--ink-light);
-  border-bottom: 1px solid var(--obsidian-rule);
+  border-bottom: 1px solid var(--emerald-rule);
 }
 
 .barista-media-pane {
@@ -1307,10 +1395,11 @@ section[id] {
 }
 
 /* ==========================================================================
-   SCREEN 4 — FULL-BLEED CRAFT IMAGE ACCORDION (signature-web-effects)
+   SCREEN 4 — FULL-BLEED CRAFT IMAGE ACCORDION (Warm Roasted Cinnamon Bark)
    ========================================================================== */
 .craft-accordion-section {
-  background-color: #0D0806;
+  background-color: var(--cinnamon-bark);
+  background-image: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(230, 196, 116, 0.14) 0%, rgba(54, 28, 18, 0) 70%);
   color: var(--ink-light);
   padding-top: clamp(64px, 7vw, 96px);
 }
@@ -1335,7 +1424,7 @@ section[id] {
   height: min(82svh, 760px);
   min-height: 540px;
   gap: 2px;
-  background-color: #0D0806;
+  background-color: transparent;
   overflow: hidden;
 }
 
@@ -1669,15 +1758,15 @@ section[id] {
 .quote-author strong { color: var(--ink-dark); font-weight: 600; }
 .quote-author span { color: var(--ink-muted); }
 
-/* Matara Sunrise Closing Band */
+/* Matara Sunrise Closing Band — Deep Ceylon Emerald & Golden Sunrise Glaze */
 .closing-band {
   position: relative;
   overflow: hidden;
-  background-color: var(--obsidian);
+  background-color: var(--emerald);
   color: var(--ink-light);
   padding: clamp(80px, 9vw, 124px) 0;
-  border-top: 1px solid var(--obsidian-rule);
-  border-bottom: 1px solid var(--obsidian-rule);
+  border-top: 1px solid var(--emerald-rule);
+  border-bottom: 1px solid var(--emerald-rule);
 }
 
 .closing-bg-media {
@@ -1692,8 +1781,8 @@ section[id] {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  opacity: 0.42;
-  filter: saturate(0.95) contrast(1.06);
+  opacity: 0.44;
+  filter: saturate(1.06) contrast(1.04);
 }
 
 .closing-bg-scrim {
@@ -1701,9 +1790,9 @@ section[id] {
   inset: 0;
   background: linear-gradient(
     105deg,
-    rgba(13, 8, 5, 0.90) 0%,
-    rgba(16, 10, 6, 0.78) 52%,
-    rgba(13, 8, 5, 0.86) 100%
+    rgba(13, 41, 32, 0.90) 0%,
+    rgba(18, 55, 44, 0.72) 52%,
+    rgba(92, 46, 20, 0.76) 100%
   );
 }
 
@@ -1733,8 +1822,8 @@ section[id] {
   min-width: 0;
   min-height: 48px;
   padding: 12px 16px;
-  background-color: var(--obsidian-elev);
-  border: 1px solid var(--obsidian-rule-strong);
+  background-color: rgba(13, 41, 32, 0.78);
+  border: 1px solid var(--emerald-rule-strong);
   border-radius: var(--radius-xs);
   color: var(--ink-light);
   font-size: 0.95rem;
@@ -1742,10 +1831,10 @@ section[id] {
 .closing-form input::placeholder { color: var(--ink-light-muted); }
 
 /* ==========================================================================
-   Architectural Footer
+   Architectural Footer (Deep Ceylon Botanical Emerald)
    ========================================================================== */
 .site-footer {
-  background-color: #0B0705;
+  background-color: var(--emerald-deep);
   color: var(--ink-light-secondary);
   padding-top: 64px;
 }
@@ -2551,11 +2640,11 @@ section[id] {
   left: 0;
   right: 0;
   z-index: 300;
-  background-color: rgba(17, 11, 8, 0.96);
+  background-color: rgba(18, 55, 44, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--ink-light);
-  border-top: 1px solid var(--obsidian-rule-strong);
+  border-top: 1px solid var(--emerald-rule-strong);
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   transform: translateY(115%);
   pointer-events: none;
@@ -2713,8 +2802,9 @@ section[id] {
     top: 58px;
     left: 0;
     right: 0;
-    background-color: var(--obsidian);
-    border-bottom: 1px solid var(--obsidian-rule);
+    background-color: var(--gallery-white);
+    border-bottom: 1px solid var(--light-rule);
+    box-shadow: 0 18px 36px rgba(24, 20, 16, 0.10);
     padding: 16px 24px 24px;
   }
   .main-nav.mobile-active { display: block; }
@@ -2733,32 +2823,19 @@ section[id] {
     padding-left: 0;
     padding-top: 14px;
     border-left: 0;
-    border-top: 1px solid var(--obsidian-rule);
+    border-top: 1px solid var(--light-rule);
     width: 100%;
   }
 
-  /* Product-First Mobile Hero: Headline + Live Rotating 3D Product + 8-SKU Slider + Reserve CTA ALL above the fold */
+  /* Product-First Sunlit Mobile Hero: Headline + Colombo Sun-Arch 3D Product + 8-SKU Slider + Reserve CTA ALL above the fold */
   .flagship-hero {
     min-height: 0;
     align-items: flex-start;
   }
-  .hero-cinema-scrim {
+  .hero-sunrise-wash {
     background:
-      linear-gradient(
-        180deg,
-        rgba(13, 8, 5, 0.84) 0%,
-        rgba(15, 9, 6, 0.42) 34%,
-        rgba(15, 9, 6, 0.68) 68%,
-        rgba(13, 8, 5, 0.92) 100%
-      );
-  }
-  .hero-stage-spotlight {
-    background: radial-gradient(
-      ellipse 78% 42% at 50% 34%,
-      rgba(218, 168, 84, 0.24) 0%,
-      rgba(130, 74, 24, 0.10) 48%,
-      rgba(17, 11, 8, 0) 76%
-    );
+      radial-gradient(ellipse 84% 48% at 50% 34%, rgba(226, 168, 86, 0.28) 0%, rgba(196, 108, 52, 0.10) 48%, rgba(250, 249, 247, 0) 76%),
+      radial-gradient(ellipse 68% 42% at 50% 92%, rgba(18, 55, 44, 0.08) 0%, rgba(18, 55, 44, 0) 70%);
   }
   .hero-split {
     gap: 16px;
@@ -2780,10 +2857,19 @@ section[id] {
     order: 2;
   }
   .tin-3d-viewport {
-    height: clamp(238px, 34svh, 290px);
+    height: clamp(244px, 34svh, 290px);
+  }
+  .hero-sunburst-halo {
+    width: min(82%, 275px);
+    top: 48%;
+  }
+  .hero-arch-portal {
+    top: 6px;
+    bottom: 6px;
+    width: min(74%, 250px);
   }
   .tin-stage-dock {
-    margin-top: 2px;
+    margin-top: 4px;
     padding: 8px;
     gap: 6px;
   }
@@ -2820,7 +2906,9 @@ section[id] {
     flex-direction: column;
     gap: 10px;
   }
+  .hero-actions .btn-emerald,
   .hero-actions .btn-brass,
+  .hero-actions .btn-outline-ink,
   .hero-actions .btn-ghost-light {
     width: 100%;
     min-height: 50px;
@@ -3049,7 +3137,8 @@ section[id] {
   .hero-summary,
   .hero-actions,
   .hero-ledger,
-  .hero-stage-col {
+  .hero-stage-col,
+  .hero-sunburst-halo {
     animation: none !important;
   }
   .acc-panel,

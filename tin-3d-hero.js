@@ -523,30 +523,30 @@ function initTinHero3D() {
   camera.position.set(0, 0.36, 7.05);
   camera.lookAt(0, -0.02, 0);
 
-  // Three-point warm darkroom studio lighting
-  scene.add(new THREE.AmbientLight(0xffe9c8, 0.38));
+  // Three-point warm sunlit studio lighting (vibrant on sunlit Colombo arch portal)
+  scene.add(new THREE.AmbientLight(0xfff3de, 0.56));
 
-  const keyLight = new THREE.DirectionalLight(0xfff2dc, 2.05);
+  const keyLight = new THREE.DirectionalLight(0xfff5e4, 2.15);
   keyLight.position.set(4.5, 5.2, 5.8);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xd9a853, 1.45);
-  rimLight.position.set(-5.2, 2.2, -3.4);
+  const rimLight = new THREE.DirectionalLight(0xe5b762, 1.45);
+  rimLight.position.set(-5.2, 2.4, -3.4);
   scene.add(rimLight);
 
-  const fillLight = new THREE.PointLight(0xffd79a, 0.88, 16);
-  fillLight.position.set(-3.2, -1.2, 4.4);
+  const fillLight = new THREE.PointLight(0xffe1b0, 1.05, 16);
+  fillLight.position.set(-3.2, -1.0, 4.4);
   scene.add(fillLight);
 
   const showcaseRoot = new THREE.Group();
   scene.add(showcaseRoot);
 
-  // Grounded studio contact shadow
+  // Soft daylight contact shadow grounded inside the sunlit arch
   const shadowMat = new THREE.MeshBasicMaterial({
     map: createContactShadowTexture(),
     transparent: true,
     depthWrite: false,
-    opacity: 0.85
+    opacity: 0.42
   });
   const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.2), shadowMat);
   shadowPlane.rotation.x = -Math.PI / 2;
