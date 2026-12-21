@@ -29,7 +29,7 @@ const PRODUCTS = [
       "assets/images/web/gold-tin.webp",
       "assets/labels/Official_Can_Label_245x119mm_Edition_A_Gold.jpg",
       "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
-      "assets/images/gold-tin-square.jpg"
+      "assets/images/gold-tin-square.jpg?v=2"
     ],
     variants: [
       { id: "gold-tin-125mm", shortLabel: "100g Tin", name: "100g Gold Cylinder Tin (73×120mm)", price: 19.00, subPrice: 16.15 },
@@ -59,7 +59,7 @@ const PRODUCTS = [
       "assets/images/web/kraft-tin.webp",
       "assets/labels/Official_Can_Label_245x119mm_Edition_B_Kraft.jpg",
       "assets/labels/Label_3_Cylindrical_Tins_Mockup_UHD.jpg",
-      "assets/images/brown-tin-square.jpg"
+      "assets/images/brown-tin-square.jpg?v=2"
     ],
     variants: [
       { id: "brown-tin-125mm", shortLabel: "100g Tin", name: "100g Kraft Cylinder Tin (73×120mm)", price: 17.00, subPrice: 14.45 },
@@ -110,18 +110,18 @@ const PRODUCTS = [
     weight: "Net Wt 50g (1.76oz) · 19 Servings",
     coumarin: "Coumarin <0.003%",
     origin: "Serendib, Sri Lanka",
-    image: "assets/images/web/tin-50g-gold.webp",
-    hoverImage: "assets/images/web/tin-50g-kraft.webp",
+    image: "assets/images/web/tin-50g-gold.webp?v=2",
+    hoverImage: "assets/images/web/tin-50g-kraft.webp?v=2",
     gallery: [
-      "assets/images/web/tin-50g-gold.webp",
+      "assets/images/web/tin-50g-gold.webp?v=2",
+      "assets/images/web/tin-50g-kraft.webp?v=2",
       "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionA_Gold.jpg",
-      "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionB_Kraft.jpg",
-      "assets/images/web/tin-50g-kraft.webp"
+      "assets/labels/TrueBark_Cinnamon_Powder_50g_Tin_245x119mm_EditionB_Kraft.jpg"
     ],
     variants: [
-      { id: "tin-50g-edition-a-gold", shortLabel: "Gold", name: "50g Gold Cylinder Tin (Edition A)", price: 12.50, subPrice: 10.63 },
-      { id: "tin-50g-edition-b-kraft", shortLabel: "Kraft", name: "50g Artisan Kraft Tin (Edition B)", price: 11.50, subPrice: 9.78 },
-      { id: "tin-50g-duo-bundle", shortLabel: "Duo", name: "50g Twin Duo (1 Gold + 1 Kraft)", price: 21.00, subPrice: 17.85 }
+      { id: "tin-50g-edition-a-gold", shortLabel: "Gold", name: "50g Gold Cylinder Tin (Edition A)", price: 12.50, subPrice: 10.63, image: "assets/images/web/tin-50g-gold.webp?v=2", hoverImage: "assets/images/web/tin-50g-kraft.webp?v=2" },
+      { id: "tin-50g-edition-b-kraft", shortLabel: "Kraft", name: "50g Artisan Kraft Tin (Edition B)", price: 11.50, subPrice: 9.78, image: "assets/images/web/tin-50g-kraft.webp?v=2", hoverImage: "assets/images/web/tin-50g-gold.webp?v=2" },
+      { id: "tin-50g-duo-bundle", shortLabel: "Duo", name: "50g Twin Duo (1 Gold + 1 Kraft)", price: 21.00, subPrice: 17.85, image: "assets/images/web/tin-50g-gold.webp?v=2", hoverImage: "assets/images/web/tin-50g-kraft.webp?v=2" }
     ],
     defaultVariantIndex: 0
   },
@@ -554,19 +554,21 @@ function initCurrencySelector() {
 function buildProductCardHTML(product) {
   const selectedVIndex = cardSelectedVariants[product.id] ?? product.defaultVariantIndex;
   const activeVariant = product.variants[selectedVIndex] || product.variants[0];
+  const cardImg = activeVariant.image || product.image;
+  const cardHoverImg = activeVariant.hoverImage || product.hoverImage;
 
   return `
     <article class="harvest-item" data-product-id="${product.id}">
       <div class="harvest-media" onclick="openProductModal('${product.id}')">
         <img
-          src="${product.image}"
+          src="${cardImg}"
           alt="${product.fullTitle || product.name}"
           class="harvest-img harvest-img--primary"
           loading="lazy"
           decoding="async">
-        ${product.hoverImage ? `
+        ${cardHoverImg ? `
           <img
-            src="${product.hoverImage}"
+            src="${cardHoverImg}"
             alt=""
             aria-hidden="true"
             class="harvest-img harvest-img--hover ${product.hoverContain ? 'is-contain' : ''}"
@@ -637,7 +639,7 @@ function quickAddToCartSelected(productId, qty = 1) {
     name: product.fullTitle || product.name,
     variantId: variant.id,
     variantName: variant.name,
-    image: product.image,
+    image: variant.image || product.image,
     price: variant.price,
     isSubscription: false,
     quantity: qty
